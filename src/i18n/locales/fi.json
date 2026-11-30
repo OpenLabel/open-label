@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Akkupassin soveltamisala",
-        "description": "Akkupassi vaaditaan 18 päivästä helmikuuta 2027 alkaen jokaiselta markkinoille saatettavalta tai käyttöön otettavalta kevyen liikkumisvälineen akulta, teollisuusakulta, jonka kapasiteetti on yli 2 kWh, ja sähköajoneuvon ajovoima-akulta (asetuksen (EU) 2023/1542 77 artiklan 1 kohta)."
+        "description": "Akkupassi vaaditaan 18 päivästä helmikuuta 2027 alkaen jokaiselta markkinoille saatetulta tai käyttöönotetulta LMT-akulta, jokaiselta teollisuusakulta, jonka kapasiteetti on yli 2 kWh, ja jokaiselta sähköajoneuvojen akulta (asetuksen (EU) 2023/1542 77 artiklan 1 kohta). Kaikkiin muihin akkuihin ja paristoihin vaaditaan sen sijaan QR-koodi, joka antaa pääsyn tietosivulle (13 artiklan 6 kohta)."
       },
       "identity": {
         "title": "Akun tunnistetiedot",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Rajoitettu: tämä yksittäinen akku",
         "description": "Ei koskaan näytetä julkisessa passissa. Liitteessä XIII oleva 4 kohta: tätä tiettyä akkua koskevat tiedot, joita päivitetään sen käyttöiän aikana, ja joihin on pääsy ainoastaan henkilöillä, joiden oikeutettua etua asia koskee (77 artiklan 2 kohta)."
+      },
+      "info_page": {
+        "title": "Tiedot QR-koodisivua varten",
+        "description": "Akkuihin ja paristoihin, jotka eivät tarvitse passia, merkitään silti QR-koodi 18 päivästä helmikuuta 2027 alkaen. Sen kautta on saatavilla merkintätiedot, EU-vaatimustenmukaisuusvakuutus ja jätehuoltotiedot (13 artiklan 6 kohdan b alakohta) sekä SLI-akkujen osalta talteenotetut materiaalit (13 artiklan 6 kohdan c alakohta)."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Akkuluokka",
-        "help": "Kannettavat akut ja paristot sekä käynnistys-, valaistus- ja sytytysakut (ajoneuvoakut) eivät tarvitse akkupassia."
+        "help": "Sähköajoneuvojen akut, LMT-akut ja yli 2 kWh teollisuusakut tarvitsevat akkupassin. Kaikki muut akut ja paristot eivät tarvitse passia, mutta 18 päivästä helmikuuta 2027 alkaen niissä on oltava QR-koodi, joka antaa pääsyn tietosivulle (asetuksen (EU) 2023/1542 13 artiklan 6 kohdan b alakohta). Valitse vastaava vaihtoehto, ja tämä lomake luo kyseisen sivun."
       },
       "product_name": {
         "label": "Tuotteen nimi",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Suorituskyvyn ja keston muuttujien arvot luokituksen muuttuessa",
         "help": "10 artiklan 1 kohdassa tarkoitettujen suorituskyvyn ja keston muuttujien arvot silloin, kun akku saatettiin markkinoille, ja silloin, kun sen luokitus muuttui."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Nimelliskapasiteetti (Ah)",
+        "help": "13 artiklan 2 kohta: ladattavien kannettavien akkujen, LMT- ja SLI-akkujen merkinnässä ilmoitetaan niiden kapasiteetti."
+      },
+      "non_rechargeable_label": {
+        "label": "Merkitty ei-ladattavaksi",
+        "help": "13 artiklan 3 kohta: ei-ladattavissa kannettavissa paristoissa on merkintä, josta käy ilmi, että ne ovat ei-ladattavia."
+      },
+      "minimum_average_duration": {
+        "label": "Keskimääräinen vähimmäiskesto erityisissä sovelluksissa",
+        "help": "13 artiklan 3 kohta: pariston keskimääräinen vähimmäiskesto erityisissä sovelluksissa käytettynä merkinnän mukaisesti.",
+        "placeholder": "esim. 30 tuntia digitaalikamerassa"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Aktiivisissa materiaaleissa oleva talteenotettu koboltti (%)",
+        "help": "13 artiklan 6 kohdan c alakohta: jätteestä talteenotettu ja akun aktiivisissa materiaaleissa oleva määrä 8 artiklan mukaisesti laskettuna. Jätä tyhjäksi, kunnes luku on saatavilla."
+      },
+      "sli_recovered_lead": {
+        "label": "Aktiivisissa materiaaleissa oleva talteenotettu lyijy (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Aktiivisissa materiaaleissa oleva talteenotettu litium (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Aktiivisissa materiaaleissa oleva talteenotettu nikkeli (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Asianmukaista huolellisuutta koskevan politiikan raportti (vastuullinen hankinta), soveltuvin osin",
+        "help": "Raportti akkujen asianmukaista huolellisuutta koskevasta politiikasta (52 artiklan 3 kohta). Asianmukaista huolellisuutta koskevia velvoitteita sovelletaan 18 päivästä elokuuta 2027 alkaen ja ainoastaan suurempiin yrityksiin, joten tämä on valinnainen."
       }
     },
     "options": {
       "category": {
         "ev": "Sähköajoneuvon ajovoima-akku",
         "lmt": "Kevyen liikkumisvälineen akku",
-        "industrial": "Teollisuusakku, jonka kapasiteetti on yli 2 kWh"
+        "industrial": "Teollisuusakku, jonka kapasiteetti on yli 2 kWh",
+        "portable_rechargeable": "Kannettava akku, ladattava (esimerkiksi puhelin, kannettava tietokone, sähkötyökalu)",
+        "portable_non_rechargeable": "Kannettava paristo, ei-ladattava",
+        "sli": "SLI-akku (käynnistys-, valaistus- ja sytytysakku, esimerkiksi auton käynnistysakku)",
+        "industrial_small": "Teollisuusakku enintään 2 kWh tai muu akku"
       },
       "chemistry": {
         "li_nmc": "Litiumioni, NMC (nikkeli-mangaani-koboltti)",
@@ -3306,6 +3344,9 @@
       "title": "Akkua koskevat rajoitetut tiedot",
       "body": "Tarkka koostumus, purkuohjeet, testausraportit ja tätä yksittäistä akkua koskevat tiedot ovat ainoastaan niiden henkilöiden, joiden oikeutettua etua asia koskee, ja viranomaisten saatavilla (asetuksen (EU) 2023/1542 77 artikla ja liite XIII). Voit pyytää pääsyä ottamalla yhteyttä: {{contact}}.",
       "bodyNoContact": "Tarkka koostumus, purkuohjeet, testausraportit ja tätä yksittäistä akkua koskevat tiedot ovat ainoastaan niiden henkilöiden, joiden oikeutettua etua asia koskee, ja viranomaisten saatavilla (asetuksen (EU) 2023/1542 77 artikla ja liite XIII). Voit pyytää pääsyä ottamalla yhteyttä valmistajaan."
+    },
+    "infoPage": {
+      "badge": "Akun ja pariston tiedot"
     }
   }
 }

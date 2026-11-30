@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Batteripassets anvendelsesområde",
-        "description": "Fra den 18. februar 2027 kræves der et batteripas for hvert LMT-batteri, hvert industribatteri med en kapacitet på over 2 kWh og hvert elkøretøjsbatteri, der bringes i omsætning eller ibrugtages (artikel 77, stk. 1, i forordning (EU) 2023/1542)."
+        "description": "Fra den 18. februar 2027 kræves der et batteripas for hvert LMT-batteri, hvert industribatteri med en kapacitet på over 2 kWh og hvert elbilbatteri, der bringes i omsætning eller tages i brug (artikel 77, stk. 1, i forordning (EU) 2023/1542). Alle andre batterier skal i stedet have en QR-kode, der giver adgang til en informationsside (artikel 13, stk. 6)."
       },
       "identity": {
         "title": "Identifikation af batteriet",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Begrænset: dette individuelle batteri",
         "description": "Vises aldrig i det offentlige pas. Bilag XIII, punkt 4: oplysninger om dette specifikke batteri, opdateret i løbet af dets levetid, kun tilgængeligt for personer med en legitim interesse (artikel 77, stk. 2)."
+      },
+      "info_page": {
+        "title": "Oplysninger til QR-kodesiden",
+        "description": "Batterier, der ikke behøver et pas, skal fra den 18. februar 2027 stadig være forsynet med en QR-kode. Den giver adgang til mærkningsoplysningerne, EU-overensstemmelseserklæringen og affaldsoplysningerne (artikel 13, stk. 6, litra b)), og for SLI-batterier de genanvendte materialer (artikel 13, stk. 6, litra c))."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Batterikategori",
-        "help": "Bærbare batterier og startbatterier skal ikke have et batteripas."
+        "help": "Elbilbatterier, LMT- og industribatterier på over 2 kWh skal have et batteripas. Alle andre batterier behøver ikke et pas, men skal fra den 18. februar 2027 være forsynet med en QR-kode, der giver adgang til en informationsside (artikel 13, stk. 6, litra b), i forordning (EU) 2023/1542). Vælg den relevante valgmulighed, og denne formular opretter den pågældende side."
       },
       "product_name": {
         "label": "Produktnavn",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Ydeevne- og holdbarhedsværdier ved en ændring af status",
         "help": "Værdierne for de ydeevne- og holdbarhedsparametre, der er omhandlet i artikel 10, stk. 1, da batteriet blev bragt i omsætning, og da dets status ændredes."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Nominel kapacitet (Ah)",
+        "help": "Artikel 13, stk. 2: Mærket på genopladelige bærbare batterier, LMT- og SLI-batterier angiver deres kapacitet."
+      },
+      "non_rechargeable_label": {
+        "label": "Mærket som ikke-genopladeligt",
+        "help": "Artikel 13, stk. 3: Ikke-genopladelige bærbare batterier skal være forsynet med et mærke, der angiver, at de er ikke-genopladelige."
+      },
+      "minimum_average_duration": {
+        "label": "Gennemsnitlig mindste varighed ved specifikke anvendelser",
+        "help": "Artikel 13, stk. 3: Batteriets gennemsnitlige mindste varighed, når det anvendes i specifikke applikationer, som angivet på mærket.",
+        "placeholder": "f.eks. 30 timer i et digitalkamera"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Genanvendt kobolt i de aktive materialer (%)",
+        "help": "Artikel 13, stk. 6, litra c): Mængden, der er genanvendt fra affald og findes i batteriets aktive materialer, beregnet i overensstemmelse med artikel 8. Efterlad feltet tomt, indtil tallet er tilgængeligt."
+      },
+      "sli_recovered_lead": {
+        "label": "Genanvendt bly i de aktive materialer (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Genanvendt lithium i de aktive materialer (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Genanvendt nikkel i de aktive materialer (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Rapport om due diligence-politik (ansvarlig indkøbspraksis), hvis relevant",
+        "help": "Rapport om batteri-due diligence-politikken (artikel 52, stk. 3). Due diligence-forpligtelserne gælder fra den 18. august 2027 og kun for større virksomheder, så dette er valgfrit."
       }
     },
     "options": {
       "category": {
         "ev": "Elkøretøjsbatteri",
         "lmt": "LMT-batteri (batteri til lette transportmidler)",
-        "industrial": "Industribatteri med en kapacitet på over 2 kWh"
+        "industrial": "Industribatteri med en kapacitet på over 2 kWh",
+        "portable_rechargeable": "Bærbart batteri, genopladeligt (f.eks. telefon, bærbar computer, elværktøj)",
+        "portable_non_rechargeable": "Bærbart batteri, ikke-genopladeligt",
+        "sli": "SLI-batteri (start, belysning og tænding, f.eks. startbatteri til biler)",
+        "industrial_small": "Industribatteri på op til 2 kWh eller andet batteri"
       },
       "chemistry": {
         "li_nmc": "Litium-ion, NMC (nikkel-mangan-kobolt)",
@@ -3306,6 +3344,9 @@
       "title": "Begrænsede batterioplysninger",
       "body": "Detaljeret sammensætning, oplysninger om demontering, testrapporter og data om dette individuelle batteri er kun tilgængelige for personer med en legitim interesse og for myndigheder (artikel 77 og bilag XIII i forordning (EU) 2023/1542). Kontakt {{contact}} for at anmode om adgang.",
       "bodyNoContact": "Detaljeret sammensætning, oplysninger om demontering, testrapporter og data om dette individuelle batteri er kun tilgængelige for personer med en legitim interesse og for myndigheder (artikel 77 og bilag XIII i forordning (EU) 2023/1542). Kontakt fabrikanten for at anmode om adgang."
+    },
+    "infoPage": {
+      "badge": "Batterioplysninger"
     }
   }
 }

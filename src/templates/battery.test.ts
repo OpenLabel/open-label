@@ -7,7 +7,15 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { BatteryTemplate, batteryTemplate, BATTERY_RESTRICTED_FIELD_IDS } from './battery';
+import {
+  BatteryTemplate,
+  batteryTemplate,
+  BATTERY_RESTRICTED_FIELD_IDS,
+  BATTERY_INFORMATION_CATEGORIES,
+  BATTERY_PASSPORT_CATEGORIES,
+  isBatteryInformationPage,
+} from './battery';
+import { evaluateShowWhen } from './base';
 import { categoryList } from './index';
 
 const questions = batteryTemplate.sections.flatMap((s) => s.questions);
@@ -25,9 +33,13 @@ describe('BatteryTemplate (Regulation (EU) 2023/1542)', () => {
     expect(categoryList.find((c) => c.value === 'battery')?.status).toBe('active');
   });
 
-  it('offers only the battery categories that need a passport (Article 77(1))', () => {
+  it('offers the three passport categories (Article 77(1)) and the four information-page categories (Article 13(6)(b))', () => {
     const values = byId('battery_category')!.options!.map((o) => o.value);
-    expect(values).toEqual(['ev', 'lmt', 'industrial']);
+    expect(values).toEqual([
+      'ev', 'lmt', 'industrial',
+      'portable_rechargeable', 'portable_non_rechargeable', 'sli', 'industrial_small',
+    ]);
+    expect([...BATTERY_PASSPORT_CATEGORIES, ...BATTERY_INFORMATION_CATEGORIES]).toEqual(values);
   });
 
   it('has no duplicate question ids', () => {
@@ -72,5 +84,88 @@ describe('BatteryTemplate (Regulation (EU) 2023/1542)', () => {
   it('points the restricted-access notice at the manufacturer contact', () => {
     expect(batteryTemplate.restrictedAccessNotice?.contactFieldId).toBe('manufacturer_email');
     expect(byId('manufacturer_email')).toBeDefined();
+  });
+});
+
+describe('Battery information page (Article 13(6) of Regulation (EU) 2023/1542)', () => {
+  const section = (id: string) => batteryTemplate.sections.find((x) => x.id === id)!;
+  const visible = (id: string, category: string | undefined) =>
+    evaluateShowWhen(section(id).showWhen, category === undefined ? {} : { battery_category: category });
+  const askedFor = (id: string, category: string | undefined) => {
+    const data = category === undefined ? {} : { battery_category: category };
+    const question = byId(id)!;
+    return evaluateShowWhen(question.showWhen, data);
+  };
+  const requiredFor = (id: string, category: string) => {
+    const question = byId(id)!;
+    const data = { battery_category: category };
+    return Boolean(question.required) || (question.requiredWhen ? evaluateShowWhen(question.requiredWhen, data) : false);
+  };
+
+  it('keeps the passport sections for passport categories and for a battery with no category yet', () => {
+    for (const id of ['performance', 'sustainability', 'restricted_model', 'restricted_authorities', 'individual']) {
+      for (const category of [...BATTERY_PASSPORT_CATEGORIES, undefined]) expect(visible(id, category), `${id} ${category}`).toBe(true);
+      for (const category of BATTERY_INFORMATION_CATEGORIES) expect(visible(id, category), `${id} ${category}`).toBe(false);
+    }
+  });
+
+  it('shows the information section only for information-page categories', () => {
+    for (const category of BATTERY_INFORMATION_CATEGORIES) expect(visible('info_page', category), category).toBe(true);
+    for (const category of [...BATTERY_PASSPORT_CATEGORIES, undefined]) expect(visible('info_page', category), String(category)).toBe(false);
+  });
+
+  it('keeps the shared label sections for every category', () => {
+    for (const id of ['scope', 'identity', 'operators', 'composition', 'labelling', 'end_of_life']) {
+      expect(section(id).showWhen, id).toBeUndefined();
+    }
+  });
+
+  it('asks for the unique battery identifier only on a passport', () => {
+    for (const category of [...BATTERY_PASSPORT_CATEGORIES, undefined]) expect(askedFor('battery_unique_identifier', category)).toBe(true);
+    for (const category of BATTERY_INFORMATION_CATEGORIES) expect(askedFor('battery_unique_identifier', category)).toBe(false);
+  });
+
+  it('requires the capacity for rechargeable portable and SLI batteries (Article 13(2))', () => {
+    expect(requiredFor('info_rated_capacity_ah', 'portable_rechargeable')).toBe(true);
+    expect(requiredFor('info_rated_capacity_ah', 'sli')).toBe(true);
+    expect(requiredFor('info_rated_capacity_ah', 'industrial_small')).toBe(false);
+    expect(askedFor('info_rated_capacity_ah', 'industrial_small')).toBe(true);
+    expect(askedFor('info_rated_capacity_ah', 'portable_non_rechargeable')).toBe(false);
+  });
+
+  it('requires the non-rechargeable mention and the minimum average duration for non-rechargeable portable batteries (Article 13(3))', () => {
+    for (const id of ['non_rechargeable_label', 'minimum_average_duration']) {
+      expect(requiredFor(id, 'portable_non_rechargeable'), id).toBe(true);
+      expect(askedFor(id, 'portable_non_rechargeable'), id).toBe(true);
+      for (const category of ['portable_rechargeable', 'sli', 'industrial_small', 'lmt']) {
+        expect(askedFor(id, category), `${id} ${category}`).toBe(false);
+      }
+    }
+  });
+
+  it('asks for recovered materials only for SLI batteries and does not require them (Article 13(6)(c))', () => {
+    for (const id of ['sli_recovered_cobalt', 'sli_recovered_lead', 'sli_recovered_lithium', 'sli_recovered_nickel']) {
+      expect(askedFor(id, 'sli'), id).toBe(true);
+      expect(askedFor(id, 'portable_rechargeable'), id).toBe(false);
+      expect(byId(id)!.required, id).toBeFalsy();
+      expect(byId(id)!.requiredWhen, id).toBeUndefined();
+    }
+  });
+
+  it('keeps the due diligence report optional', () => {
+    const q = byId('info_due_diligence_report')!;
+    expect(q.required).toBeFalsy();
+    expect(q.requiredWhen).toBeUndefined();
+  });
+
+  it('puts no restricted field on the information page', () => {
+    for (const q of section('info_page').questions) expect(q.internal, q.id).toBeFalsy();
+  });
+
+  it('recognises information pages from saved data', () => {
+    expect(isBatteryInformationPage({ battery_category: 'sli' })).toBe(true);
+    expect(isBatteryInformationPage({ battery_category: 'lmt' })).toBe(false);
+    expect(isBatteryInformationPage({})).toBe(false);
+    expect(isBatteryInformationPage(null)).toBe(false);
   });
 });

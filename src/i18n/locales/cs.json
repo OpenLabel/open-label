@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Rozsah pasu baterie",
-        "description": "Od 18. února 2027 je pas baterie vyžadován pro každou baterii lehkého dopravního prostředku, každou průmyslovou baterii s kapacitou vyšší než 2 kWh a každou baterii elektrického vozidla, které jsou uvedeny na trh nebo do provozu (čl. 77 odst. 1 nařízení (EU) 2023/1542)."
+        "description": "Od 18. února 2027 je pas baterie vyžadován pro každou baterii LMT, každou průmyslovou baterii s kapacitou vyšší než 2 kWh a každou baterii elektrických vozidel uvedenou na trh nebo do provozu (čl. 77 odst. 1 nařízení (EU) 2023/1542). Všechny ostatní baterie namísto toho vyžadují kód QR, který poskytuje přístup k informační stránce (čl. 13 odst. 6)."
       },
       "identity": {
         "title": "Identifikace baterie",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Omezený přístup: tato jednotlivá baterie",
         "description": "Nikdy se nezobrazuje ve veřejném pasu baterie. Příloha XIII bod 4: informace o této jednotlivé baterii, aktualizované během její životnosti, přístupné pouze osobám s oprávněným zájmem (čl. 77 odst. 2)."
+      },
+      "info_page": {
+        "title": "Informace pro stránku kódu QR",
+        "description": "Baterie, které nevyžadují pas, musí mít od 18. února 2027 i přesto kód QR. Ten poskytuje přístup k informacím na štítku, EU prohlášení o shodě a informacím o odpadech (čl. 13 odst. 6 písm. b)) a v případě baterií SLI k materiálům získaným z odpadu (čl. 13 odst. 6 písm. c))."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Kategorie baterie",
-        "help": "Přenosné baterie a startovací baterie (pro startování, osvětlení nebo zapalování) pas baterie nepotřebují."
+        "help": "Baterie elektrických vozidel, baterie LMT a průmyslové baterie nad 2 kWh vyžadují pas baterie. Všechny ostatní baterie pas nepotřebují, ale od 18. února 2027 musí mít kód QR, který poskytuje přístup k informační stránce (čl. 13 odst. 6 písm. b) nařízení (EU) 2023/1542). Vyberte odpovídající možnost a tento formulář danou stránku vytvoří."
       },
       "product_name": {
         "label": "Název produktu",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Hodnoty parametrů výkonnosti a životnosti při změně statusu",
         "help": "Hodnoty parametrů výkonnosti a životnosti podle čl. 10 odst. 1 při uvedení baterie na trh a v okamžiku změny jejího statusu."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Jmenovitá kapacita (Ah)",
+        "help": "Čl. 13 odst. 2: štítek dobíjecích přenosných baterií, baterií LMT a SLI uvádí jejich kapacitu."
+      },
+      "non_rechargeable_label": {
+        "label": "Označeno jako nedobíjecí",
+        "help": "Čl. 13 odst. 3: nedobíjecí přenosné baterie musí mít štítek s informací, že jsou nedobíjecí."
+      },
+      "minimum_average_duration": {
+        "label": "Minimální průměrná doba trvání v konkrétních aplikacích",
+        "help": "Čl. 13 odst. 3: minimální průměrná doba trvání baterie při použití v konkrétních aplikacích, jak je uvedeno na štítku.",
+        "placeholder": "např. 30 hodin v digitálním fotoaparátu"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Získaný kobalt v aktivních materiálech (%)",
+        "help": "Čl. 13 odst. 6 písm. c): množství získané z odpadu a přítomné v aktivních materiálech baterie, vypočtené v souladu s článkem 8. Ponechte prázdné, dokud údaj nebude k dispozici."
+      },
+      "sli_recovered_lead": {
+        "label": "Získané olovo v aktivních materiálech (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Získané lithium v aktivních materiálech (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Získaný nikl v aktivních materiálech (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Zpráva o politice náležité péče (odpovědné získávání zdrojů), je-li relevantní",
+        "help": "Zpráva o politice náležité péče v oblasti baterií (čl. 52 odst. 3). Povinnosti náležité péče se použijí od 18. srpna 2027 a pouze na větší společnosti, proto je tato položka nepovinná."
       }
     },
     "options": {
       "category": {
         "ev": "Baterie elektrického vozidla",
         "lmt": "Baterie lehkého dopravního prostředku",
-        "industrial": "Průmyslová baterie s kapacitou vyšší než 2 kWh"
+        "industrial": "Průmyslová baterie s kapacitou vyšší než 2 kWh",
+        "portable_rechargeable": "Přenosná baterie, dobíjecí (například telefon, notebook, elektrické nářadí)",
+        "portable_non_rechargeable": "Přenosná baterie, nedobíjecí",
+        "sli": "Baterie SLI (pro startování, osvětlení a zapalování, například startovací autobaterie)",
+        "industrial_small": "Průmyslová baterie do 2 kWh nebo jiná baterie"
       },
       "chemistry": {
         "li_nmc": "Lithium-iontová, NMC (nikl, mangan, kobalt)",
@@ -3306,6 +3344,9 @@
       "title": "Informace o baterii s omezeným přístupem",
       "body": "Podrobné složení, informace pro demontáž, protokoly o zkouškách a údaje o této jednotlivé baterii jsou přístupné pouze osobám s oprávněným zájmem a orgánům (článek 77 a příloha XIII nařízení (EU) 2023/1542). O přístup požádejte: {{contact}}.",
       "bodyNoContact": "Podrobné složení, informace pro demontáž, protokoly o zkouškách a údaje o této jednotlivé baterii jsou přístupné pouze osobám s oprávněným zájmem a orgánům (článek 77 a příloha XIII nařízení (EU) 2023/1542). O přístup požádejte zhotovitele."
+    },
+    "infoPage": {
+      "badge": "Informace o baterii"
     }
   }
 }

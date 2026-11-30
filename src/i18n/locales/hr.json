@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Područje primjene putovnice za baterije",
-        "description": "Počevši od 18. veljače 2027. putovnica za baterije potrebna je za svaku bateriju za laka prijevozna sredstva, svaku industrijsku bateriju s kapacitetom većim od 2 kWh i svaku bateriju za električno vozilo koja se stavlja na tržište ili u uporabu (članak 77. stavak 1. Uredbe (EU) 2023/1542)."
+        "description": "Od 18. veljače 2027. putovnica za baterije obvezna je za svaku LMT bateriju, svaku industrijsku bateriju kapaciteta većeg od 2 kWh i svaku bateriju za električna vozila koja se stavlja na tržište ili u uporabu (članak 77. stavak 1. Uredbe (EU) 2023/1542). Za sve ostale baterije umjesto toga potreban je QR kod koji omogućuje pristup stranici s informacijama (članak 13. stavak 6.)."
       },
       "identity": {
         "title": "Identifikacija baterije",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Ograničen pristup: ova pojedinačna baterija",
         "description": "Nikad se ne prikazuje u javnoj putovnici za baterije. Točka 4. Priloga XIII.: informacije o ovoj pojedinačnoj bateriji, ažurirane tijekom njezina životnog vijeka, dostupne samo osobama s legitimnim interesom (članak 77. stavak 2.)."
+      },
+      "info_page": {
+        "title": "Informacije za stranicu s QR kodom",
+        "description": "Baterije za koje nije potrebna putovnica od 18. veljače 2027. ipak moraju imati QR kod. On omogućuje pristup podacima s oznake, EU izjavi o sukladnosti i informacijama o otpadu (članak 13. stavak 6. točka (b)) te, za SLI baterije, podacima o oporabljenim materijalima (članak 13. stavak 6. točka (c))."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Kategorija baterije",
-        "help": "Prijenosnim baterijama i baterijama za pokretanje, rasvjetu i paljenje nije potrebna putovnica za baterije."
+        "help": "Za baterije za električna vozila, LMT i industrijske baterije kapaciteta većeg od 2 kWh potrebna je putovnica za baterije. Za sve ostale baterije putovnica nije potrebna, ali od 18. veljače 2027. moraju imati QR kod koji omogućuje pristup stranici s informacijama (članak 13. stavak 6. točka (b) Uredbe (EU) 2023/1542). Odaberite odgovarajuću opciju i ovaj će obrazac izraditi tu stranicu."
       },
       "product_name": {
         "label": "Naziv proizvoda",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Vrijednosti parametara učinkovitosti i trajnosti pri promjeni statusa",
         "help": "Vrijednosti za parametre učinkovitosti i trajnosti iz članka 10. stavka 1. kada se baterija stavlja na tržište i kada se njezin status promijeni."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Nazivni kapacitet (Ah)",
+        "help": "Članak 13. stavak 2.: na oznaci punjivih prijenosnih, LMT i SLI baterija navodi se njihov kapacitet."
+      },
+      "non_rechargeable_label": {
+        "label": "Označeno kao nepunjivo",
+        "help": "Članak 13. stavak 3.: nepunjive prijenosne baterije imaju oznaku s naznakom da su nepunjive."
+      },
+      "minimum_average_duration": {
+        "label": "Minimalno prosječno trajanje u određenim primjenama",
+        "help": "Članak 13. stavak 3.: minimalno prosječno trajanje baterije pri uporabi u određenim primjenama, kako je navedeno na oznaci.",
+        "placeholder": "npr. 30 sati u digitalnom fotoaparatu"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Oporabljeni kobalt u aktivnim materijalima (%)",
+        "help": "Članak 13. stavak 6. točka (c): količina oporabljena iz otpada i prisutna u aktivnim materijalima baterije, izračunata u skladu s člankom 8. Ostavite prazno dok podatak ne bude dostupan."
+      },
+      "sli_recovered_lead": {
+        "label": "Oporabljeno olovo u aktivnim materijalima (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Oporabljeni litij u aktivnim materijalima (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Oporabljeni nikal u aktivnim materijalima (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Izvješće o politici dužne pažnje (odgovorna nabava), ako je primjenjivo",
+        "help": "Izvješće o politici dužne pažnje za baterije (članak 52. stavak 3.). Obveze dužne pažnje primjenjuju se od 18. kolovoza 2027. i samo na veća poduzeća, stoga je ovo neobvezno."
       }
     },
     "options": {
       "category": {
         "ev": "Baterija za električno vozilo",
         "lmt": "Baterija za laka prijevozna sredstva",
-        "industrial": "Industrijska baterija s kapacitetom većim od 2 kWh"
+        "industrial": "Industrijska baterija s kapacitetom većim od 2 kWh",
+        "portable_rechargeable": "Prijenosna baterija, punjiva (na primjer telefon, prijenosno računalo, električni alat)",
+        "portable_non_rechargeable": "Prijenosna baterija, nepunjiva",
+        "sli": "SLI baterija (za pokretanje, rasvjetu i paljenje, na primjer akumulator za automobil)",
+        "industrial_small": "Industrijska baterija do 2 kWh ili druga baterija"
       },
       "chemistry": {
         "li_nmc": "Litij-ionska, NMC (nikal, mangan, kobalt)",
@@ -3306,6 +3344,9 @@
       "title": "Informacije o bateriji s ograničenim pristupom",
       "body": "Detaljne informacije o sastavu, informacije o rastavljanju, izvješća o ispitivanjima i podaci o ovoj pojedinačnoj bateriji dostupni su samo osobama s legitimnim interesom i tijelima (članak 77. i Prilog XIII. Uredbi (EU) 2023/1542). Za pristup se obratite: {{contact}}.",
       "bodyNoContact": "Detaljne informacije o sastavu, informacije o rastavljanju, izvješća o ispitivanjima i podaci o ovoj pojedinačnoj bateriji dostupni su samo osobama s legitimnim interesom i tijelima (članak 77. i Prilog XIII. Uredbi (EU) 2023/1542). Za pristup se obratite izrađivaču."
+    },
+    "infoPage": {
+      "badge": "Informacije o bateriji"
     }
   }
 }

@@ -17,6 +17,8 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getTemplate, categoryList } from '@/templates';
+import { evaluateShowWhen } from '@/templates/base';
+import { isBatteryInformationPage } from '@/templates/battery';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ShieldCheck } from 'lucide-react';
@@ -75,7 +77,10 @@ export function GenericPublicPassport({ category, passport, isPreview, previewLa
           <div className="text-center">
             {category !== 'other' && (
               <Badge variant="secondary" className="mb-4">
-                {categoryInfo?.icon} {t(`categories.${category}`)} {t('passport.productPassport')}
+                {categoryInfo?.icon}{' '}
+                {category === 'battery' && isBatteryInformationPage(categoryData)
+                  ? t('battery.infoPage.badge')
+                  : `${t(`categories.${category}`)} ${t('passport.productPassport')}`}
               </Badge>
             )}
             <h1 className="text-3xl font-bold mb-2">
@@ -146,6 +151,7 @@ export function GenericPublicPassport({ category, passport, isPreview, previewLa
           {template.sections.length > 0 && (
             <div className="space-y-4">
               {template.sections.map((section, sectionIndex) => {
+                if (!evaluateShowWhen(section.showWhen, categoryData)) return null;
                 if (!sectionHasPublicData(section, categoryData)) return null;
 
                 return (
@@ -195,7 +201,7 @@ export function GenericPublicPassport({ category, passport, isPreview, previewLa
           )}
 
           {/* Restricted information notice (e.g. battery passport Annex XIII points 2 to 4) */}
-          {template.restrictedAccessNotice && (() => {
+          {template.restrictedAccessNotice && !(category === 'battery' && isBatteryInformationPage(categoryData)) && (() => {
             const notice = template.restrictedAccessNotice;
             const rawContact = notice.contactFieldId ? categoryData[notice.contactFieldId] : undefined;
             const contact = typeof rawContact === 'string' ? rawContact.trim() : '';

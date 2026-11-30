@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Domeniul de aplicare al pașaportului pentru baterii",
-        "description": "Începând cu 18 februarie 2027, este necesar un pașaport pentru baterii pentru fiecare baterie LMT, fiecare baterie industrială cu o capacitate mai mare de 2 kWh și fiecare baterie pentru vehicule electrice introdusă pe piață sau pusă în serviciu (articolul 77 alineatul (1) din Regulamentul (UE) 2023/1542)."
+        "description": "De la 18 februarie 2027 este necesar un pașaport al bateriei pentru fiecare baterie LMT, fiecare baterie industrială cu o capacitate de peste 2 kWh și fiecare baterie pentru vehicule electrice introdusă pe piață sau pusă în funcțiune (articolul 77(1) din Regulamentul (EU) 2023/1542). Toate celelalte baterii necesită în schimb un cod QR care oferă acces la o pagină de informații (articolul 13(6))."
       },
       "identity": {
         "title": "Identificarea bateriei",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Acces restricționat: această baterie individuală",
         "description": "Nu se afișează niciodată în pașaportul public. Punctul 4 din anexa XIII: informații privind această baterie specifică, actualizate pe durata sa de viață, accesibile numai persoanelor care au un interes legitim (articolul 77 alineatul (2))."
+      },
+      "info_page": {
+        "title": "Informații pentru pagina codului QR",
+        "description": "Bateriile care nu necesită un pașaport poartă totuși un cod QR începând cu 18 februarie 2027. Acesta oferă acces la informațiile de pe etichetă, la declarația de conformitate UE și la informațiile privind deșeurile (articolul 13(6)(b)), iar pentru bateriile SLI, la materialele recuperate (articolul 13(6)(c))."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Categoria bateriei",
-        "help": "Bateriile portabile și bateriile SLI (de pornire, iluminare și aprindere) nu necesită un pașaport pentru baterii."
+        "help": "Bateriile pentru vehicule electrice, bateriile LMT și bateriile industriale de peste 2 kWh necesită un pașaport al bateriei. Toate celelalte baterii nu necesită un pașaport, însă de la 18 februarie 2027 trebuie să poarte un cod QR care oferă acces la o pagină de informații (articolul 13(6)(b) din Regulamentul (EU) 2023/1542). Alegeți opțiunea corespunzătoare, iar acest formular creează acea pagină."
       },
       "product_name": {
         "label": "Denumirea produsului",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Valorile de performanță și durabilitate la schimbarea statutului",
         "help": "Valorile parametrilor de performanță și de durabilitate menționați la articolul 10 alineatul (1), atunci când bateria a fost introdusă pe piață și atunci când statutul acesteia s-a modificat."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Capacitate nominală (Ah)",
+        "help": "Articolul 13(2): eticheta bateriilor portabile reîncărcabile, a bateriilor LMT și a bateriilor SLI indică capacitatea acestora."
+      },
+      "non_rechargeable_label": {
+        "label": "Marcată ca nereîncărcabilă",
+        "help": "Articolul 13(3): bateriile portabile nereîncărcabile poartă o etichetă care indică faptul că sunt nereîncărcabile."
+      },
+      "minimum_average_duration": {
+        "label": "Durată medie minimă în aplicații specifice",
+        "help": "Articolul 13(3): durata medie minimă a bateriei atunci când este utilizată în aplicații specifice, așa cum este indicată pe etichetă.",
+        "placeholder": "de ex., 30 de ore într-un aparat foto digital"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Cobalt recuperat în materialele active (%)",
+        "help": "Articolul 13(6)(c): cantitatea recuperată din deșeuri și prezentă în materialele active ale bateriei, calculată în conformitate cu articolul 8. Lăsați necompletat până când valoarea este disponibilă."
+      },
+      "sli_recovered_lead": {
+        "label": "Plumb recuperat în materialele active (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Litiu recuperat în materialele active (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Nichel recuperat în materialele active (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Raport privind politica de diligență necesară (aprovizionare responsabilă), dacă este cazul",
+        "help": "Raport privind politica de diligență necesară pentru baterii (articolul 52(3)). Obligațiile privind diligența necesară se aplică de la 18 august 2027 și numai întreprinderilor mai mari, prin urmare acest lucru este opțional."
       }
     },
     "options": {
       "category": {
         "ev": "Baterie pentru vehicule electrice",
         "lmt": "Baterie LMT (baterie pentru mijloace de transport ușoare)",
-        "industrial": "Baterie industrială cu o capacitate mai mare de 2 kWh"
+        "industrial": "Baterie industrială cu o capacitate mai mare de 2 kWh",
+        "portable_rechargeable": "Baterie portabilă, reîncărcabilă (de exemplu telefon, laptop, unealtă electrică)",
+        "portable_non_rechargeable": "Baterie portabilă, nereîncărcabilă",
+        "sli": "Baterie SLI (pornire, iluminare și aprindere, de exemplu baterie de pornire auto)",
+        "industrial_small": "Baterie industrială de până la 2 kWh sau altă baterie"
       },
       "chemistry": {
         "li_nmc": "Litiu-ion, NMC (nichel-mangan-cobalt)",
@@ -3306,6 +3344,9 @@
       "title": "Informații restricționate privind bateria",
       "body": "Compoziția detaliată, informațiile referitoare la demontare, rapoartele de testare și datele privind această baterie individuală sunt disponibile numai persoanelor care au un interes legitim și autorităților (articolul 77 și anexa XIII la Regulamentul (UE) 2023/1542). Pentru a solicita accesul, contactați {{contact}}.",
       "bodyNoContact": "Compoziția detaliată, informațiile referitoare la demontare, rapoartele de testare și datele privind această baterie individuală sunt disponibile numai persoanelor care au un interes legitim și autorităților (articolul 77 și anexa XIII la Regulamentul (UE) 2023/1542). Pentru a solicita accesul, contactați fabricantul."
+    },
+    "infoPage": {
+      "badge": "Informații despre baterie"
     }
   }
 }

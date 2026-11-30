@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Baterijas pases darbības joma",
-        "description": "No 2027. gada 18. februāra baterijas pase ir nepieciešama katrai LMT baterijai, katrai rūpnieciskajai baterijai ar kapacitāti virs 2 kWh un katrai elektrotransportlīdzekļa baterijai, kas laista tirgū vai ekspluatācijā (Regulas (ES) 2023/1542 77. panta 1. punkts)."
+        "description": "No 2027. gada 18. februāra baterijas pase ir nepieciešama katrai tirgū laistajai vai ekspluatācijā nodotajai LMT baterijai, katrai rūpnieciskajai baterijai, kuras ietilpība pārsniedz 2 kWh, un katrai elektromobiļu baterijai (Regulas (EU) 2023/1542 77. panta 1. punkts). Visām pārējām baterijām tā vietā ir nepieciešams QR kods, kas nodrošina piekļuvi informācijas lapai (13. panta 6. punkts)."
       },
       "identity": {
         "title": "Baterijas identifikācija",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Ierobežota piekļuve: šī atsevišķā baterija",
         "description": "Nekad netiek rādīts publiskajā pasē. XIII pielikuma 4. punkts: informācija par šo konkrēto bateriju, ko atjaunina tās darbmūža laikā, pieejama tikai personām, kurām ir leģitīmas intereses (77. panta 2. punkts)."
+      },
+      "info_page": {
+        "title": "Informācija QR koda lapai",
+        "description": "Baterijām, kurām nav nepieciešama pase, no 2027. gada 18. februāra tomēr ir jābūt QR kodam. Tas nodrošina piekļuvi marķējuma informācijai, ES atbilstības deklarācijai un informācijai par atkritumiem (13. panta 6. punkta b) apakšpunkts), bet SLI baterijām – informācijai par reģenerētajiem materiāliem (13. panta 6. punkta c) apakšpunkts)."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Baterijas kategorija",
-        "help": "Pārnēsājamām baterijām un SLI baterijām (baterijām, kas paredzētas starterim, apgaismes shēmai un aizdedzei) baterijas pase nav nepieciešama."
+        "help": "Elektromobiļu baterijām, LMT baterijām un rūpnieciskajām baterijām, kuru ietilpība pārsniedz 2 kWh, ir nepieciešama baterijas pase. Visām pārējām baterijām pase nav nepieciešama, taču no 2027. gada 18. februāra uz tām jābūt QR kodam, kas nodrošina piekļuvi informācijas lapai (Regulas (EU) 2023/1542 13. panta 6. punkta b) apakšpunkts). Izvēlieties atbilstošo iespēju, un šī veidlapa izveidos minēto lapu."
       },
       "product_name": {
         "label": "Produkta nosaukums",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Snieguma un ilgizturības vērtības statusa maiņas brīdī",
         "help": "10. panta 1. punktā minētās snieguma un ilgizturības parametru vērtības brīdī, kad baterija tika laista tirgū, un brīdī, kad mainījās tās statuss."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Nominālā ietilpība (Ah)",
+        "help": "13. panta 2. punkts: uzlādējamu pārnēsājamu bateriju, LMT un SLI bateriju marķējumā norāda to ietilpību."
+      },
+      "non_rechargeable_label": {
+        "label": "Marķēta kā neuzlādējama",
+        "help": "13. panta 3. punkts: neuzlādējamu pārnēsājamu bateriju marķējumā iekļauj norādi, ka tās ir neuzlādējamas."
+      },
+      "minimum_average_duration": {
+        "label": "Minimālais vidējais darbības ilgums konkrētos lietojumos",
+        "help": "13. panta 3. punkts: baterijas minimālais vidējais darbības ilgums, lietojot to konkrētos lietojumos, kā norādīts marķējumā.",
+        "placeholder": "piem., 30 stundas digitālajā kamerā"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Reģenerēts kobalts aktīvajos materiālos (%)",
+        "help": "13. panta 6. punkta c) apakšpunkts: no atkritumiem reģenerētais un baterijas aktīvajos materiālos esošais daudzums, kas aprēķināts saskaņā ar 8. pantu. Atstājiet tukšu, līdz rādītājs ir pieejams."
+      },
+      "sli_recovered_lead": {
+        "label": "Reģenerēts svins aktīvajos materiālos (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Reģenerēts litijs aktīvajos materiālos (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Reģenerēts niķelis aktīvajos materiālos (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Pienācīgas rūpības politikas ziņojums (atbildīga ieguve), ja piemērojams",
+        "help": "Ziņojums par bateriju pienācīgas rūpības politiku (52. panta 3. punkts). Pienācīgas rūpības pienākumus piemēro no 2027. gada 18. augusta un tikai lielākiem uzņēmumiem, tāpēc šis lauks nav obligāts."
       }
     },
     "options": {
       "category": {
         "ev": "Elektrotransportlīdzekļa baterija",
         "lmt": "LMT baterija (vieglo pārvietošanās līdzekļu baterija)",
-        "industrial": "Rūpnieciskā baterija, kuras kapacitāte pārsniedz 2 kWh"
+        "industrial": "Rūpnieciskā baterija, kuras kapacitāte pārsniedz 2 kWh",
+        "portable_rechargeable": "Pārnēsājama baterija, uzlādējama (piemēram, tālrunis, klēpjdators, elektroinstruments)",
+        "portable_non_rechargeable": "Pārnēsājama baterija, neuzlādējama",
+        "sli": "SLI baterija (iedarbināšana, apgaismojums un aizdedze, piemēram, automobiļa startera baterija)",
+        "industrial_small": "Rūpnieciskā baterija ar ietilpību līdz 2 kWh vai cita baterija"
       },
       "chemistry": {
         "li_nmc": "Litija jonu, NMC (niķelis, mangāns, kobalts)",
@@ -3306,6 +3344,9 @@
       "title": "Ierobežotas piekļuves informācija par bateriju",
       "body": "Detalizēts sastāvs, informācija par demontāžu, testēšanas pārskati un dati par šo atsevišķo bateriju ir pieejami tikai personām, kurām ir leģitīmas intereses, un iestādēm (Regulas (ES) 2023/1542 77. pants un XIII pielikums). Lai pieprasītu piekļuvi, sazinieties ar {{contact}}.",
       "bodyNoContact": "Detalizēts sastāvs, informācija par demontāžu, testēšanas pārskati un dati par šo atsevišķo bateriju ir pieejami tikai personām, kurām ir leģitīmas intereses, un iestādēm (Regulas (ES) 2023/1542 77. pants un XIII pielikums). Lai pieprasītu piekļuvi, sazinieties ar izgatavotāju."
+    },
+    "infoPage": {
+      "badge": "Informācija par bateriju"
     }
   }
 }

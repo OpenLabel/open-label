@@ -22,6 +22,8 @@ import { CarCleaningPublicPassport } from './car-cleaning/CarCleaningPublicPassp
 import { GarmentPublicPassport } from './apparel/GarmentPublicPassport';
 import { DetergentPublicPassport } from './detergents/DetergentPublicPassport';
 import { getTemplate, categoryList } from '@/templates';
+import { evaluateShowWhen } from '@/templates/base';
+import { isBatteryInformationPage } from '@/templates/battery';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ShieldCheck } from 'lucide-react';
@@ -218,7 +220,10 @@ export function PassportPreview({ formData }: PassportPreviewProps) {
                   <div className="text-center">
                     {formData.category !== 'other' && (
                       <Badge variant="secondary" className="mb-3">
-                        {categoryInfo?.icon} {tg(`categories.${formData.category}`)} {tg('preview.productPassport')}
+                        {categoryInfo?.icon}{' '}
+                        {formData.category === 'battery' && isBatteryInformationPage(categoryData as Record<string, unknown>)
+                          ? tg('battery.infoPage.badge')
+                          : `${tg(`categories.${formData.category}`)} ${tg('preview.productPassport')}`}
                       </Badge>
                     )}
                     <h1 className="text-xl font-bold mb-2">
@@ -282,6 +287,7 @@ export function PassportPreview({ formData }: PassportPreviewProps) {
                   {template.sections.length > 0 && (
                     <div className="space-y-3">
                       {template.sections.map((section, sectionIndex) => {
+                        if (!evaluateShowWhen(section.showWhen, categoryData)) return null;
                         if (!sectionHasPublicData(section, categoryData)) return null;
 
                         return (

@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Toepassingsgebied van het batterijpaspoort",
-        "description": "Vanaf 18 februari 2027 is een batterijpaspoort vereist voor elke batterij voor lichte vervoermiddelen, elke industriële batterij met een capaciteit van meer dan 2 kWh en elke batterij voor elektrische voertuigen die in de handel wordt gebracht of in gebruik wordt genomen (artikel 77, lid 1, van Verordening (EU) 2023/1542)."
+        "description": "Vanaf 18 februari 2027 is een batterijpaspoort vereist voor elke LMT-batterij, elke industriële batterij met een capaciteit van meer dan 2 kWh en elke batterij voor elektrische voertuigen die in de handel wordt gebracht of in gebruik wordt genomen (Artikel 77(1) van Verordening (EU) 2023/1542). Alle andere batterijen hebben in plaats daarvan een QR-code nodig die toegang geeft tot een informatiepagina (Artikel 13(6))."
       },
       "identity": {
         "title": "Identificatie van de batterij",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Beperkt: deze individuele batterij",
         "description": "Nooit getoond in het openbare paspoort. Bijlage XIII, punt 4: informatie over deze specifieke batterij, bijgewerkt tijdens haar levensduur, uitsluitend toegankelijk voor personen met een gerechtvaardigd belang (artikel 77, lid 2)."
+      },
+      "info_page": {
+        "title": "Informatie voor de QR-codepagina",
+        "description": "Batterijen die geen paspoort nodig hebben, moeten vanaf 18 februari 2027 toch een QR-code dragen. Deze biedt toegang tot de etiketinformatie, de EU-conformiteitsverklaring en de afvalinformatie (Artikel 13(6)(b)), en voor SLI-batterijen de teruggewonnen materialen (Artikel 13(6)(c))."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Batterijcategorie",
-        "help": "Draagbare batterijen en start-, verlichtings- en ontstekingsbatterijen hebben geen batterijpaspoort nodig."
+        "help": "Batterijen voor elektrische voertuigen, LMT- en industriële batterijen van meer dan 2 kWh hebben een batterijpaspoort nodig. Alle andere batterijen hebben geen paspoort nodig, maar moeten vanaf 18 februari 2027 een QR-code dragen die toegang geeft tot een informatiepagina (Artikel 13(6)(b) van Verordening (EU) 2023/1542). Kies de overeenkomende optie en dit formulier maakt die pagina aan."
       },
       "product_name": {
         "label": "Productnaam",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Prestatie- en duurzaamheidswaarden bij een statuswijziging",
         "help": "Waarden van de in artikel 10, lid 1, bedoelde prestatie- en duurzaamheidsparameters op het moment dat de batterij in de handel werd gebracht en op het moment dat haar status wijzigde."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Nominale capaciteit (Ah)",
+        "help": "Artikel 13(2): het etiket van oplaadbare draagbare batterijen, LMT- en SLI-batterijen vermeldt de capaciteit ervan."
+      },
+      "non_rechargeable_label": {
+        "label": "Gemarkeerd als niet-oplaadbaar",
+        "help": "Artikel 13(3): niet-oplaadbare draagbare batterijen zijn voorzien van een etiket waarop staat dat zij niet-oplaadbaar zijn."
+      },
+      "minimum_average_duration": {
+        "label": "Minimale gemiddelde gebruiksduur bij specifieke toepassingen",
+        "help": "Artikel 13(3): de minimale gemiddelde gebruiksduur van de batterij bij gebruik in specifieke toepassingen, zoals vermeld op het etiket.",
+        "placeholder": "bijv. 30 uur in een digitale camera"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Teruggewonnen kobalt in de actieve materialen (%)",
+        "help": "Artikel 13(6)(c): de hoeveelheid die is teruggewonnen uit afval en aanwezig is in de actieve materialen van de batterij, berekend overeenkomstig Artikel 8. Leeg laten totdat het cijfer beschikbaar is."
+      },
+      "sli_recovered_lead": {
+        "label": "Teruggewonnen lood in de actieve materialen (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Teruggewonnen lithium in de actieve materialen (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Teruggewonnen nikkel in de actieve materialen (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Verslag over het zorgvuldigheidsbeleid (verantwoorde inkoop), indien van toepassing",
+        "help": "Verslag over het zorgvuldigheidsbeleid voor batterijen (Artikel 52(3)). De zorgvuldigheidsverplichtingen zijn van toepassing vanaf 18 augustus 2027 en alleen voor grotere bedrijven, dus dit is optioneel."
       }
     },
     "options": {
       "category": {
         "ev": "Batterij voor elektrische voertuigen",
         "lmt": "Batterij voor lichte vervoermiddelen",
-        "industrial": "Industriële batterij met een capaciteit van meer dan 2 kWh"
+        "industrial": "Industriële batterij met een capaciteit van meer dan 2 kWh",
+        "portable_rechargeable": "Draagbare batterij, oplaadbaar (bijvoorbeeld telefoon, laptop, elektrisch gereedschap)",
+        "portable_non_rechargeable": "Draagbare batterij, niet-oplaadbaar",
+        "sli": "SLI-batterij (starten, verlichting en ontsteking, bijvoorbeeld startaccu van een auto)",
+        "industrial_small": "Industriële batterij tot 2 kWh of andere batterij"
       },
       "chemistry": {
         "li_nmc": "Lithium-ion, NMC (nikkel-mangaan-kobalt)",
@@ -3306,6 +3344,9 @@
       "title": "Beperkte batterij-informatie",
       "body": "Gedetailleerde samenstelling, demontage-informatie, testverslagen en gegevens over deze individuele batterij zijn uitsluitend beschikbaar voor personen met een gerechtvaardigd belang en voor autoriteiten (artikel 77 en bijlage XIII van Verordening (EU) 2023/1542). Neem voor toegang contact op met {{contact}}.",
       "bodyNoContact": "Gedetailleerde samenstelling, demontage-informatie, testverslagen en gegevens over deze individuele batterij zijn uitsluitend beschikbaar voor personen met een gerechtvaardigd belang en voor autoriteiten (artikel 77 en bijlage XIII van Verordening (EU) 2023/1542). Neem voor toegang contact op met de fabrikant."
+    },
+    "infoPage": {
+      "badge": "Batterij-informatie"
     }
   }
 }

@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Geltungsbereich des Batteriepasses",
-        "description": "Ab dem 18. Februar 2027 ist für jede LV-Batterie, jede Industriebatterie mit einer Kapazität von mehr als 2 kWh und jede Elektrofahrzeugbatterie, die in Verkehr gebracht oder in Betrieb genommen wird, ein Batteriepass erforderlich (Artikel 77 Absatz 1 der Verordnung (EU) 2023/1542)."
+        "description": "Ab dem 18. Februar 2027 ist ein Batteriepass für jede LMT-Batterie, jede Industriebatterie mit einer Kapazität von über 2 kWh und jede Elektrofahrzeugbatterie erforderlich, die in Verkehr gebracht oder in Betrieb genommen wird (Artikel 77(1) der Verordnung (EU) 2023/1542). Alle anderen Batterien benötigen stattdessen einen QR-Code, der Zugang zu einer Informationsseite bietet (Artikel 13(6))."
       },
       "identity": {
         "title": "Identifizierung der Batterie",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Eingeschränkt: diese einzelne Batterie",
         "description": "Wird nie im öffentlichen Batteriepass angezeigt. Anhang XIII Nummer 4: Informationen über diese bestimmte Batterie, die während ihrer Lebensdauer aktualisiert werden und nur Personen mit einem berechtigten Interesse zugänglich sind (Artikel 77 Absatz 2)."
+      },
+      "info_page": {
+        "title": "Informationen für die QR-Code-Seite",
+        "description": "Batterien, die keinen Pass benötigen, tragen ab dem 18. Februar 2027 dennoch einen QR-Code. Er ermöglicht den Zugang zu den Kennzeichnungsinformationen, der EU-Konformitätserklärung und den Informationen über Abfälle (Artikel 13(6)(b)) sowie bei SLI-Batterien zu den verwerteten Materialien (Artikel 13(6)(c))."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Batteriekategorie",
-        "help": "Gerätebatterien und Starterbatterien (für Anlasser, Beleuchtung oder Zündung) benötigen keinen Batteriepass."
+        "help": "Elektrofahrzeug-, LMT- und Industriebatterien über 2 kWh benötigen einen Batteriepass. Alle anderen Batterien benötigen keinen Pass, müssen jedoch ab dem 18. Februar 2027 einen QR-Code tragen, der Zugang zu einer Informationsseite bietet (Artikel 13(6)(b) der Verordnung (EU) 2023/1542). Wählen Sie die passende Option und dieses Formular erstellt diese Seite."
       },
       "product_name": {
         "label": "Produktname",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Leistungs- und Haltbarkeitswerte bei einer Statusänderung",
         "help": "Werte der in Artikel 10 Absatz 1 genannten Leistungs- und Haltbarkeitsparameter zum Zeitpunkt des Inverkehrbringens der Batterie und zum Zeitpunkt der Änderung ihres Status."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Nennkapazität (Ah)",
+        "help": "Artikel 13(2): Das Etikett von wiederaufladbaren Geräte-, LMT- und SLI-Batterien gibt deren Kapazität an."
+      },
+      "non_rechargeable_label": {
+        "label": "Als nicht wiederaufladbar gekennzeichnet",
+        "help": "Artikel 13(3): Nicht wiederaufladbare Gerätebatterien tragen ein Etikett mit dem Hinweis, dass sie nicht wiederaufladbar sind."
+      },
+      "minimum_average_duration": {
+        "label": "Durchschnittliche Mindestbetriebsdauer bei bestimmten Anwendungen",
+        "help": "Artikel 13(3): Die durchschnittliche Mindestbetriebsdauer der Batterie bei Verwendung in bestimmten Anwendungen, wie auf dem Etikett angegeben.",
+        "placeholder": "z. B. 30 Stunden in einer Digitalkamera"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Verwertetes Kobalt in den aktiven Materialien (%)",
+        "help": "Artikel 13(6)(c): Der aus Abfällen verwertete und in den aktiven Materialien der Batterie enthaltene Anteil, berechnet gemäß Artikel 8. Leer lassen, bis der Wert verfügbar ist."
+      },
+      "sli_recovered_lead": {
+        "label": "Verwertetes Blei in den aktiven Materialien (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Verwertetes Lithium in den aktiven Materialien (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Verwertetes Nickel in den aktiven Materialien (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Bericht über die Sorgfaltspflichtenpolitik (verantwortungsvolle Beschaffung), falls zutreffend",
+        "help": "Bericht über die Sorgfaltspflichtenpolitik bezüglich Batterien (Artikel 52(3)). Die Sorgfaltspflichten gelten ab dem 18. August 2027 und nur für größere Unternehmen, daher ist diese Angabe optional."
       }
     },
     "options": {
       "category": {
         "ev": "Elektrofahrzeugbatterie",
         "lmt": "LV-Batterie (leichte Verkehrsmittel)",
-        "industrial": "Industriebatterie mit einer Kapazität von mehr als 2 kWh"
+        "industrial": "Industriebatterie mit einer Kapazität von mehr als 2 kWh",
+        "portable_rechargeable": "Gerätebatterie, wiederaufladbar (z. B. Telefon, Laptop, Elektrowerkzeug)",
+        "portable_non_rechargeable": "Gerätebatterie, nicht wiederaufladbar",
+        "sli": "SLI-Batterie (Start, Beleuchtung und Zündung, z. B. Kfz-Starterbatterie)",
+        "industrial_small": "Industriebatterie bis zu 2 kWh oder sonstige Batterie"
       },
       "chemistry": {
         "li_nmc": "Lithium-Ionen, NMC (Nickel-Mangan-Kobalt)",
@@ -3306,6 +3344,9 @@
       "title": "Eingeschränkte Batterieinformationen",
       "body": "Ausführliche Zusammensetzung, Informationen für die Zerlegung, Prüfberichte und Daten zu dieser einzelnen Batterie sind nur für Personen mit einem berechtigten Interesse und für Behörden zugänglich (Artikel 77 und Anhang XIII der Verordnung (EU) 2023/1542). Um Zugang anzufordern, wenden Sie sich an {{contact}}.",
       "bodyNoContact": "Ausführliche Zusammensetzung, Informationen für die Zerlegung, Prüfberichte und Daten zu dieser einzelnen Batterie sind nur für Personen mit einem berechtigten Interesse und für Behörden zugänglich (Artikel 77 und Anhang XIII der Verordnung (EU) 2023/1542). Um Zugang anzufordern, wenden Sie sich an den Erzeuger."
+    },
+    "infoPage": {
+      "badge": "Batterieinformationen"
     }
   }
 }

@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Batteripassets tillämpningsområde",
-        "description": "Från och med den 18 februari 2027 krävs ett batteripass för varje batteri för lätta transportmedel, varje industribatteri med en kapacitet på mer än 2 kWh och varje elfordonsbatteri som släpps ut på marknaden eller tas i bruk (artikel 77.1 i förordning (EU) 2023/1542)."
+        "description": "Från och med den 18 februari 2027 krävs ett batteripass för varje LMT-batteri, varje industribatteri med en kapacitet på över 2 kWh och varje elfordonsbatteri som släpps ut på marknaden eller tas i drift (artikel 77(1) i förordning (EU) 2023/1542). Alla andra batterier behöver i stället en QR-kod som ger åtkomst till en informationssida (artikel 13(6))."
       },
       "identity": {
         "title": "Identifiering av batteriet",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Begränsad: detta enskilda batteri",
         "description": "Visas aldrig i det offentliga passet. Punkt 4 i bilaga XIII: information om detta specifika batteri, uppdaterad under dess livstid, endast tillgänglig för personer med ett legitimt intresse (artikel 77.2)."
+      },
+      "info_page": {
+        "title": "Information för QR-kodsidan",
+        "description": "Batterier som inte behöver ett pass ska ändå vara försedda med en QR-kod från och med den 18 februari 2027. Den ger åtkomst till märkningsinformationen, EU-försäkran om överensstämmelse och avfallsinformationen (artikel 13(6)(b)), och för SLI-batterier de återvunna materialen (artikel 13(6)(c))."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Batterikategori",
-        "help": "Bärbara batterier och startbatterier (batterier för start, belysning och tändning) behöver inget batteripass."
+        "help": "Elfordonsbatterier, LMT-batterier och industribatterier över 2 kWh måste ha ett batteripass. Alla andra batterier behöver inte något pass, men från och med den 18 februari 2027 måste de vara försedda med en QR-kod som ger åtkomst till en informationssida (artikel 13(6)(b) i förordning (EU) 2023/1542). Välj det matchande alternativet så skapar detta formulär den sidan."
       },
       "product_name": {
         "label": "Produktnamn",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Prestanda- och hållbarhetsvärden vid en statusändring",
         "help": "Värden för de prestanda- och hållbarhetsparametrar som avses i artikel 10.1 när batteriet släpptes ut på marknaden och när dess status ändrades."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Nominell kapacitet (Ah)",
+        "help": "Artikel 13(2): märkningen av laddningsbara bärbara batterier, LMT- och SLI-batterier ska ange deras kapacitet."
+      },
+      "non_rechargeable_label": {
+        "label": "Märkt som icke-laddningsbart",
+        "help": "Artikel 13(3): icke-laddningsbara bärbara batterier ska vara försedda med en märkning som anger att de är icke-laddningsbara."
+      },
+      "minimum_average_duration": {
+        "label": "Genomsnittlig minimitid vid specifika tillämpningar",
+        "help": "Artikel 13(3): batteriets genomsnittliga minimitid vid användning i specifika tillämpningar, så som den anges på märkningen.",
+        "placeholder": "t.ex. 30 timmar i en digitalkamera"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Återvunnen kobolt i de aktiva materialen (%)",
+        "help": "Artikel 13(6)(c): den mängd som återvunnits från avfall och som finns i batteriets aktiva material, beräknad i enlighet med artikel 8. Lämna tomt tills uppgiften är tillgänglig."
+      },
+      "sli_recovered_lead": {
+        "label": "Återvunnet bly i de aktiva materialen (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Återvunnet litium i de aktiva materialen (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Återvunnen nickel i de aktiva materialen (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Rapport om policy för tillbörlig aktsamhet (ansvarsfull anskaffning), i tillämpliga fall",
+        "help": "Rapport om policyn för tillbörlig aktsamhet för batterier (artikel 52(3)). Skyldigheterna avseende tillbörlig aktsamhet gäller från och med den 18 augusti 2027 och endast för större företag, så detta är frivilligt."
       }
     },
     "options": {
       "category": {
         "ev": "Elfordonsbatteri",
         "lmt": "Batteri för lätta transportmedel",
-        "industrial": "Industribatteri med en kapacitet på mer än 2 kWh"
+        "industrial": "Industribatteri med en kapacitet på mer än 2 kWh",
+        "portable_rechargeable": "Bärbart batteri, laddningsbart (till exempel telefon, bärbar dator, elverktyg)",
+        "portable_non_rechargeable": "Bärbart batteri, icke-laddningsbart",
+        "sli": "SLI-batteri (start, belysning och tändning, till exempel startbatteri för bil)",
+        "industrial_small": "Industribatteri upp till 2 kWh eller annat batteri"
       },
       "chemistry": {
         "li_nmc": "Litiumjon, NMC (nickel-mangan-kobolt)",
@@ -3306,6 +3344,9 @@
       "title": "Begränsad batteriinformation",
       "body": "Detaljerad sammansättning, demonteringsinformation, provningsrapporter och data om detta enskilda batteri är endast tillgängliga för personer med ett legitimt intresse och för myndigheter (artikel 77 och bilaga XIII i förordning (EU) 2023/1542). Kontakta {{contact}} för att begära tillgång.",
       "bodyNoContact": "Detaljerad sammansättning, demonteringsinformation, provningsrapporter och data om detta enskilda batteri är endast tillgängliga för personer med ett legitimt intresse och för myndigheter (artikel 77 och bilaga XIII i förordning (EU) 2023/1542). Kontakta tillverkaren för att begära tillgång."
+    },
+    "infoPage": {
+      "badge": "Batteriinformation"
     }
   }
 }

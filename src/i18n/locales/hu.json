@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Az elemútlevél hatálya",
-        "description": "2027. február 18-tól minden forgalomba hozott vagy üzembe helyezett LMT-elemnek, 2 kWh-nál nagyobb kapacitású ipari elemnek és elektromosjármű-elemnek elemútlevéllel kell rendelkeznie (az (EU) 2023/1542 rendelet 77. cikkének (1) bekezdése)."
+        "description": "2027. február 18-tól akkumulátorútlevél szükséges minden egyes forgalomba hozott vagy üzembe helyezett LMT akkumulátorhoz, minden 2 kWh feletti kapacitású ipari akkumulátorhoz és minden villamos jármű akkumulátorához (a(z) (EU) 2023/1542 rendelet 77. cikkének (1) bekezdése). Az összes többi akkumulátornak ehelyett egy olyan QR kóddal kell rendelkeznie, amely hozzáférést biztosít egy információs oldalhoz (13. cikk (6) bekezdés)."
       },
       "identity": {
         "title": "Az elem azonosítása",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Korlátozott hozzáférés: ez az egyedi elem",
         "description": "A nyilvános útlevélben soha nem jelenik meg. XIII. melléklet 4. pontja: erre a konkrét elemre vonatkozó, az élettartama során frissített információk, amelyek kizárólag a jogos érdekkel rendelkező személyek számára hozzáférhetők (77. cikk (2) bekezdése)."
+      },
+      "info_page": {
+        "title": "Információk a(z) QR kód oldalára",
+        "description": "Azoknak az akkumulátoroknak, amelyekhez nem szükséges útlevél, 2027. február 18-tól továbbra is rendelkezniük kell QR kóddal. Ez hozzáférést biztosít a címkén szereplő információkhoz, az EU-megfelelőségi nyilatkozathoz és a hulladékkal kapcsolatos információkhoz (13. cikk (6) bekezdés b) pont), a(z) SLI akkumulátorok esetében pedig a hasznosított anyagokhoz (13. cikk (6) bekezdés c) pont)."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Elemkategória",
-        "help": "A hordozható elemekhez és az SLI-elemekhez (indításhoz, világításhoz és gyújtáshoz használt elemek) nem szükséges elemútlevél."
+        "help": "A villamos járművek akkumulátorai, a(z) LMT akkumulátorok és a 2 kWh feletti ipari akkumulátorok esetében akkumulátorútlevél szükséges. Az összes többi akkumulátorhoz nem szükséges útlevél, de 2027. február 18-tól rendelkezniük kell egy olyan QR kóddal, amely hozzáférést biztosít egy információs oldalhoz (a(z) (EU) 2023/1542 rendelet 13. cikke (6) bekezdésének b) pontja). Válassza ki a megfelelő opciót, és ez az űrlap létrehozza azt az oldalt."
       },
       "product_name": {
         "label": "Terméknév",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Teljesítmény- és tartóssági értékek a státuszt érintő változáskor",
         "help": "A 10. cikk (1) bekezdésében említett teljesítmény- és tartóssági paraméterek értékei az elem forgalomba hozatalakor, valamint a státuszát érintő változások esetén."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Névleges kapacitás (Ah)",
+        "help": "13. cikk (2) bekezdés: az újratölthető hordozható, a(z) LMT és a(z) SLI akkumulátorok címkéjén fel kell tüntetni azok kapacitását."
+      },
+      "non_rechargeable_label": {
+        "label": "Nem újratölthetőként megjelölve",
+        "help": "13. cikk (3) bekezdés: a nem újratölthető hordozható akkumulátorokat olyan címkével kell ellátni, amely jelzi, hogy azok nem újratölthetők."
+      },
+      "minimum_average_duration": {
+        "label": "Minimális átlagos időtartam meghatározott alkalmazásokban",
+        "help": "13. cikk (3) bekezdés: az akkumulátor minimális átlagos időtartama meghatározott alkalmazásokban történő használat esetén, a címkén feltüntetettek szerint.",
+        "placeholder": "pl. 30 óra digitális fényképezőgépben"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Az aktív anyagokban található hasznosított kobalt (%)",
+        "help": "13. cikk (6) bekezdés c) pont: a hulladékból hasznosított és az akkumulátor aktív anyagaiban jelen lévő mennyiség, a 8. cikknek megfelelően kiszámítva. Hagyja üresen, amíg az adat nem áll rendelkezésre."
+      },
+      "sli_recovered_lead": {
+        "label": "Az aktív anyagokban található hasznosított ólom (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Az aktív anyagokban található hasznosított lítium (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Az aktív anyagokban található hasznosított nikkel (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Jelentés a kellő gondosságra vonatkozó politikáról (felelős beszerzés), adott esetben",
+        "help": "Jelentés az akkumulátorokra vonatkozó kellő gondossági politikáról (52. cikk (3) bekezdés). A kellő gondossági kötelezettségek 2027. augusztus 18-tól és kizárólag a nagyobb vállalatokra alkalmazandók, ezért ez opcionális."
       }
     },
     "options": {
       "category": {
         "ev": "Elektromosjármű-elem",
         "lmt": "LMT-elem (könnyűszállítóeszköz-elem)",
-        "industrial": "2 kWh-nál nagyobb kapacitású ipari elem"
+        "industrial": "2 kWh-nál nagyobb kapacitású ipari elem",
+        "portable_rechargeable": "Hordozható akkumulátor, újratölthető (például telefon, laptop, elektromos kéziszerszám)",
+        "portable_non_rechargeable": "Hordozható akkumulátor, nem újratölthető",
+        "sli": "SLI akkumulátor (indítás, világítás és gyújtás, például gépjármű-indítóakkumulátor)",
+        "industrial_small": "Ipari akkumulátor legfeljebb 2 kWh kapacitásig vagy egyéb akkumulátor"
       },
       "chemistry": {
         "li_nmc": "Lítiumion, NMC (nikkel-mangán-kobalt)",
@@ -3306,6 +3344,9 @@
       "title": "Korlátozott hozzáférésű információk az elemről",
       "body": "A részletes összetétel, a szétszerelési információk, a vizsgálati jelentések és az erre az egyedi elemre vonatkozó adatok kizárólag a jogos érdekkel rendelkező személyek és a hatóságok számára hozzáférhetők (az (EU) 2023/1542 rendelet 77. cikke és XIII. melléklete). Hozzáférés kérelmezéséhez forduljon ide: {{contact}}.",
       "bodyNoContact": "A részletes összetétel, a szétszerelési információk, a vizsgálati jelentések és az erre az egyedi elemre vonatkozó adatok kizárólag a jogos érdekkel rendelkező személyek és a hatóságok számára hozzáférhetők (az (EU) 2023/1542 rendelet 77. cikke és XIII. melléklete). Hozzáférés kérelmezéséhez forduljon az előállítóhoz."
+    },
+    "infoPage": {
+      "badge": "Akkumulátor-információk"
     }
   }
 }

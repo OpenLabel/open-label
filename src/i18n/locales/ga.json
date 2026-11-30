@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Raon feidhme an phas ceallra",
-        "description": "Ón 18 Feabhra 2027, tá pas ceallra ag teastáil do gach ceallra LMT, do gach ceallra tionsclaíoch ag a bhfuil toilleadh níos mó ná 2 kWh agus do gach ceallra feithiclí leictreacha a chuirtear ar an margadh nó a chuirtear i seirbhís (Airteagal 77(1) de Rialachán (AE) 2023/1542)."
+        "description": "Ón 18 Feabhra 2027 ceanglaítear pas ceallra a bheith ag gach ceallra LMT, gach ceallra tionsclaíoch a bhfuil acmhainn os cionn 2 kWh aige agus gach ceallra feithicle leictrí a chuirtear ar an margadh nó a chuirtear i seirbhís (Airteagal 77(1) de Rialachán (EU) 2023/1542). Teastaíonn cód QR ó gach ceallra eile a thabharfaidh rochtain ar leathanach faisnéise ina ionad sin (Airteagal 13(6))."
       },
       "identity": {
         "title": "Sainaithint an cheallra",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Srianta: an ceallra aonair seo",
         "description": "Ní thaispeántar riamh é ar an bpas poiblí. Pointe 4 d'Iarscríbhinn XIII: faisnéis maidir leis an gceallra aonair seo, a nuashonraítear le linn a shaolré, inrochtana amháin ag daoine a bhfuil leas dlisteanach acu (Airteagal 77(2))."
+      },
+      "info_page": {
+        "title": "Faisnéis do leathanach an chóid QR",
+        "description": "Ceallraí nach dteastaíonn pas uathu, beidh cód QR orthu fós ón 18 Feabhra 2027. Tugann sé rochtain ar fhaisnéis an lipéid, ar dhearbhú comhréireachta AE agus ar fhaisnéis faoi dhramhaíl (Airteagal 13(6)(b)), agus i gcás ceallraí SLI ar na hábhair aisghafa (Airteagal 13(6)(c))."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Catagóir an cheallra",
-        "help": "Níl pas ceallra ag teastáil do cheallraí inaistrithe ná do cheallraí SLI (ceallraí dúiseachta, soilsithe agus adhainte)."
+        "help": "Teastaíonn pas ceallra ó cheallraí feithiclí leictreacha, ó cheallraí LMT agus ó cheallraí tionsclaíocha os cionn 2 kWh. Ní theastaíonn pas ó gach ceallra eile, ach ón 18 Feabhra 2027 ní mór cód QR a bheith orthu a thabharfaidh rochtain ar leathanach faisnéise (Airteagal 13(6)(b) de Rialachán (EU) 2023/1542). Roghnaigh an rogha chomhfhreagrach agus cruthóidh an fhoirm seo an leathanach sin."
       },
       "product_name": {
         "label": "Ainm an táirge",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Luachanna feidhmíochta agus marthanachta ag athrú stádais",
         "help": "Na luachanna le haghaidh paraiméadair feidhmíochta agus mharthanachta dá dtagraítear in Airteagal 10(1) nuair a cuireadh an ceallra ar an margadh agus nuair a athraíodh a stádas."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Acmhainn rátáilte (Ah)",
+        "help": "Airteagal 13(2): léirítear a n-acmhainn ar lipéad ceallraí iniompartha in-athluchtaithe, ceallraí LMT agus ceallraí SLI."
+      },
+      "non_rechargeable_label": {
+        "label": "Marcáilte mar neamh-in-athluchtaithe",
+        "help": "Airteagal 13(3): beidh lipéad ar cheallraí iniompartha neamh-in-athluchtaithe a léiríonn go bhfuil siad neamh-in-athluchtaithe."
+      },
+      "minimum_average_duration": {
+        "label": "Meánfhad íosta in iarratais shonracha",
+        "help": "Airteagal 13(3): meánfhad íosta an cheallra nuair a úsáidtear é in iarratais shonracha, mar a léirítear ar an lipéad.",
+        "placeholder": "m.sh., 30 uair an chloig i gceamara digiteach"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Cóbalt aisghafa sna hábhair ghníomhacha (%)",
+        "help": "Airteagal 13(6)(c): an méid a aisghabhtar ó dhramhaíl agus atá i láthair in ábhair ghníomhacha an cheallra, arna ríomh i gcomhréir le hAirteagal 8. Fág folamh é go dtí go mbeidh an figiúr ar fáil."
+      },
+      "sli_recovered_lead": {
+        "label": "Luaidhe aisghafa sna hábhair ghníomhacha (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Litiam aisghafa sna hábhair ghníomhacha (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Nicil aisghafa sna hábhair ghníomhacha (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Tuarascáil ar bheartas díchill chuí (foinsiú freagrach), más infheidhme",
+        "help": "Tuarascáil ar bheartas díchill chuí ceallraí (Airteagal 52(3)). Beidh feidhm ag na hoibleagáidí díchill chuí ón 18 Lúnasa 2027 agus maidir le cuideachtaí níos mó amháin, mar sin tá sé seo roghnach."
       }
     },
     "options": {
       "category": {
         "ev": "Ceallra feithiclí leictreacha",
         "lmt": "Ceallra LMT (ceallra modhanna éadroma iompair)",
-        "industrial": "Ceallra tionsclaíoch ag a bhfuil toilleadh níos mó ná 2 kWh"
+        "industrial": "Ceallra tionsclaíoch ag a bhfuil toilleadh níos mó ná 2 kWh",
+        "portable_rechargeable": "Ceallra iniompartha, in-athluchtaithe (mar shampla fón, ríomhaire glúine, uirlis chumhachta)",
+        "portable_non_rechargeable": "Ceallra iniompartha, neamh-in-athluchtaithe",
+        "sli": "Ceallra SLI (tosú, soilsiú agus adhaint, mar shampla ceallra tosaithe cairr)",
+        "industrial_small": "Ceallra tionsclaíoch suas le 2 kWh nó ceallra eile"
       },
       "chemistry": {
         "li_nmc": "Litiam-ian, NMC (nicil, mangainéis, cóbalt)",
@@ -3306,6 +3344,9 @@
       "title": "Faisnéis shrianta faoin gceallra",
       "body": "Níl an comhdhéanamh mionsonraithe, an fhaisnéis díchóimeála, na tuarascálacha tástála ná na sonraí faoin gceallra aonair seo ar fáil ach do dhaoine a bhfuil leas dlisteanach acu agus d'údaráis (Airteagal 77 agus Iarscríbhinn XIII de Rialachán (AE) 2023/1542). Chun rochtain a iarraidh, déan teagmháil le {{contact}}.",
       "bodyNoContact": "Níl an comhdhéanamh mionsonraithe, an fhaisnéis díchóimeála, na tuarascálacha tástála ná na sonraí faoin gceallra aonair seo ar fáil ach do dhaoine a bhfuil leas dlisteanach acu agus d'údaráis (Airteagal 77 agus Iarscríbhinn XIII de Rialachán (AE) 2023/1542). Chun rochtain a iarraidh, déan teagmháil leis an monaróir."
+    },
+    "infoPage": {
+      "badge": "Faisnéis faoin gceallra"
     }
   }
 }

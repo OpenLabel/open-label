@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Kamp ta' applikazzjoni tal-passaport tal-batteriji",
-        "description": "Mit-18 ta' Frar 2027, passaport tal-batteriji huwa meħtieġ għal kull batterija LMT, kull batterija industrijali b'kapaċità akbar minn 2 kWh u kull batterija tal-vetturi elettriċi mqiegħda fis-suq jew fis-servizz (l-Artikolu 77(1) tar-Regolament (UE) 2023/1542)."
+        "description": "Mit-18 ta' Frar 2027 passaport tal-batterija huwa meħtieġ għal kull batterija LMT, kull batterija industrijali b'kapaċità ta' aktar minn 2 kWh u kull batterija ta' vettura elettrika mqiegħda fis-suq jew imħaddma (l-Artikolu 77(1) tar-Regolament (EU) 2023/1542). Il-batteriji l-oħra kollha jeħtieġu kodiċi QR li minflok jagħti aċċess għal paġna ta' informazzjoni (l-Artikolu 13(6))."
       },
       "identity": {
         "title": "Identifikazzjoni tal-batterija",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Ristrett: din il-batterija individwali",
         "description": "Qatt ma jintwera fuq il-passaport pubbliku. Il-punt 4 tal-Anness XIII: informazzjoni dwar din il-batterija speċifika, aġġornata matul il-ħajja tagħha, aċċessibbli biss għal persuni b'interess leġittimu (l-Artikolu 77(2))."
+      },
+      "info_page": {
+        "title": "Informazzjoni għall-paġna tal-kodiċi QR",
+        "description": "Il-batteriji li m'għandhomx bżonn passaport xorta jkollhom kodiċi QR mit-18 ta' Frar 2027. Dan jagħti aċċess għall-informazzjoni tat-tikketta, id-dikjarazzjoni ta' konformità tal-UE u l-informazzjoni dwar l-iskart (l-Artikolu 13(6)(b)), u għall-batteriji SLI il-materjali rkuprati (l-Artikolu 13(6)(c))."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Kategorija tal-batterija",
-        "help": "Il-batteriji portabbli u l-batteriji SLI (batteriji għall-istartjar, it-tidwil u t-tqabbid) ma għandhomx bżonn passaport tal-batteriji."
+        "help": "Il-batteriji tal-vetturi elettriċi, LMT u dawk industrijali ta' aktar minn 2 kWh jeħtieġu passaport tal-batterija. Il-batteriji l-oħra kollha m'għandhomx bżonn passaport, iżda mit-18 ta' Frar 2027 irid ikollhom kodiċi QR li jagħti aċċess għal paġna ta' informazzjoni (l-Artikolu 13(6)(b) tar-Regolament (EU) 2023/1542). Agħżel l-għażla korrispondenti u din il-formola toħloq dik il-paġna."
       },
       "product_name": {
         "label": "Isem il-prodott",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Valuri tal-prestazzjoni u tad-durabbiltà meta jinbidel l-istatus",
         "help": "Il-valuri għall-parametri tal-prestazzjoni u tad-durabbiltà msemmija fl-Artikolu 10(1) meta l-batterija tqiegħdet fis-suq u meta nbidel l-istatus tagħha."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Kapaċità nominali (Ah)",
+        "help": "L-Artikolu 13(2): it-tikketta ta' batteriji portabbli rikarikabbli, LMT u SLI tindika l-kapaċità tagħhom."
+      },
+      "non_rechargeable_label": {
+        "label": "Immarkata bħala mhux rikarikabbli",
+        "help": "L-Artikolu 13(3): il-batteriji portabbli mhux rikarikabbli jkollhom tikketta li tindika li mhumiex rikarikabbli."
+      },
+      "minimum_average_duration": {
+        "label": "Durata medja minima f'applikazzjonijiet speċifiċi",
+        "help": "L-Artikolu 13(3): id-durata medja minima tal-batterija meta tintuża f'applikazzjonijiet speċifiċi, kif muri fuq it-tikketta.",
+        "placeholder": "eż., 30 siegħa f'kamera diġitali"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Kobalt irkuprat fil-materjali attivi (%)",
+        "help": "L-Artikolu 13(6)(c): l-ammont irkuprat mill-iskart u preżenti fil-materjali attivi tal-batterija, ikkalkolat f'konformità mal-Artikolu 8. Ħallih vojt sakemm tkun disponibbli ċ-ċifra."
+      },
+      "sli_recovered_lead": {
+        "label": "Ċomb irkuprat fil-materjali attivi (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Litju rkuprat fil-materjali attivi (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Nikil irkuprat fil-materjali attivi (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Rapport dwar il-politika ta' diliġenza dovuta (akkwist responsabbli), jekk applikabbli",
+        "help": "Rapport dwar il-politika ta' diliġenza dovuta tal-batteriji (l-Artikolu 52(3)). L-obbligi ta' diliġenza dovuta japplikaw mit-18 ta' Awwissu 2027 u għal kumpaniji akbar biss, għalhekk dan huwa fakultattiv."
       }
     },
     "options": {
       "category": {
         "ev": "Batterija ta' vetturi elettriċi",
         "lmt": "Batterija LMT (batterija ta' mezzi tat-trasport ħfief)",
-        "industrial": "Batterija industrijali b'kapaċità ta' aktar minn 2 kWh"
+        "industrial": "Batterija industrijali b'kapaċità ta' aktar minn 2 kWh",
+        "portable_rechargeable": "Batterija portabbli, rikarikabbli (pereżempju mowbajl, laptop, għodda elettrika)",
+        "portable_non_rechargeable": "Batterija portabbli, mhux rikarikabbli",
+        "sli": "Batterija SLI (għall-istartjar, id-dawl u t-tqabbid, pereżempju batterija tal-istartjar tal-karozza)",
+        "industrial_small": "Batterija industrijali sa 2 kWh jew batterija oħra"
       },
       "chemistry": {
         "li_nmc": "Joni tal-litju, NMC (nikil, manganiż, kobalt)",
@@ -3306,6 +3344,9 @@
       "title": "Informazzjoni ristretta dwar il-batterija",
       "body": "Il-kompożizzjoni dettaljata, l-informazzjoni dwar iż-żarmar, ir-rapporti tat-testijiet u d-data dwar din il-batterija individwali huma disponibbli biss għal persuni b'interess leġittimu u għall-awtoritajiet (l-Artikolu 77 u l-Anness XIII tar-Regolament (UE) 2023/1542). Biex titlob aċċess, ikkuntattja lil {{contact}}.",
       "bodyNoContact": "Il-kompożizzjoni dettaljata, l-informazzjoni dwar iż-żarmar, ir-rapporti tat-testijiet u d-data dwar din il-batterija individwali huma disponibbli biss għal persuni b'interess leġittimu u għall-awtoritajiet (l-Artikolu 77 u l-Anness XIII tar-Regolament (UE) 2023/1542). Biex titlob aċċess, ikkuntattja lill-manifattur."
+    },
+    "infoPage": {
+      "badge": "Informazzjoni dwar il-batterija"
     }
   }
 }

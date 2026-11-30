@@ -141,6 +141,7 @@ const batteryKeys = [
   BATTERY_RESTRICTED_NOTICE.titleKey,
   BATTERY_RESTRICTED_NOTICE.bodyKey,
   BATTERY_RESTRICTED_NOTICE.bodyNoContactKey,
+  "battery.infoPage.badge",
   ...collectTemplateKeys(batteryTemplate),
 ].sort();
 

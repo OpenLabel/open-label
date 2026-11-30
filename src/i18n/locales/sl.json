@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Področje uporabe potnega lista baterije",
-        "description": "Od 18. februarja 2027 se potni list baterije zahteva za vsako baterijo za lahka vozila, vsako industrijsko baterijo z zmogljivostjo nad 2 kWh in vsako baterijo za električna vozila, dano na trg ali v uporabo (člen 77(1) Uredbe (EU) 2023/1542)."
+        "description": "Od 18. februarja 2027 se potni list za baterije zahteva za vsako baterijo LMT, vsako industrijsko baterijo z zmogljivostjo nad 2 kWh in vsako baterijo za električna vozila, dano na trg ali v uporabo (člen 77(1) Uredbe (EU) 2023/1542). Vse druge baterije namesto tega potrebujejo kodo QR, ki omogoča dostop do informacijske strani (člen 13(6))."
       },
       "identity": {
         "title": "Identifikacija baterije",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Omejen dostop: ta posamezna baterija",
         "description": "Nikoli se ne prikaže v javnem potnem listu baterije. Točka 4 Priloge XIII: informacije o tej posamezni bateriji, posodobljene med njeno življenjsko dobo, dostopne samo osebam z zakonitim interesom (člen 77(2))."
+      },
+      "info_page": {
+        "title": "Informacije za stran s kodo QR",
+        "description": "Baterije, za katere potni list ni potreben, morajo od 18. februarja 2027 še vedno imeti kodo QR. Ta omogoča dostop do informacij na etiketi, izjave EU o skladnosti in informacij o odpadkih (člen 13(6)(b)), za baterije SLI pa do materialov, pridobljenih iz odpadkov (člen 13(6)(c))."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Kategorija baterije",
-        "help": "Prenosne baterije in baterije SLI (baterije za zagon, osvetljavo in vžig) ne potrebujejo potnega lista baterije."
+        "help": "Baterije za električna vozila, baterije LMT in industrijske baterije z zmogljivostjo nad 2 kWh potrebujejo potni list za baterije. Vse druge baterije ne potrebujejo potnega lista, vendar morajo od 18. februarja 2027 imeti kodo QR, ki omogoča dostop do informacijske strani (člen 13(6)(b) Uredbe (EU) 2023/1542). Izberite ustrezno možnost in ta obrazec bo ustvaril to stran."
       },
       "product_name": {
         "label": "Ime izdelka",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Vrednosti parametrov delovanja in trajnosti ob spremembi statusa",
         "help": "Vrednosti parametrov delovanja in trajnosti iz člena 10(1), ko se baterija da na trg in ko se spremeni njen status."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Nazivna zmogljivost (Ah)",
+        "help": "Člen 13(2): na etiketi prenosnih baterij za ponovno polnjenje, baterij LMT in baterij SLI je navedena njihova zmogljivost."
+      },
+      "non_rechargeable_label": {
+        "label": "Označeno kot baterija brez možnosti ponovnega polnjenja",
+        "help": "Člen 13(3): prenosne baterije brez možnosti ponovnega polnjenja imajo etiketo, ki označuje, da so brez možnosti ponovnega polnjenja."
+      },
+      "minimum_average_duration": {
+        "label": "Najkrajši povprečni čas trajanja pri uporabi v posebnih aplikacijah",
+        "help": "Člen 13(3): najkrajši povprečni čas trajanja baterije pri uporabi v posebnih aplikacijah, kot je naveden na etiketi.",
+        "placeholder": "npr. 30 ur v digitalnem fotoaparatu"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Kobalt, pridobljen iz odpadkov, v aktivnih materialih (%)",
+        "help": "Člen 13(6)(c): količina, pridobljena iz odpadkov in prisotna v aktivnih materialih baterije, izračunana v skladu s členom 8. Pustite prazno, dokler podatek ni na voljo."
+      },
+      "sli_recovered_lead": {
+        "label": "Svinec, pridobljen iz odpadkov, v aktivnih materialih (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Litij, pridobljen iz odpadkov, v aktivnih materialih (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Nikelj, pridobljen iz odpadkov, v aktivnih materialih (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Poročilo o politiki primerne skrbnosti (odgovorno pridobivanje virov), če je ustrezno",
+        "help": "Poročilo o politiki primerne skrbnosti za baterije (člen 52(3)). Obveznosti glede primerne skrbnosti se uporabljajo od 18. avgusta 2027 in le za večja podjetja, zato je to neobvezno."
       }
     },
     "options": {
       "category": {
         "ev": "Baterija za električna vozila",
         "lmt": "Baterija za lahka vozila",
-        "industrial": "Industrijska baterija z zmogljivostjo nad 2 kWh"
+        "industrial": "Industrijska baterija z zmogljivostjo nad 2 kWh",
+        "portable_rechargeable": "Prenosna baterija za ponovno polnjenje (na primer telefon, prenosnik, električno orodje)",
+        "portable_non_rechargeable": "Prenosna baterija brez možnosti ponovnega polnjenja",
+        "sli": "Baterija SLI (zaganjanje, razsvetljava in vžig, na primer avtomobilska zagonska baterija)",
+        "industrial_small": "Industrijska baterija do 2 kWh ali druga baterija"
       },
       "chemistry": {
         "li_nmc": "Litij-ionska, NMC (nikelj, mangan, kobalt)",
@@ -3306,6 +3344,9 @@
       "title": "Informacije o bateriji z omejenim dostopom",
       "body": "Podrobna sestava, informacije o razstavljanju, poročila o rezultatih preizkusa in podatki o tej posamezni bateriji so dostopni samo osebam z zakonitim interesom in organom (člen 77 in Priloga XIII k Uredbi (EU) 2023/1542). Za dostop se obrnite na: {{contact}}.",
       "bodyNoContact": "Podrobna sestava, informacije o razstavljanju, poročila o rezultatih preizkusa in podatki o tej posamezni bateriji so dostopni samo osebam z zakonitim interesom in organom (člen 77 in Priloga XIII k Uredbi (EU) 2023/1542). Za dostop se obrnite na izdelovalca."
+    },
+    "infoPage": {
+      "badge": "Informacije o bateriji"
     }
   }
 }

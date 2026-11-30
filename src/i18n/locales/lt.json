@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Baterijos paso taikymo sritis",
-        "description": "Nuo 2027 m. vasario 18 d. baterijos pasas privalomas kiekvienai rinkai pateiktai arba pradėtai naudoti mažųjų transporto priemonių baterijai, kiekvienai pramoninei baterijai, kurios talpa didesnė nei 2 kWh, ir kiekvienai elektrinių transporto priemonių baterijai (Reglamento (ES) 2023/1542 77 straipsnio 1 dalis)."
+        "description": "Nuo 2027 m. vasario 18 d. baterijos pasas reikalaujamas kiekvienai LMT baterijai, kiekvienai pramoninei baterijai, kurios talpa viršija 2 kWh, ir kiekvienai pateikiamai rinkai arba pradedamai naudoti elektromobilių baterijai (Reglamento (EU) 2023/1542 77 straipsnio 1 dalis). Visoms kitoms baterijoms vietoj to reikalingas QR kodas, suteikiantis prieigą prie informacijos puslapio (13 straipsnio 6 dalis)."
       },
       "identity": {
         "title": "Baterijos identifikavimas",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Ribota prieiga: ši konkreti baterija",
         "description": "Niekada nerodoma viešajame pase. XIII priedo 4 punktas: informacija apie šią konkrečią bateriją, atnaujinama per visą jos tarnavimo laiką, prieinama tik teisėtą interesą turintiems asmenims (77 straipsnio 2 dalis)."
+      },
+      "info_page": {
+        "title": "Informacija QR kodo puslapiui",
+        "description": "Baterijos, kurioms pasas nereikalingas, nuo 2027 m. vasario 18 d. vis tiek turi turėti QR kodą. Jis suteikia prieigą prie etiketės informacijos, ES atitikties deklaracijos ir informacijos apie atliekas (13 straipsnio 6 dalies b punktas), o SLI baterijų atveju – prie informacijos apie regeneruotas medžiagas (13 straipsnio 6 dalies c punktas)."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Baterijos kategorija",
-        "help": "Nešiojamosioms baterijoms ir automobilių baterijoms (automobilio apšvietimui, starterio ar variklio paleidimui skirtoms baterijoms) baterijos paso nereikia."
+        "help": "Elektromobilių, LMT ir pramoninėms baterijoms, kurių talpa viršija 2 kWh, reikalingas baterijos pasas. Visoms kitoms baterijoms pasas nėra reikalingas, tačiau nuo 2027 m. vasario 18 d. jos turi turėti QR kodą, suteikiantį prieigą prie informacijos puslapio (Reglamento (EU) 2023/1542 13 straipsnio 6 dalies b punktas). Pasirinkite atitinkamą parinktį ir ši forma sukurs tą puslapį."
       },
       "product_name": {
         "label": "Produkto pavadinimas",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Eksploatacinių savybių ir patvarumo vertės pakeitus statusą",
         "help": "10 straipsnio 1 dalyje nurodytų eksploatacinių savybių ir patvarumo parametrų vertės baterijos pateikimo rinkai metu ir pakeitus jos statusą."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Vardinis talpumas (Ah)",
+        "help": "13 straipsnio 2 dalis: įkraunamųjų nešiojamųjų, LMT ir SLI baterijų etiketėje nurodomas jų talpumas."
+      },
+      "non_rechargeable_label": {
+        "label": "Paženklinta kaip neįkraunamoji",
+        "help": "13 straipsnio 3 dalis: neįkraunamosios nešiojamosios baterijos ženklinamos etikete, kuria nurodoma, kad jos yra neįkraunamosios."
+      },
+      "minimum_average_duration": {
+        "label": "Mažiausia vidutinė trukmė konkrečiais naudojimo atvejais",
+        "help": "13 straipsnio 3 dalis: mažiausia vidutinė baterijos trukmė, kai ji naudojama specialiems tikslams, kaip nurodyta etiketėje.",
+        "placeholder": "pvz., 30 valandų skaitmeniniame fotoaparate"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Regeneruotas kobaltas aktyviosiose medžiagose (%)",
+        "help": "13 straipsnio 6 dalies c punktas: iš atliekų regeneruotas ir baterijos aktyviosiose medžiagose esantis kiekis, apskaičiuotas pagal 8 straipsnį. Palikite tuščią, kol duomenys nėra prieinami."
+      },
+      "sli_recovered_lead": {
+        "label": "Regeneruotas švinas aktyviosiose medžiagose (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Regeneruotas litis aktyviosiose medžiagose (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Regeneruotas nikelis aktyviosiose medžiagose (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Išsamaus patikrinimo politikos ataskaita (atsakingas žaliavų pirkimas), jei taikoma",
+        "help": "Baterijų išsamaus patikrinimo politikos ataskaita (52 straipsnio 3 dalis). Išsamaus patikrinimo prievolės taikomos nuo 2027 m. rugpjūčio 18 d. ir tik didesnėms įmonėms, todėl tai neprivaloma."
       }
     },
     "options": {
       "category": {
         "ev": "Elektrinių transporto priemonių baterija",
         "lmt": "Mažųjų transporto priemonių baterija",
-        "industrial": "Pramoninė baterija, kurios talpa didesnė nei 2 kWh"
+        "industrial": "Pramoninė baterija, kurios talpa didesnė nei 2 kWh",
+        "portable_rechargeable": "Nešiojamoji baterija, įkraunamoji (pavyzdžiui, telefonas, nešiojamasis kompiuteris, elektrinis įrankis)",
+        "portable_non_rechargeable": "Nešiojamoji baterija, neįkraunamoji",
+        "sli": "SLI baterija (užvedimo, apšvietimo ir uždegimo, pavyzdžiui, automobilio starterio baterija)",
+        "industrial_small": "Pramoninė baterija iki 2 kWh arba kita baterija"
       },
       "chemistry": {
         "li_nmc": "Ličio jonų, NMC (nikelis, manganas, kobaltas)",
@@ -3306,6 +3344,9 @@
       "title": "Ribotos prieigos informacija apie bateriją",
       "body": "Išsami sudėtis, informacija apie išmontavimą, bandymų ataskaitos ir duomenys apie šią konkrečią bateriją prieinami tik teisėtą interesą turintiems asmenims ir institucijoms (Reglamento (ES) 2023/1542 77 straipsnis ir XIII priedas). Norėdami gauti prieigą, kreipkitės: {{contact}}.",
       "bodyNoContact": "Išsami sudėtis, informacija apie išmontavimą, bandymų ataskaitos ir duomenys apie šią konkrečią bateriją prieinami tik teisėtą interesą turintiems asmenims ir institucijoms (Reglamento (ES) 2023/1542 77 straipsnis ir XIII priedas). Norėdami gauti prieigą, kreipkitės į fizinį gamintoją."
+    },
+    "infoPage": {
+      "badge": "Informacija apie bateriją"
     }
   }
 }

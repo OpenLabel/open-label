@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Âmbito do passaporte de bateria",
-        "description": "A partir de 18 de fevereiro de 2027, é exigido um passaporte de bateria para cada bateria de meios de transporte ligeiros, cada bateria industrial com capacidade superior a 2 kWh e cada bateria de veículo elétrico colocada no mercado ou colocada em serviço (artigo 77.º, n.º 1, do Regulamento (UE) 2023/1542)."
+        "description": "A partir de 18 de fevereiro de 2027, é exigido um passaporte da bateria para cada bateria LMT, cada bateria industrial com capacidade superior a 2 kWh e cada bateria de veículos elétricos colocada no mercado ou em serviço (artigo 77.º, n.º 1, do Regulamento (EU) 2023/1542). Em contrapartida, todas as outras baterias necessitam de um código QR que dê acesso a uma página de informações (artigo 13.º, n.º 6)."
       },
       "identity": {
         "title": "Identificação da bateria",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Acesso restrito: esta bateria individual",
         "description": "Nunca apresentado no passaporte público. Ponto 4 do anexo XIII: informações sobre esta bateria específica, atualizadas ao longo da sua vida, acessíveis apenas a pessoas com um interesse legítimo (artigo 77.º, n.º 2)."
+      },
+      "info_page": {
+        "title": "Informações para a página do código QR",
+        "description": "As baterias que não necessitam de passaporte continuam a ostentar um código QR a partir de 18 de fevereiro de 2027. Este dá acesso às informações do rótulo, à declaração UE de conformidade e às informações relativas a resíduos (artigo 13.º, n.º 6, alínea b)) e, no caso das baterias SLI, aos materiais recuperados (artigo 13.º, n.º 6, alínea c))."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Categoria da bateria",
-        "help": "As baterias portáteis e as baterias de arranque, iluminação e ignição (SLI) não precisam de passaporte de bateria."
+        "help": "As baterias de veículos elétricos, as baterias LMT e as baterias industriais com capacidade superior a 2 kWh necessitam de um passaporte da bateria. Todas as outras baterias não necessitam de passaporte, mas, a partir de 18 de fevereiro de 2027, devem ostentar um código QR que dê acesso a uma página de informações (artigo 13.º, n.º 6, alínea b), do Regulamento (EU) 2023/1542). Escolha a opção correspondente para que este formulário crie essa página."
       },
       "product_name": {
         "label": "Nome do produto",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Valores de desempenho e durabilidade numa mudança de estado",
         "help": "Valores dos parâmetros de desempenho e durabilidade referidos no artigo 10.º, n.º 1, quando a bateria foi colocada no mercado e quando o seu estado mudou."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Capacidade nominal (Ah)",
+        "help": "Artigo 13.º, n.º 2: o rótulo das baterias portáteis recarregáveis, LMT e SLI indica a respetiva capacidade."
+      },
+      "non_rechargeable_label": {
+        "label": "Marcada como não recarregável",
+        "help": "Artigo 13.º, n.º 3: as baterias portáteis não recarregáveis ostentam um rótulo indicando que não são recarregáveis."
+      },
+      "minimum_average_duration": {
+        "label": "Duração média mínima em aplicações específicas",
+        "help": "Artigo 13.º, n.º 3: a duração média mínima da bateria quando utilizada em aplicações específicas, tal como indicada no rótulo.",
+        "placeholder": "p. ex., 30 horas numa câmara digital"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Cobalto recuperado nos materiais ativos (%)",
+        "help": "Artigo 13.º, n.º 6, alínea c): a quantidade recuperada de resíduos e presente nos materiais ativos da bateria, calculada nos termos do artigo 8.º. Deixar em branco até o valor estar disponível."
+      },
+      "sli_recovered_lead": {
+        "label": "Chumbo recuperado nos materiais ativos (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Lítio recuperado nos materiais ativos (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Níquel recuperado nos materiais ativos (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Relatório sobre a política de diligência devida (aprovisionamento responsável), se aplicável",
+        "help": "Relatório sobre a política de diligência devida relativa às baterias (artigo 52.º, n.º 3). As obrigações de diligência devida são aplicáveis a partir de 18 de agosto de 2027 e apenas a empresas de maior dimensão, pelo que este campo é facultativo."
       }
     },
     "options": {
       "category": {
         "ev": "Bateria de veículo elétrico",
         "lmt": "Bateria de meios de transporte ligeiros",
-        "industrial": "Bateria industrial com capacidade superior a 2 kWh"
+        "industrial": "Bateria industrial com capacidade superior a 2 kWh",
+        "portable_rechargeable": "Bateria portátil recarregável (por exemplo, telemóvel, computador portátil, ferramenta elétrica)",
+        "portable_non_rechargeable": "Bateria portátil não recarregável",
+        "sli": "Bateria SLI (de arranque, iluminação e ignição, por exemplo, bateria de arranque para automóveis)",
+        "industrial_small": "Bateria industrial até 2 kWh ou outra bateria"
       },
       "chemistry": {
         "li_nmc": "Iões de lítio, NMC (níquel manganês cobalto)",
@@ -3306,6 +3344,9 @@
       "title": "Informações restritas da bateria",
       "body": "A composição detalhada, as informações de desmantelamento, os relatórios de ensaios e os dados desta bateria individual só estão disponíveis para pessoas com um interesse legítimo e para as autoridades (artigo 77.º e anexo XIII do Regulamento (UE) 2023/1542). Para pedir acesso, contacte {{contact}}.",
       "bodyNoContact": "A composição detalhada, as informações de desmantelamento, os relatórios de ensaios e os dados desta bateria individual só estão disponíveis para pessoas com um interesse legítimo e para as autoridades (artigo 77.º e anexo XIII do Regulamento (UE) 2023/1542). Para pedir acesso, contacte o fabricante."
+    },
+    "infoPage": {
+      "badge": "Informações sobre a bateria"
     }
   }
 }

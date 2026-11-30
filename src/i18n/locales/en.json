@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Battery passport scope",
-        "description": "From 18 February 2027 a battery passport is required for each LMT battery, each industrial battery with a capacity above 2 kWh and each electric vehicle battery placed on the market or put into service (Article 77(1) of Regulation (EU) 2023/1542)."
+        "description": "From 18 February 2027 a battery passport is required for each LMT battery, each industrial battery with a capacity above 2 kWh and each electric vehicle battery placed on the market or put into service (Article 77(1) of Regulation (EU) 2023/1542). All other batteries need a QR code that gives access to an information page instead (Article 13(6))."
       },
       "identity": {
         "title": "Battery identification",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Restricted: this individual battery",
         "description": "Never shown on the public passport. Annex XIII point 4: information on this specific battery, updated during its life, accessible only to persons with a legitimate interest (Article 77(2))."
+      },
+      "info_page": {
+        "title": "Information for the QR code page",
+        "description": "Batteries that do not need a passport still carry a QR code from 18 February 2027. It gives access to the label information, the EU declaration of conformity and the waste information (Article 13(6)(b)), and for SLI batteries the recovered materials (Article 13(6)(c))."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Battery category",
-        "help": "Portable batteries and SLI (starting, lighting and ignition) batteries do not need a battery passport."
+        "help": "Electric vehicle, LMT and industrial batteries above 2 kWh need a battery passport. All other batteries do not need a passport, but from 18 February 2027 they must carry a QR code that gives access to an information page (Article 13(6)(b) of Regulation (EU) 2023/1542). Choose the matching option and this form creates that page."
       },
       "product_name": {
         "label": "Product name",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Performance and durability values at a change of status",
         "help": "Values of the performance and durability parameters referred to in Article 10(1) when the battery was placed on the market and when its status changed."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Rated capacity (Ah)",
+        "help": "Article 13(2): the label of rechargeable portable, LMT and SLI batteries shows their capacity."
+      },
+      "non_rechargeable_label": {
+        "label": "Marked as non-rechargeable",
+        "help": "Article 13(3): non-rechargeable portable batteries carry a label indicating that they are non-rechargeable."
+      },
+      "minimum_average_duration": {
+        "label": "Minimum average duration in specific applications",
+        "help": "Article 13(3): the minimum average duration of the battery when used in specific applications, as shown on the label.",
+        "placeholder": "e.g., 30 hours in a digital camera"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Recovered cobalt in the active materials (%)",
+        "help": "Article 13(6)(c): the amount recovered from waste and present in the active materials of the battery, calculated in accordance with Article 8. Leave empty until the figure is available."
+      },
+      "sli_recovered_lead": {
+        "label": "Recovered lead in the active materials (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Recovered lithium in the active materials (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Recovered nickel in the active materials (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Due diligence policy report (responsible sourcing), if applicable",
+        "help": "Report on the battery due diligence policy (Article 52(3)). The due diligence obligations apply from 18 August 2027 and only to larger companies, so this is optional."
       }
     },
     "options": {
       "category": {
         "ev": "Electric vehicle battery",
         "lmt": "LMT battery (light means of transport)",
-        "industrial": "Industrial battery with a capacity above 2 kWh"
+        "industrial": "Industrial battery with a capacity above 2 kWh",
+        "portable_rechargeable": "Portable battery, rechargeable (for example phone, laptop, power tool)",
+        "portable_non_rechargeable": "Portable battery, non-rechargeable",
+        "sli": "SLI battery (starting, lighting and ignition, for example car starter battery)",
+        "industrial_small": "Industrial battery up to 2 kWh or other battery"
       },
       "chemistry": {
         "li_nmc": "Lithium-ion, NMC (nickel manganese cobalt)",
@@ -3306,6 +3344,9 @@
       "title": "Restricted battery information",
       "body": "Detailed composition, dismantling information, test reports and data on this individual battery are available only to persons with a legitimate interest and to authorities (Article 77 and Annex XIII of Regulation (EU) 2023/1542). To request access, contact {{contact}}.",
       "bodyNoContact": "Detailed composition, dismantling information, test reports and data on this individual battery are available only to persons with a legitimate interest and to authorities (Article 77 and Annex XIII of Regulation (EU) 2023/1542). To request access, contact the manufacturer."
+    },
+    "infoPage": {
+      "badge": "Battery information"
     }
   }
 }

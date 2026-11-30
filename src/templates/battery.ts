@@ -33,6 +33,7 @@ const T = en.battery as unknown as {
 interface FieldOpts {
   options?: string;
   required?: boolean;
+  requiredWhen?: ShowWhenCondition;
   badge?: QuestionBadge;
   showWhen?: ShowWhenCondition;
   translatable?: boolean;
@@ -52,6 +53,7 @@ function q(id: string, type: TemplateQuestion['type'], opts: FieldOpts = {}): Te
     }));
   }
   if (opts.required) out.required = true;
+  if (opts.requiredWhen) out.requiredWhen = opts.requiredWhen;
   if (opts.badge) out.badge = opts.badge;
   if (opts.showWhen) out.showWhen = opts.showWhen;
   if (opts.translatable) out.translatable = true;
@@ -71,6 +73,45 @@ function section(id: string, questions: TemplateQuestion[]): TemplateSection {
 }
 
 const REQ: FieldOpts = { required: true, badge: 'required' };
+
+/** Categories that need a battery passport (Article 77(1)). */
+export const BATTERY_PASSPORT_CATEGORIES = ['ev', 'lmt', 'industrial'] as const;
+/**
+ * Categories that need no passport but carry a QR code from 18 February 2027 that gives access to
+ * an information page (Article 13(6)(b), and (c) for SLI batteries).
+ */
+export const BATTERY_INFORMATION_CATEGORIES = [
+  'portable_rechargeable',
+  'portable_non_rechargeable',
+  'sli',
+  'industrial_small',
+] as const;
+
+// A battery with no category chosen yet keeps the passport form, as before this change.
+const IF_PASSPORT: ShowWhenCondition = {
+  field: 'battery_category',
+  equals: [...BATTERY_PASSPORT_CATEGORIES, undefined, null, ''],
+};
+const IF_INFORMATION: ShowWhenCondition = { field: 'battery_category', equals: [...BATTERY_INFORMATION_CATEGORIES] };
+const IF_CAPACITY: ShowWhenCondition = { field: 'battery_category', equals: ['portable_rechargeable', 'sli', 'industrial_small'] };
+const CAPACITY_REQUIRED: ShowWhenCondition = { field: 'battery_category', equals: ['portable_rechargeable', 'sli'] };
+const IF_NON_RECHARGEABLE: ShowWhenCondition = { field: 'battery_category', equals: 'portable_non_rechargeable' };
+const IF_SLI: ShowWhenCondition = { field: 'battery_category', equals: 'sli' };
+
+/** True when the saved data describes a battery information page (no passport). */
+export function isBatteryInformationPage(data: Record<string, unknown> | null | undefined): boolean {
+  const category = data?.battery_category;
+  return typeof category === 'string' && (BATTERY_INFORMATION_CATEGORIES as readonly string[]).includes(category);
+}
+
+/** Sections that only apply to batteries that need a passport. */
+const PASSPORT_ONLY_SECTIONS = new Set([
+  'performance',
+  'sustainability',
+  'restricted_model',
+  'restricted_authorities',
+  'individual',
+]);
 
 export const BATTERY_RESTRICTED_FIELD_IDS = [
   "battery_detailed_composition",
@@ -95,14 +136,14 @@ export const BATTERY_RESTRICTED_NOTICE = {
   contactFieldId: 'manufacturer_email',
 };
 
-const sections: TemplateSection[] = [
+const baseSections: TemplateSection[] = [
   section("scope", [
     q("battery_category", "select", { ...REQ, options: "category" }),
   ]),
   section("identity", [
     q("product_name", "text", { ...REQ, translatable: true }),
     q("battery_model", "text", { ...REQ }),
-    q("battery_unique_identifier", "text", { ...REQ }),
+    q("battery_unique_identifier", "text", { ...REQ, showWhen: IF_PASSPORT }),
     q("manufacture_place", "text", { ...REQ }),
     q("manufacture_date", "text", { ...REQ }),
     q("battery_weight_kg", "number", { ...REQ }),
@@ -125,6 +166,16 @@ const sections: TemplateSection[] = [
     q("critical_raw_materials_other", "text", { showWhen: { field: "critical_raw_materials", equals: "other", includes: true } }),
     q("extinguishing_agent", "text", { ...REQ, translatable: true }),
     q("renewable_content_share", "number", { badge: "where_applicable" }),
+  ]),
+  section("info_page", [
+    q("info_rated_capacity_ah", "number", { badge: "where_applicable", showWhen: IF_CAPACITY, requiredWhen: CAPACITY_REQUIRED }),
+    q("non_rechargeable_label", "checkbox", { badge: "required", showWhen: IF_NON_RECHARGEABLE, requiredWhen: IF_NON_RECHARGEABLE }),
+    q("minimum_average_duration", "text", { badge: "required", showWhen: IF_NON_RECHARGEABLE, requiredWhen: IF_NON_RECHARGEABLE }),
+    q("sli_recovered_cobalt", "number", { badge: "tbd", showWhen: IF_SLI }),
+    q("sli_recovered_lead", "number", { badge: "tbd", showWhen: IF_SLI }),
+    q("sli_recovered_lithium", "number", { badge: "tbd", showWhen: IF_SLI }),
+    q("sli_recovered_nickel", "number", { badge: "tbd", showWhen: IF_SLI }),
+    q("info_due_diligence_report", "textarea", { badge: "tbd" }),
   ]),
   section("performance", [
     q("rated_capacity_ah", "number", { ...REQ }),
@@ -183,10 +234,17 @@ const sections: TemplateSection[] = [
   ]),
 ];
 
+/** Hides the passport-only sections for information-page batteries, and the reverse. */
+const sections: TemplateSection[] = baseSections.map((s) => {
+  if (s.id && PASSPORT_ONLY_SECTIONS.has(s.id)) return { ...s, showWhen: IF_PASSPORT };
+  if (s.id === 'info_page') return { ...s, showWhen: IF_INFORMATION };
+  return s;
+});
+
 export class BatteryTemplate extends BaseTemplate {
   id = 'battery';
   name = 'Batteries';
-  description = "Battery passport for EV, LMT and industrial batteries above 2 kWh (Regulation (EU) 2023/1542)";
+  description = "Battery passport for EV, LMT and industrial batteries above 2 kWh, and a QR information page for all other batteries (Regulation (EU) 2023/1542)";
   icon = '🔋';
   sections: TemplateSection[] = sections;
   restrictedAccessNotice = BATTERY_RESTRICTED_NOTICE;

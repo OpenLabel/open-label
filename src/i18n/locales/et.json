@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Akupassi kohaldamisala",
-        "description": "Alates 18. veebruarist 2027 on akupass nõutav iga turule lastava või kasutusele võetava kergtranspordivahendi aku, iga üle 2 kWh mahutavusega tööstusliku aku ja iga elektrisõidukiaku puhul (määruse (EL) 2023/1542 artikli 77 lõige 1)."
+        "description": "Alates 18. veebruarist 2027 on akupass nõutav iga turule lastud või kasutusele võetud LMT-aku, iga üle 2 kWh mahutavusega tööstusaku ja iga elektrisõiduki aku puhul (määruse (EU) 2023/1542 artikli 77 lõige 1). Kõigil muudel akudel ja patareidel peab selle asemel olema QR-kood, mis tagab juurdepääsu teabelehele (artikli 13 lõige 6)."
       },
       "identity": {
         "title": "Aku identifitseerimine",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Piiratud: see konkreetne aku",
         "description": "Avalikus passis ei kuvata kunagi. XIII lisa punkt 4: teave selle konkreetse aku kohta, mida ajakohastatakse selle kasutusea jooksul, kättesaadav ainult õigustatud huviga isikutele (artikli 77 lõige 2)."
+      },
+      "info_page": {
+        "title": "Teave QR-koodi lehe jaoks",
+        "description": "Patareidel ja akudel, mis passi ei vaja, peab alates 18. veebruarist 2027 siiski olema QR-kood. See tagab juurdepääsu märgistusel esitatud teabele, ELi vastavusdeklaratsioonile ja jäätmealasele teabele (artikli 13 lõike 6 punkt b) ning SLI-akude puhul ringlussevõetud materjalide teabele (artikli 13 lõike 6 punkt c)."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Aku kategooria",
-        "help": "Kantavad patareid ja akud ning käivitus-, valgustus- või süüteakud (mootorsõidukiakud) ei vaja akupassi."
+        "help": "Elektrisõidukite akud, LMT-akud ja üle 2 kWh tööstusakud vajavad akupassi. Kõik muud patareid ja akud passi ei vaja, kuid alates 18. veebruarist 2027 peab neil olema QR-kood, mis tagab juurdepääsu teabelehele (määruse (EU) 2023/1542 artikli 13 lõike 6 punkt b). Valige sobiv valik ja see vorm loob vastava lehe."
       },
       "product_name": {
         "label": "Toote nimi",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Jõudlus- ja vastupidavusparameetrite väärtused staatuse muutumisel",
         "help": "Artikli 10 lõikes 1 osutatud jõudlus- ja vastupidavusparameetrite väärtused aku turule laskmise ajal ja selle staatuse muutumise ajal."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Nimimahtuvus (Ah)",
+        "help": "Artikli 13 lõige 2: laetavate kantavate akude, LMT- ja SLI-akude märgistusel näidatakse nende mahtuvus."
+      },
+      "non_rechargeable_label": {
+        "label": "Märgistatud mittelaetavana",
+        "help": "Artikli 13 lõige 3: mittelaetavad kantavad patareid ja akud peavad kandma märgistust, mis näitab, et need on mittelaetavad."
+      },
+      "minimum_average_duration": {
+        "label": "Minimaalne keskmine kestus konkreetsetes rakendustes",
+        "help": "Artikli 13 lõige 3: patarei või aku minimaalne keskmine kestus konkreetsetes rakendustes kasutamisel, nagu on näidatud märgistusel.",
+        "placeholder": "nt 30 tundi digikaameras"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Toimeainetes sisalduv ringlussevõetud koobalt (%)",
+        "help": "Artikli 13 lõike 6 punkt c: jäätmetest taaskasutatud ja aku toimeainetes sisalduv kogus, mis on arvutatud artikli 8 kohaselt. Jätke tühjaks, kuni see näitaja on kättesaadav."
+      },
+      "sli_recovered_lead": {
+        "label": "Toimeainetes sisalduv ringlussevõetud plii (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Toimeainetes sisalduv ringlussevõetud liitium (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Toimeainetes sisalduv ringlussevõetud nikkel (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Hoolsuskohustuse põhimõtete aruanne (vastutustundlik hankimine), kui see on kohaldatav",
+        "help": "Patarei või aku hoolsuskohustuse põhimõtete aruanne (artikli 52 lõige 3). Hoolsuskohustused kehtivad alates 18. augustist 2027 ja ainult suurematele ettevõtjatele, seega on see valikuline."
       }
     },
     "options": {
       "category": {
         "ev": "Elektrisõidukiaku",
         "lmt": "Kergtranspordivahendi aku",
-        "industrial": "Tööstuslik aku mahutavusega üle 2 kWh"
+        "industrial": "Tööstuslik aku mahutavusega üle 2 kWh",
+        "portable_rechargeable": "Kantav aku, laetav (näiteks telefon, sülearvuti, mootortööriist)",
+        "portable_non_rechargeable": "Kantav patarei või aku, mittelaetav",
+        "sli": "SLI-aku (käivitus, valgustus ja süüde, näiteks auto käivitusaku)",
+        "industrial_small": "Tööstusaku kuni 2 kWh või muu patarei või aku"
       },
       "chemistry": {
         "li_nmc": "Liitiumioon, NMC (nikkel-mangaan-koobalt)",
@@ -3306,6 +3344,9 @@
       "title": "Piiratud teave aku kohta",
       "body": "Täpne koostis, teave demonteerimise kohta, katsearuanded ja selle konkreetse aku andmed on kättesaadavad ainult õigustatud huviga isikutele ja asutustele (määruse (EL) 2023/1542 artikkel 77 ja XIII lisa). Juurdepääsu taotlemiseks võtke ühendust: {{contact}}.",
       "bodyNoContact": "Täpne koostis, teave demonteerimise kohta, katsearuanded ja selle konkreetse aku andmed on kättesaadavad ainult õigustatud huviga isikutele ja asutustele (määruse (EL) 2023/1542 artikkel 77 ja XIII lisa). Juurdepääsu taotlemiseks võtke ühendust valmistajaga."
+    },
+    "infoPage": {
+      "badge": "Akuteave"
     }
   }
 }

@@ -2980,7 +2980,7 @@
     "sections": {
       "scope": {
         "title": "Zakres paszportu baterii",
-        "description": "Od 18 lutego 2027 r. paszport baterii jest wymagany dla każdej baterii LMT, każdej baterii przemysłowej o pojemności powyżej 2 kWh i każdej baterii do pojazdów elektrycznych wprowadzonej do obrotu lub oddanej do użytku (art. 77 ust. 1 rozporządzenia (UE) 2023/1542)."
+        "description": "Od dnia 18 lutego 2027 r. paszport baterii jest wymagany dla każdej baterii LMT, każdej baterii przemysłowej o pojemności powyżej 2 kWh oraz każdej baterii do pojazdów elektrycznych wprowadzanej do obrotu lub oddawanej do użytku (art. 77 ust. 1 rozporządzenia (EU) 2023/1542). Wszystkie pozostałe baterie wymagają natomiast kodu QR, który zapewnia dostęp do strony informacyjnej (art. 13 ust. 6)."
       },
       "identity": {
         "title": "Identyfikacja baterii",
@@ -3021,12 +3021,16 @@
       "individual": {
         "title": "Dostęp ograniczony: ta konkretna bateria",
         "description": "Nigdy nie są wyświetlane w publicznym paszporcie. Załącznik XIII pkt 4: informacje dotyczące tej konkretnej baterii, aktualizowane w trakcie jej eksploatacji, dostępne wyłącznie dla osób mających uzasadniony interes (art. 77 ust. 2)."
+      },
+      "info_page": {
+        "title": "Informacje na stronę kodu QR",
+        "description": "Baterie, które nie wymagają paszportu, od dnia 18 lutego 2027 r. nadal muszą być opatrzone kodem QR. Zapewnia on dostęp do informacji na etykiecie, deklaracji zgodności UE oraz informacji o odpadach (art. 13 ust. 6 lit. b)), a w przypadku baterii SLI – do informacji o materiałach odzyskanych (art. 13 ust. 6 lit. c))."
       }
     },
     "fields": {
       "battery_category": {
         "label": "Kategoria baterii",
-        "help": "Baterie przenośne i baterie SLI (baterie rozruchowe, oświetleniowe i zapłonowe) nie wymagają paszportu baterii."
+        "help": "Baterie do pojazdów elektrycznych, baterie LMT oraz baterie przemysłowe o pojemności powyżej 2 kWh wymagają paszportu baterii. Wszystkie pozostałe baterie nie wymagają paszportu, ale od dnia 18 lutego 2027 r. muszą być opatrzone kodem QR, który zapewnia dostęp do strony informacyjnej (art. 13 ust. 6 lit. b) rozporządzenia (EU) 2023/1542). Wybierz odpowiednią opcję, a ten formularz utworzy tę stronę."
       },
       "product_name": {
         "label": "Nazwa produktu",
@@ -3253,13 +3257,47 @@
       "battery_status_change_values": {
         "label": "Wartości parametrów wydajności i trwałości przy zmianie statusu",
         "help": "Wartości parametrów wydajności i trwałości, o których mowa w art. 10 ust. 1, gdy baterię wprowadzono do obrotu i gdy jej status uległ zmianie."
+      },
+      "info_rated_capacity_ah": {
+        "label": "Pojemność znamionowa (Ah)",
+        "help": "Art. 13 ust. 2: etykieta baterii przenośnych wielokrotnego ładowania, baterii LMT i baterii SLI wskazuje ich pojemność."
+      },
+      "non_rechargeable_label": {
+        "label": "Oznaczenie „nienadająca się do ponownego naładowania”",
+        "help": "Art. 13 ust. 3: baterie przenośne jednorazowego użytku są opatrzone etykietą wskazującą, że są nienadające się do ponownego naładowania."
+      },
+      "minimum_average_duration": {
+        "label": "Minimalny średni czas rozładowania w konkretnych zastosowaniach",
+        "help": "Art. 13 ust. 3: minimalny średni czas rozładowania baterii w przypadku użycia w konkretnych zastosowaniach, podany na etykiecie.",
+        "placeholder": "np. 30 godzin w aparacie cyfrowym"
+      },
+      "sli_recovered_cobalt": {
+        "label": "Kobalt odzyskany w materiałach aktywnych (%)",
+        "help": "Art. 13 ust. 6 lit. c): ilość odzyskana z odpadów i obecna w materiałach aktywnych baterii, obliczona zgodnie z art. 8. Pozostaw puste do czasu uzyskania tej wartości."
+      },
+      "sli_recovered_lead": {
+        "label": "Ołów odzyskany w materiałach aktywnych (%)"
+      },
+      "sli_recovered_lithium": {
+        "label": "Lit odzyskany w materiałach aktywnych (%)"
+      },
+      "sli_recovered_nickel": {
+        "label": "Nikiel odzyskany w materiałach aktywnych (%)"
+      },
+      "info_due_diligence_report": {
+        "label": "Sprawozdanie z polityki należytej staranności (odpowiedzialne pozyskiwanie surowców), w stosownych przypadkach",
+        "help": "Sprawozdanie z polityki należytej staranności w odniesieniu do baterii (art. 52 ust. 3). Obowiązki w zakresie należytej staranności mają zastosowanie od dnia 18 sierpnia 2027 r. i wyłącznie do większych przedsiębiorstw, dlatego pole to jest opcjonalne."
       }
     },
     "options": {
       "category": {
         "ev": "Bateria do pojazdów elektrycznych",
         "lmt": "Bateria LMT (bateria do lekkich środków transportu)",
-        "industrial": "Bateria przemysłowa o pojemności powyżej 2 kWh"
+        "industrial": "Bateria przemysłowa o pojemności powyżej 2 kWh",
+        "portable_rechargeable": "Bateria przenośna, wielokrotnego ładowania (np. telefon, laptop, elektronarzędzie)",
+        "portable_non_rechargeable": "Bateria przenośna, nienadająca się do ponownego naładowania",
+        "sli": "Bateria SLI (rozruchowa, oświetleniowa i zapłonowa, np. samochodowa bateria rozruchowa)",
+        "industrial_small": "Bateria przemysłowa o pojemności do 2 kWh lub inna bateria"
       },
       "chemistry": {
         "li_nmc": "Litowo-jonowa, NMC (nikiel, mangan, kobalt)",
@@ -3306,6 +3344,9 @@
       "title": "Informacje o baterii objęte ograniczonym dostępem",
       "body": "Szczegółowy skład, informacje na temat demontażu, sprawozdania z testów i dane dotyczące tej konkretnej baterii są dostępne wyłącznie dla osób mających uzasadniony interes oraz dla organów (art. 77 i załącznik XIII do rozporządzenia (UE) 2023/1542). Aby uzyskać dostęp, skontaktuj się z: {{contact}}.",
       "bodyNoContact": "Szczegółowy skład, informacje na temat demontażu, sprawozdania z testów i dane dotyczące tej konkretnej baterii są dostępne wyłącznie dla osób mających uzasadniony interes oraz dla organów (art. 77 i załącznik XIII do rozporządzenia (UE) 2023/1542). Aby uzyskać dostęp, skontaktuj się z wytwórcą."
+    },
+    "infoPage": {
+      "badge": "Informacje o baterii"
     }
   }
 }
