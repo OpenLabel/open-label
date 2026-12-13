@@ -52,7 +52,7 @@ const defaultConfig: SiteConfig = {
   admin_leaderboard_token: '',
 };
 
-const SiteConfigContext = createContext<SiteConfigContextType | null>(null);
+export const SiteConfigContext = createContext<SiteConfigContextType | null>(null);
 
 export function SiteConfigProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<SiteConfig | null>(null);

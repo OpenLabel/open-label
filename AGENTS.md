@@ -1,2 +1,3 @@
 - Apparel public and owner-preview field visibility must use the template's shared condition evaluator, ignoring editor-only advanced-field toggles, so both views hide stale dependent data consistently without deleting stored values.
 - Keep car cleaning audience notices in the shared platform copy and existing structured-export limitations separate from UI keys, so notice edits preserve the export contract.
+- The landing page is rendered to static English HTML at build time by the prerender plugin in vite.config.ts (src/prerender/), placed inside #root with an inline script that empties it for JavaScript browsers, because index.html is the fallback for every address and visitors must see no change; a prerender failure only warns and never breaks the build.
