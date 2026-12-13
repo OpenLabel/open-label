@@ -24,6 +24,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           call_count?: number
           created_at?: string
@@ -57,13 +58,14 @@ export type Database = {
           user_id: string
           withdrawn_at: string | null
         }
+        ComputedFields: never
         Insert: {
           archive_id?: string
           created_at?: string
           guarded_model_definition?: Json | null
           latest_version?: number
           passport_id: string
-          product_identifier?: string
+          product_identifier?: never
           public_slug: string
           retained_until: string
           user_id: string
@@ -75,7 +77,7 @@ export type Database = {
           guarded_model_definition?: Json | null
           latest_version?: number
           passport_id?: string
-          product_identifier?: string
+          product_identifier?: never
           public_slug?: string
           retained_until?: string
           user_id?: string
@@ -87,21 +89,22 @@ export type Database = {
         Row: {
           passport_id: string
           recorded_at: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           user_id: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           passport_id: string
           recorded_at: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           user_id: string
           version: number
         }
         Update: {
           passport_id?: string
           recorded_at?: string
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           user_id?: string
           version?: number
         }
@@ -123,6 +126,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_claim?: string | null
@@ -170,6 +174,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: Database["public"]["Enums"]["product_category"]
           category_data?: Json | null
@@ -208,6 +213,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company_name?: string | null
           created_at?: string
@@ -231,6 +237,7 @@ export type Database = {
           referral_code: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -253,6 +260,7 @@ export type Database = {
           updated_at: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -309,7 +317,7 @@ export type Database = {
         Args: { p_function_name: string; p_limit?: number; p_user_id: string }
         Returns: Json
       }
-      is_site_admin: { Args: never; Returns: boolean }
+      is_site_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       reorder_passports: { Args: { p_ids: string[] }; Returns: undefined }
     }
     Enums: {
