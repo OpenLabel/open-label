@@ -24,7 +24,7 @@
     "confirmed": "Ikkonfermat",
     "required": "Meħtieġ",
     "whereApplicable": "Fejn applikabbli",
-    "tbdImplementingAct": "TBD — att ta’ implimentazzjoni",
+    "tbdImplementingAct": "Stennija għar-regoli tal-Kummissjoni",
     "fileTooLarge": "Il-fajl huwa kbir wisq. Id-daqs massimu huwa {{max}}.",
     "uploadLogo": "Tella' logo",
     "fileMaxSize": "Daqs massimu: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Kapaċità nominali (Ah)",
-        "help": "L-Artikolu 13(2): it-tikketta ta' batteriji portabbli rikarikabbli, LMT u SLI tindika l-kapaċità tagħhom."
+        "help": "L-Anness VI il-Parti A il-punt 6: it-tikketta ta' kull batterija turi l-kapaċità tagħha. Użat meta l-unità tkun Ah, li hija l-għażla prestabbilita."
       },
       "non_rechargeable_label": {
         "label": "Immarkata bħala mhux rikarikabbli",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Kobalt irkuprat fil-materjali attivi (%)",
-        "help": "L-Artikolu 13(6)(c): l-ammont irkuprat mill-iskart u preżenti fil-materjali attivi tal-batterija, ikkalkolat f'konformità mal-Artikolu 8. Ħallih vojt sakemm tkun disponibbli ċ-ċifra."
+        "help": "L-Artikolu 13(6)(c): l-ammont irkuprat mill-iskart u preżenti fil-materjali attivi tal-batterija, ikkalkolat f'konformità mal-Artikolu 8. Il-Kummissjoni għad trid tadotta l-metodu ta' kalkolu permezz ta' att delegat. Ħalli vojt sakemm iċ-ċifra tkun disponibbli."
       },
       "sli_recovered_lead": {
         "label": "Ċomb irkuprat fil-materjali attivi (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Rapport dwar il-politika ta' diliġenza dovuta (akkwist responsabbli), jekk applikabbli",
         "help": "Rapport dwar il-politika ta' diliġenza dovuta tal-batteriji (l-Artikolu 52(3)). L-obbligi ta' diliġenza dovuta japplikaw mit-18 ta' Awwissu 2027 u għal kumpaniji akbar biss, għalhekk dan huwa fakultattiv."
+      },
+      "info_capacity_unit": {
+        "label": "Unità tal-kapaċità",
+        "help": "L-unità li fiha tingħata l-kapaċità nominali fuq it-tikketta tal-batterija. Ħalli vojt għal Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Kapaċità nominali (Wh)",
+        "help": "L-Anness VI il-Parti A il-punt 6: it-tikketta ta' kull batterija turi l-kapaċità tagħha. Użat meta tagħżel Wh bħala l-unità."
+      },
+      "info_battery_status": {
+        "label": "Status tal-batterija",
+        "help": "L-Artikolu 13(9): batterija adattata għal użu ieħor, użata mill-ġdid jew manifatturata mill-ġdid ikollha tikketti ġodda u l-bidla tagħha fl-istatus tkun disponibbli permezz tal-kodiċi QR. Ħalli vojt għal batterija ġdida (oriġinali)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Użata mill-ġdid",
         "remanufactured": "Manifatturata mill-ġdid",
         "waste": "Skart"
+      },
+      "capacityUnit": {
+        "ah": "Ah (amperesiegħat)",
+        "wh": "Wh (wattsiegħat)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Informazzjoni dwar il-batterija"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Tella' n-numri tas-serje tiegħek",
+      "body": "Niżżel il-mudell, imla ringiela waħda għal kull batterija (sa {{max}} ringiela), salvah bħala fajl CSV u tellgħu hawnhekk. Kollox jiġi vverifikat qabel ma jinħoloq kwalunkwe passaport."
+    },
+    "template": {
+      "comma": "Niżżel il-mudell (virgola)",
+      "semicolon": "Niżżel il-mudell (punt u virgola, għal Excel Ewropew)"
+    },
+    "chooseFile": "Agħżel fajl CSV",
+    "issue": {
+      "unknownColumn": "Il-kolonna \"{{column}}\" mhijiex magħrufa u ma tistax tiġi importata.",
+      "duplicateColumn": "Il-kolonna \"{{column}}\" tidher aktar minn darba.",
+      "missingKeyColumn": "Il-kolonna meħtieġa \"{{column}}\" hija nieqsa.",
+      "emptyFile": "Il-fajl m'għandux ringieli ta' dejta.",
+      "tooManyRows": "Il-fajl fih aktar ringieli milli jippermetti tlugħ wieħed.",
+      "missingRequired": "Valur meħtieġ huwa nieqes f'\"{{column}}\".",
+      "invalidOption": "Il-valur f'\"{{column}}\" mhuwiex wieħed mill-għażliet permessi.",
+      "invalidNumber": "Il-valur f'\"{{column}}\" mhuwiex numru.",
+      "invalidCheckbox": "Il-valur f'\"{{column}}\" irid ikun iva jew le.",
+      "duplicateKey": "Dan in-numru tas-serje jidher aktar minn darba fil-fajl.",
+      "implausibleKey": "Dan in-numru tas-serje jidher bħal placeholder jew żball fit-tittajpjar. Uża minn 6 sa 50 ittra, ċifra jew karattri . _ / -.",
+      "unsupportedColumn": "Il-kolonna \"{{column}}\" ma tistax timtela minn fajl CSV.",
+      "baseNotAllowed": "Din il-kategorija ta' batterija teħtieġ paġna ta' informazzjoni, mhux passaport, għalhekk ma tistax tinħoloq bl-ingrossa."
+    },
+    "errors": {
+      "title": "Instabu problemi: {{count}}. Ma nħoloq xejn.",
+      "body": "Irrangja l-problemi fil-fajl tiegħek u erġa' tellgħu.",
+      "row": "Ringiela",
+      "column": "Kolonna",
+      "problem": "Problema",
+      "wholeFile": "Fajl",
+      "more": "Qed jintwerew l-ewwel {{shown}} minn {{count}} problema. Niżżel il-lista sħiħa.",
+      "download": "Niżżel il-problemi kollha (CSV)"
+    },
+    "ready": {
+      "title": "Il-fajl huwa validu. Ringieli vverifikati: {{count}}.",
+      "body": "Għadu ma nħoloq l-ebda passaport."
+    },
+    "existing": {
+      "title": "Numri tas-serje li diġà jeżistu fil-kont tiegħek: {{count}}.",
+      "body": "Passaporti eżistenti qatt ma jinbidlu bi tlugħ. Agħżel x'jiġri minn dawn ir-ringieli.",
+      "stop": "Waqqaf it-tlugħ kollu u toħloq xejn",
+      "skip": "Aqbeż dawn ir-ringieli u oħloq l-oħrajn",
+      "blocked": "Mhu se jinħoloq xejn sakemm dawn in-numri tas-serje jkunu fil-fajl. Neħħihom mill-fajl, jew agħżel li taqbiżhom."
+    },
+    "summary": "Passaporti li se jinħolqu: {{count}}.",
+    "create": "Oħloq passaporti ({{count}})",
+    "startOver": "Ibda mill-ġdid",
+    "failed": {
+      "title": "Ma nħoloq xejn",
+      "body": "It-tlugħ ma rnexxiex u ma ġie ssejvjat l-ebda passaport, sabiex tkun tista' terġa' tipprova. Dettalji: {{message}}"
+    },
+    "done": {
+      "title": "Passaporti maħluqa: {{count}}.",
+      "body": "Niżżel il-links u l-kodiċijiet QR hawn taħt għall-istampar tat-tikketti tiegħek.",
+      "skipped": "Ringieli maqbuża minħabba li n-numri tas-serje tagħhom kienu diġà jeżistu: {{count}}.",
+      "linksTitle": "Fajl tal-links",
+      "linksBody": "Ringiela waħda għal kull batterija bin-numru tas-serje u l-indirizz tal-passaport tagħha.",
+      "linksDownload": "Niżżel il-links (CSV)",
+      "qrTitle": "Kodiċijiet QR",
+      "qrBody": "Fajl SVG wieħed għal kull batterija, imsemmi għan-numru tas-serje tagħha, f'tniżżil ta' massimu ta' {{size}} kodiċi.",
+      "qrPart": "{{name}}: {{count}} kodiċi (minn {{first}} sa {{last}})",
+      "qrWorking": "Qed jitħejja... {{percent}}%"
+    },
+    "uploadAnother": "Tella' fajl ieħor"
   }
 }

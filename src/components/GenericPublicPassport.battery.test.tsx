@@ -92,6 +92,28 @@ describe('Battery public passport (Regulation (EU) 2023/1542)', () => {
       expect(screen.getByText('https://battery.example/doc.pdf')).toBeInTheDocument();
     });
 
+    it('shows the capacity in Wh when the unit is Wh, and the battery status', () => {
+      renderBattery({
+        battery_category: 'industrial_small',
+        product_name: 'Storage module',
+        info_capacity_unit: 'wh',
+        info_rated_capacity_wh: 1500,
+        info_rated_capacity_ah: 99,
+        info_battery_status: 'remanufactured',
+      });
+      expect(screen.getByText('Rated capacity (Wh)')).toBeInTheDocument();
+      expect(screen.getByText('1500')).toBeInTheDocument();
+      expect(screen.queryByText('Rated capacity (Ah)')).toBeNull();
+      expect(screen.getByText('Battery status')).toBeInTheDocument();
+      expect(screen.getByText('Remanufactured')).toBeInTheDocument();
+    });
+
+    it('shows the capacity in Ah when no unit was chosen', () => {
+      renderBattery({ battery_category: 'sli', product_name: 'Starter battery', info_rated_capacity_ah: 60 });
+      expect(screen.getByText('Rated capacity (Ah)')).toBeInTheDocument();
+      expect(screen.queryByText('Rated capacity (Wh)')).toBeNull();
+    });
+
     it('shows the non-rechargeable mention and the minimum average duration', () => {
       renderBattery({
         battery_category: 'portable_non_rechargeable',

@@ -297,7 +297,7 @@ export function PassportPreview({ formData }: PassportPreviewProps) {
                             </CardHeader>
                             <CardContent>
                               <dl className="grid gap-2">
-                                {section.questions.filter(isPubliclyVisible).map((question) => {
+                                {section.questions.filter((question) => isPubliclyVisible(question) && (formData.category !== 'battery' || evaluateShowWhen(question.showWhen, categoryData))).map((question) => {
                                   const value = resolveFieldValue(question, categoryData, previewLanguage);
                                   const displayValue = resolveDisplayValue(question, value, trg);
 

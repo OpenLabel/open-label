@@ -24,7 +24,7 @@
     "confirmed": "Patvirtinta",
     "required": "Privaloma",
     "whereApplicable": "Kai taikoma",
-    "tbdImplementingAct": "Bus nustatyta – įgyvendinimo aktas",
+    "tbdImplementingAct": "Laukiama Komisijos taisyklių",
     "fileTooLarge": "Failas per didelis. Didžiausias dydis yra {{max}}.",
     "uploadLogo": "Įkelti logotipą",
     "fileMaxSize": "Didžiausias dydis: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Vardinis talpumas (Ah)",
-        "help": "13 straipsnio 2 dalis: įkraunamųjų nešiojamųjų, LMT ir SLI baterijų etiketėje nurodomas jų talpumas."
+        "help": "VI priedo A dalies 6 punktas: kiekvienos baterijos etiketėje nurodoma jos talpa. Naudojama, kai vienetas yra Ah, kuris yra numatytasis."
       },
       "non_rechargeable_label": {
         "label": "Paženklinta kaip neįkraunamoji",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Regeneruotas kobaltas aktyviosiose medžiagose (%)",
-        "help": "13 straipsnio 6 dalies c punktas: iš atliekų regeneruotas ir baterijos aktyviosiose medžiagose esantis kiekis, apskaičiuotas pagal 8 straipsnį. Palikite tuščią, kol duomenys nėra prieinami."
+        "help": "13 straipsnio 6 dalies c punktas: iš atliekų regeneruotas ir baterijos aktyviosiose medžiagose esantis kiekis, apskaičiuotas pagal 8 straipsnį. Komisija deleguotuoju aktu dar turi priimti skaičiavimo metodą. Palikite tuščią, kol šis rodiklis bus prieinamas."
       },
       "sli_recovered_lead": {
         "label": "Regeneruotas švinas aktyviosiose medžiagose (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Išsamaus patikrinimo politikos ataskaita (atsakingas žaliavų pirkimas), jei taikoma",
         "help": "Baterijų išsamaus patikrinimo politikos ataskaita (52 straipsnio 3 dalis). Išsamaus patikrinimo prievolės taikomos nuo 2027 m. rugpjūčio 18 d. ir tik didesnėms įmonėms, todėl tai neprivaloma."
+      },
+      "info_capacity_unit": {
+        "label": "Talpos vienetas",
+        "help": "Vienetas, kuriuo baterijos etiketėje nurodoma vardinė talpa. Palikite tuščią Ah atveju."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Vardinė talpa (Wh)",
+        "help": "VI priedo A dalies 6 punktas: kiekvienos baterijos etiketėje nurodoma jos talpa. Naudojama, kai kaip vienetą pasirenkate Wh."
+      },
+      "info_battery_status": {
+        "label": "Baterijos būsena",
+        "help": "13 straipsnio 9 dalis: kitai paskirčiai pritaikyta, pakartotinai naudota arba perdaryta baterija ženklinama naujomis etiketėmis, o informacija apie jos būsenos pasikeitimą pateikiama per QR kodą. Naujos baterijos (originalios) atveju palikite tuščią."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Pakartotinai naudojama",
         "remanufactured": "Perdaryta",
         "waste": "Atliekos"
+      },
+      "capacityUnit": {
+        "ah": "Ah (ampervalandės)",
+        "wh": "Wh (vatvalandės)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Informacija apie bateriją"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Įkelkite serijos numerius",
+      "body": "Atsisiųskite šabloną, užpildykite po vieną eilutę kiekvienai baterijai (iki {{max}} eilučių), išsaugokite kaip CSV failą ir įkelkite čia. Viskas patikrinama prieš sukuriant pasus."
+    },
+    "template": {
+      "comma": "Atsisiųsti šabloną (kablelis)",
+      "semicolon": "Atsisiųsti šabloną (kabliataškis, skirtas Europos Excel)"
+    },
+    "chooseFile": "Pasirinkti CSV failą",
+    "issue": {
+      "unknownColumn": "Stulpelis \"{{column}}\" yra nežinomas ir negali būti importuotas.",
+      "duplicateColumn": "Stulpelis \"{{column}}\" pasikartoja daugiau nei vieną kartą.",
+      "missingKeyColumn": "Trūksta privalomo stulpelio \"{{column}}\".",
+      "emptyFile": "Faile nėra duomenų eilučių.",
+      "tooManyRows": "Faile yra daugiau eilučių, nei leidžiama vieno įkėlimo metu.",
+      "missingRequired": "Stulpelyje \"{{column}}\" trūksta privalomos reikšmės.",
+      "invalidOption": "Reikšmė stulpelyje \"{{column}}\" nėra viena iš leistinų parinkčių.",
+      "invalidNumber": "Reikšmė stulpelyje \"{{column}}\" nėra skaičius.",
+      "invalidCheckbox": "Reikšmė stulpelyje \"{{column}}\" turi būti „taip“ arba „ne“.",
+      "duplicateKey": "Šis serijos numeris faile pasikartoja daugiau nei vieną kartą.",
+      "implausibleKey": "Šis serijos numeris atrodo kaip šabloninis tekstas arba klaida. Naudokite nuo 6 iki 50 raidžių, skaitmenų arba . _ / - simbolių.",
+      "unsupportedColumn": "Stulpelis \"{{column}}\" negali būti užpildytas iš CSV failo.",
+      "baseNotAllowed": "Šiai baterijų kategorijai reikalingas informacinis puslapis, o ne pasas, todėl jos negalima kurti masiniu būdu."
+    },
+    "errors": {
+      "title": "Rasta problemų: {{count}}. Nieko nesukurta.",
+      "body": "Ištaisykite klaidas faile ir įkelkite jį iš naujo.",
+      "row": "Eilutė",
+      "column": "Stulpelis",
+      "problem": "Problema",
+      "wholeFile": "Failas",
+      "more": "Rodoma pirmosios {{shown}} iš {{count}} problemų. Atsisiųskite visą sąrašą.",
+      "download": "Atsisiųsti visas problemas (CSV)"
+    },
+    "ready": {
+      "title": "Failas yra tinkamas. Patikrinta eilučių: {{count}}.",
+      "body": "Kol kas nesukurtas joks pasas."
+    },
+    "existing": {
+      "title": "Serijos numeriai, kurie jau yra jūsų paskyroje: {{count}}.",
+      "body": "Įkėlimas niekada nepakeičia esamų pasų. Pasirinkite, ką daryti su šiomis eilutėmis.",
+      "stop": "Sustabdyti visą įkėlimą ir nieko nekurti",
+      "skip": "Praleisti šias eilutes ir sukurti kitas",
+      "blocked": "Nieko nebus sukurta, kol šie serijos numeriai yra faile. Pašalinkite juos iš failo arba pasirinkite juos praleisti."
+    },
+    "summary": "Numatoma sukurti pasų: {{count}}.",
+    "create": "Sukurti pasus ({{count}})",
+    "startOver": "Pradėti iš naujo",
+    "failed": {
+      "title": "Nieko nesukurta",
+      "body": "Įkelti nepavyko ir joks pasas nebuvo išsaugotas, todėl galite bandyti dar kartą. Išsami informacija: {{message}}"
+    },
+    "done": {
+      "title": "Sukurta pasų: {{count}}.",
+      "body": "Atsisiųskite žemiau pateiktas nuorodas ir QR kodus etikečių spausdinimui.",
+      "skipped": "Praleista eilučių, nes jų serijos numeriai jau egzistavo: {{count}}.",
+      "linksTitle": "Nuorodų failas",
+      "linksBody": "Po vieną eilutę kiekvienai baterijai su jos serijos numeriu ir paso adresu.",
+      "linksDownload": "Atsisiųsti nuorodas (CSV)",
+      "qrTitle": "QR kodai",
+      "qrBody": "Po vieną SVG failą kiekvienai baterijai, pavadintą pagal jos serijos numerį, atsisiuntimuose po ne daugiau kaip {{size}} kodų.",
+      "qrPart": "{{name}}: {{count}} kodų (nuo {{first}} iki {{last}})",
+      "qrWorking": "Ruošiama... {{percent}} %"
+    },
+    "uploadAnother": "Įkelti kitą failą"
   }
 }

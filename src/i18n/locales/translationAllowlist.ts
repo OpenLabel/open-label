@@ -1013,6 +1013,29 @@ const DETERGENTS_PUBLIC_COGNATES: Record<string, readonly string[]> = {
   ],
 };
 
+/** Bulk upload panel: words that are spelled the same as English in that language. */
+const BULK_COGNATES: Record<string, string[]> = {
+  'da': [
+    'bulk.errors.problem', // "Problem"
+    'bulk.done.linksDownload', // "Download links (CSV)"
+  ],
+  'de': [
+    'bulk.errors.problem', // "Problem"
+  ],
+  'hr': [
+    'bulk.errors.problem', // "Problem"
+  ],
+  'it': [
+    'bulk.errors.wholeFile', // "File"
+  ],
+  'pl': [
+    'bulk.errors.problem', // "Problem"
+  ],
+  'sv': [
+    'bulk.errors.problem', // "Problem"
+  ],
+};
+
 const ALLOWED = new Set<string>(
   [
     PROTECTED_TERMS,
@@ -1022,6 +1045,7 @@ const ALLOWED = new Set<string>(
     DETERGENTS_TECHNICAL_NOTATION,
     DETERGENTS_COGNATES,
     DETERGENTS_PUBLIC_COGNATES,
+    BULK_COGNATES,
   ].flatMap((group) =>
     Object.entries(group).flatMap(([locale, keys]) => keys.map((k) => `${locale}::${k}`)),
   ),

@@ -24,7 +24,7 @@
     "confirmed": "已确认",
     "required": "必填",
     "whereApplicable": "如适用",
-    "tbdImplementingAct": "待定 — 实施法案",
+    "tbdImplementingAct": "等待委员会规则出台",
     "fileTooLarge": "文件过大。最大为 {{max}}。",
     "uploadLogo": "上传徽标",
     "fileMaxSize": "最大：{{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "额定容量（Ah）",
-        "help": "第 13(2) 条：可充电便携式电池、LMT电池和SLI电池的标签须标明其容量。"
+        "help": "附件VI A部分第6点：每块电池的标签均应显示其容量。当单位为 Ah（默认值）时使用。"
       },
       "non_rechargeable_label": {
         "label": "标明为不可充电",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "活性物质中的回收钴（%）",
-        "help": "第 13(6)(c) 条：根据第 8 条计算得出的、从废弃物中回收并存在于电池活性物质中的含量。在获得具体数值前请留空。"
+        "help": "第13条第6款(c)项：根据第8条计算得出的、从废物中回收并存在于电池活性材料中的含量。委员会仍须通过授权法案通过该计算方法。在获得该数据前请留空。"
       },
       "sli_recovered_lead": {
         "label": "活性物质中的回收铅（%）"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "尽职调查政策报告（负责任采购），如适用",
         "help": "关于电池尽职调查政策的报告（第 52(3) 条）。尽职调查义务自 2027 年 8 月 18 日起实施，且仅适用于规模较大的公司，因此本项为可选项。"
+      },
+      "info_capacity_unit": {
+        "label": "容量单位",
+        "help": "电池标签上标明的额定容量单位。如为 Ah，请留空。"
+      },
+      "info_rated_capacity_wh": {
+        "label": "额定容量（Wh）",
+        "help": "附件VI A部分第6点：每块电池的标签均应显示其容量。当您选择 Wh 作为单位时使用。"
+      },
+      "info_battery_status": {
+        "label": "电池状态",
+        "help": "第13条第9款：改换用途、重复使用或再制造的电池应附有新标签，且其状态变更可通过 QR 码获取。新电池（原装）请留空。"
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "再利用",
         "remanufactured": "再制造",
         "waste": "废旧"
+      },
+      "capacityUnit": {
+        "ah": "Ah（安培小时）",
+        "wh": "Wh（瓦特小时）"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "电池信息"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "上传序列号",
+      "body": "下载模板，每块电池填写一行（最多 {{max}} 行），保存为 CSV 文件并在此上传。在创建任何护照前都会进行全面校验。"
+    },
+    "template": {
+      "comma": "下载模板（逗号分隔）",
+      "semicolon": "下载模板（分号分隔，适用于欧洲版 Excel）"
+    },
+    "chooseFile": "选择 CSV 文件",
+    "issue": {
+      "unknownColumn": "列 \"{{column}}\" 未知，无法导入。",
+      "duplicateColumn": "列 \"{{column}}\" 重复出现。",
+      "missingKeyColumn": "缺少必填列 \"{{column}}\" bolt。",
+      "emptyFile": "文件中没有数据行。",
+      "tooManyRows": "文件行数超出单次上传限制。",
+      "missingRequired": "\"{{column}}\" 中缺少必填值。",
+      "invalidOption": "\"{{column}}\" 中的值不在允许的选项范围内。",
+      "invalidNumber": "\"{{column}}\" 中的值不是数字。",
+      "invalidCheckbox": "\"{{column}}\" 中的值必须为 yes 或 no。",
+      "duplicateKey": "此序列号在文件中重复出现。",
+      "implausibleKey": "此序列号疑似占位符或输入错误。请使用 6 到 50 个字母、数字或 . _ / - 字符。",
+      "unsupportedColumn": "列 \"{{column}}\" 无法通过 CSV 文件填写。",
+      "baseNotAllowed": "该电池类别需要的是信息页而非护照，因此无法批量创建。"
+    },
+    "errors": {
+      "title": "发现 {{count}} 个问题。未创建任何内容。",
+      "body": "请修复文件中的问题并重新上传。",
+      "row": "行",
+      "column": "列",
+      "problem": "问题",
+      "wholeFile": "文件",
+      "more": "仅显示前 {{shown}} 个问题（共 {{count}} 个）。下载完整列表。",
+      "download": "下载所有问题（CSV）"
+    },
+    "ready": {
+      "title": "文件有效。已校验 {{count}} 行。",
+      "body": "尚未创建任何护照。"
+    },
+    "existing": {
+      "title": "您的账户中已存在 {{count}} 个序列号。",
+      "body": "上传操作绝不会更改已有护照。请选择如何处理这些行。",
+      "stop": "中止整个上传且不创建任何内容",
+      "skip": "跳过这些行并创建其余护照",
+      "blocked": "只要文件中包含这些序列号，就不会创建任何内容。请从文件中移除它们，或选择跳过它们。"
+    },
+    "summary": "待创建护照：{{count}} 个。",
+    "create": "创建护照（{{count}}）",
+    "startOver": "重新开始",
+    "failed": {
+      "title": "未创建任何内容",
+      "body": "上传失败且未保存任何护照，您可以重试。详细信息：{{message}}"
+    },
+    "done": {
+      "title": "已创建 {{count}} 个护照。",
+      "body": "请在下方下载用于标签打印的链接和 QR 码。",
+      "skipped": "因序列号已存在而跳过 {{count}} 行。",
+      "linksTitle": "链接文件",
+      "linksBody": "每块电池对应一行，包含其序列号及护照地址。",
+      "linksDownload": "下载链接（CSV）",
+      "qrTitle": "QR 码",
+      "qrBody": "每块电池一个以其序列号命名的 SVG 文件，每批最多下载 {{size}} 个二维码。",
+      "qrPart": "{{name}}：{{count}} 个二维码（{{first}} 至 {{last}}）",
+      "qrWorking": "正在准备... {{percent}}%"
+    },
+    "uploadAnother": "上传另一个文件"
   }
 }

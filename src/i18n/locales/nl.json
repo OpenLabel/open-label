@@ -24,7 +24,7 @@
     "confirmed": "Bevestigd",
     "required": "Vereist",
     "whereApplicable": "Indien van toepassing",
-    "tbdImplementingAct": "Nader te bepalen — uitvoeringshandeling",
+    "tbdImplementingAct": "In afwachting van de regels van de Commissie",
     "fileTooLarge": "Bestand is te groot. Maximale grootte is {{max}}.",
     "uploadLogo": "Logo uploaden",
     "fileMaxSize": "Maximale grootte: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Nominale capaciteit (Ah)",
-        "help": "Artikel 13(2): het etiket van oplaadbare draagbare batterijen, LMT- en SLI-batterijen vermeldt de capaciteit ervan."
+        "help": "Bijlage VI, deel A, punt 6: het etiket van elke batterij vermeldt de capaciteit ervan. Wordt gebruikt wanneer de eenheid Ah is, wat de standaard is."
       },
       "non_rechargeable_label": {
         "label": "Gemarkeerd als niet-oplaadbaar",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Teruggewonnen kobalt in de actieve materialen (%)",
-        "help": "Artikel 13(6)(c): de hoeveelheid die is teruggewonnen uit afval en aanwezig is in de actieve materialen van de batterij, berekend overeenkomstig Artikel 8. Leeg laten totdat het cijfer beschikbaar is."
+        "help": "Artikel 13(6)(c): de hoeveelheid die uit afval is teruggewonnen en aanwezig is in de actieve materialen van de batterij, berekend overeenkomstig artikel 8. De Commissie moet de berekeningsmethode nog vaststellen via een gedelegeerde handeling. Laat leeg totdat het cijfer beschikbaar is."
       },
       "sli_recovered_lead": {
         "label": "Teruggewonnen lood in de actieve materialen (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Verslag over het zorgvuldigheidsbeleid (verantwoorde inkoop), indien van toepassing",
         "help": "Verslag over het zorgvuldigheidsbeleid voor batterijen (Artikel 52(3)). De zorgvuldigheidsverplichtingen zijn van toepassing vanaf 18 augustus 2027 en alleen voor grotere bedrijven, dus dit is optioneel."
+      },
+      "info_capacity_unit": {
+        "label": "Capaciteitseenheid",
+        "help": "De eenheid waarin de nominale capaciteit op het batterijetiket wordt vermeld. Laat leeg voor Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Nominale capaciteit (Wh)",
+        "help": "Bijlage VI, deel A, punt 6: het etiket van elke batterij vermeldt de capaciteit ervan. Wordt gebruikt wanneer u Wh als eenheid kiest."
+      },
+      "info_battery_status": {
+        "label": "Batterijstatus",
+        "help": "Artikel 13(9): een voor een ander doel bestemde, hergebruikte of hervervaardigde batterij is voorzien van nieuwe etiketten en de statuswijziging ervan is beschikbaar via de QR-code. Laat leeg voor een nieuwe batterij (origineel)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Hergebruikt",
         "remanufactured": "Geherfabriceerd",
         "waste": "Afgedankt"
+      },
+      "capacityUnit": {
+        "ah": "Ah (ampère-uur)",
+        "wh": "Wh (wattuur)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Batterij-informatie"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Upload uw serienummers",
+      "body": "Download het sjabloon, vul één rij per batterij in (maximaal {{max}} rijen), sla het op als een CSV-bestand en upload het hier. Alles wordt gecontroleerd voordat er een paspoort wordt aangemaakt."
+    },
+    "template": {
+      "comma": "Sjabloon downloaden (komma)",
+      "semicolon": "Sjabloon downloaden (puntkomma, voor Europese Excel)"
+    },
+    "chooseFile": "CSV-bestand kiezen",
+    "issue": {
+      "unknownColumn": "De kolom \"{{column}}\" is niet bekend en kan niet worden geïmporteerd.",
+      "duplicateColumn": "De kolom \"{{column}}\" komt vaker dan één keer voor.",
+      "missingKeyColumn": "De verplichte kolom \"{{column}}\" ontbreekt.",
+      "emptyFile": "Het bestand bevat geen gegevensrijen.",
+      "tooManyRows": "Het bestand bevat meer rijen dan is toegestaan voor één upload.",
+      "missingRequired": "Er ontbreekt een verplichte waarde in \"{{column}}\".",
+      "invalidOption": "De waarde in \"{{column}}\" is geen van de toegestane opties.",
+      "invalidNumber": "De waarde in \"{{column}}\" is geen getal.",
+      "invalidCheckbox": "De waarde in \"{{column}}\" moet ja of nee zijn.",
+      "duplicateKey": "Dit serienummer komt meerdere keren voor in het bestand.",
+      "implausibleKey": "Dit serienummer lijkt op een placeholder of een typfout. Gebruik 6 to 50 letters, cijfers of . _ / - tekens.",
+      "unsupportedColumn": "De kolom \"{{column}}\" kan niet worden ingevuld vanuit een CSV-bestand.",
+      "baseNotAllowed": "Deze batterijcategorie vereist een informatiepagina in plaats van een paspoort en kan daarom niet in bulk worden aangemaakt."
+    },
+    "errors": {
+      "title": "Gevonden problemen: {{count}}. Er is niets aangemaakt.",
+      "body": "Los de problemen in uw bestand op en upload het opnieuw.",
+      "row": "Rij",
+      "column": "Kolom",
+      "problem": "Probleem",
+      "wholeFile": "Bestand",
+      "more": "De eerste {{shown}} van {{count}} problemen worden weergegeven. Download de volledige lijst.",
+      "download": "Alle problemen downloaden (CSV)"
+    },
+    "ready": {
+      "title": "Het bestand is geldig. Gecontroleerde rijen: {{count}}.",
+      "body": "Er is nog geen paspoort aangemaakt."
+    },
+    "existing": {
+      "title": "Serienummers die al bestaan in uw account: {{count}}.",
+      "body": "Bestaande paspoorten worden nooit gewijzigd door een upload. Kies wat er met deze rijen moet gebeuren.",
+      "stop": "Stop de hele upload en maak niets aan",
+      "skip": "Sla deze rijen over en maak de andere aan",
+      "blocked": "Er wordt niets aangemaakt zolang deze serienummers in het bestand staan. Verwijder ze uit het bestand of kies ervoor om ze over te slaan."
+    },
+    "summary": "Aan te maken paspoorten: {{count}}.",
+    "create": "Paspoorten aanmaken ({{count}})",
+    "startOver": "Opnieuw beginnen",
+    "failed": {
+      "title": "Er is niets aangemaakt",
+      "body": "De upload is mislukt en er is geen paspoort opgeslagen, u kunt het dus opnieuw proberen. Details: {{message}}"
+    },
+    "done": {
+      "title": "Paspoorten aangemaakt: {{count}}.",
+      "body": "Download hieronder de links en QR-codes voor het printen van uw labels.",
+      "skipped": "Overgeslagen rijen omdat de serienummers al bestonden: {{count}}.",
+      "linksTitle": "Bestand met links",
+      "linksBody": "Eén rij per batterij met het serienummer en het paspoortadres.",
+      "linksDownload": "Links downloaden (CSV)",
+      "qrTitle": "QR-codes",
+      "qrBody": "Eén SVG-bestand per batterij, vernoemd naar het serienummer, in downloads van maximaal {{size}} codes.",
+      "qrPart": "{{name}}: {{count}} codes ({{first}} tot {{last}})",
+      "qrWorking": "Voorbereiden... {{percent}}%"
+    },
+    "uploadAnother": "Nog een bestand uploaden"
   }
 }

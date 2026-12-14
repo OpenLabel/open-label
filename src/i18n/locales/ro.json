@@ -24,7 +24,7 @@
     "confirmed": "Confirmat",
     "required": "Obligatoriu",
     "whereApplicable": "După caz",
-    "tbdImplementingAct": "De stabilit — act de punere în aplicare",
+    "tbdImplementingAct": "În așteptarea normelor Comisiei",
     "fileTooLarge": "Fișierul este prea mare. Dimensiunea maximă este {{max}}.",
     "uploadLogo": "Încărcați logo-ul",
     "fileMaxSize": "Dimensiune maximă: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Capacitate nominală (Ah)",
-        "help": "Articolul 13(2): eticheta bateriilor portabile reîncărcabile, a bateriilor LMT și a bateriilor SLI indică capacitatea acestora."
+        "help": "Anexa VI partea A punctul 6: eticheta fiecărei baterii indică capacitatea acesteia. Se utilizează atunci când unitatea este Ah, aceasta fiind opțiunea implicită."
       },
       "non_rechargeable_label": {
         "label": "Marcată ca nereîncărcabilă",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Cobalt recuperat în materialele active (%)",
-        "help": "Articolul 13(6)(c): cantitatea recuperată din deșeuri și prezentă în materialele active ale bateriei, calculată în conformitate cu articolul 8. Lăsați necompletat până când valoarea este disponibilă."
+        "help": "Articolul 13 alineatul (6) litera (c): cantitatea recuperată din deșeuri și prezentă în materialele active ale bateriei, calculată în conformitate cu articolul 8. Comisia urmează să adopte metodologia de calcul prin act delegat. Lăsați necompletat până când valoarea este disponibilă."
       },
       "sli_recovered_lead": {
         "label": "Plumb recuperat în materialele active (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Raport privind politica de diligență necesară (aprovizionare responsabilă), dacă este cazul",
         "help": "Raport privind politica de diligență necesară pentru baterii (articolul 52(3)). Obligațiile privind diligența necesară se aplică de la 18 august 2027 și numai întreprinderilor mai mari, prin urmare acest lucru este opțional."
+      },
+      "info_capacity_unit": {
+        "label": "Unitate de capacitate",
+        "help": "Unitatea în care este indicată capacitatea nominală pe eticheta bateriei. Lăsați necompletat pentru Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Capacitate nominală (Wh)",
+        "help": "Anexa VI partea A punctul 6: eticheta fiecărei baterii indică capacitatea acesteia. Se utilizează atunci când alegeți Wh ca unitate."
+      },
+      "info_battery_status": {
+        "label": "Statutul bateriei",
+        "help": "Articolul 13 alineatul (9): o baterie reorientată, reutilizată sau refabricată poartă etichete noi, iar schimbarea statutului acesteia este disponibilă prin codul QR. Lăsați necompletat pentru o baterie nouă (originală)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Reutilizată",
         "remanufactured": "Refabricată",
         "waste": "Deșeu"
+      },
+      "capacityUnit": {
+        "ah": "Ah (amperi-oră)",
+        "wh": "Wh (wați-oră)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Informații despre baterie"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Încărcați numerele de serie",
+      "body": "Descărcați șablonul, completați câte un rând pentru fiecare baterie (până la {{max}} rânduri), salvați-l ca fișier CSV și încărcați-l aici. Totul este verificat înainte de a crea orice pașaport."
+    },
+    "template": {
+      "comma": "Descărcați șablonul (virgulă)",
+      "semicolon": "Descărcați șablonul (punct și virgulă, pentru Excel european)"
+    },
+    "chooseFile": "Alegeți fișierul CSV",
+    "issue": {
+      "unknownColumn": "Coloana \"{{column}}\" nu este recunoscută și nu poate fi importată.",
+      "duplicateColumn": "Coloana \"{{column}}\" apare de mai multe ori.",
+      "missingKeyColumn": "Coloana obligatorie \"{{column}}\" lipsește.",
+      "emptyFile": "Fișierul nu conține rânduri cu date.",
+      "tooManyRows": "Fișierul conține mai multe rânduri decât permite o singură încărcare.",
+      "missingRequired": "Lipsește o valoare obligatorie în \"{{column}}\".",
+      "invalidOption": "Valoarea din \"{{column}}\" nu se numără printre opțiunile permise.",
+      "invalidNumber": "Valoarea din \"{{column}}\" nu este un număr.",
+      "invalidCheckbox": "Valoarea din \"{{column}}\" trebuie să fie da sau nu.",
+      "duplicateKey": "Acest număr de serie apare de mai multe ori în fișier.",
+      "implausibleKey": "Acest număr de serie pare a fi un substituent sau o greșeală de tipar. Folosiți între 6 și 50 de litere, cifre sau caractere . _ / -.",
+      "unsupportedColumn": "Coloana \"{{column}}\" nu poate fi completată dintr-un fișier CSV.",
+      "baseNotAllowed": "Această categorie de baterii necesită o pagină informativă, nu un pașaport, astfel că nu poate fi creată în masă."
+    },
+    "errors": {
+      "title": "Probleme găsite: {{count}}. Nu a fost creat nimic.",
+      "body": "Remediați problemele din fișier și încărcați-l din nou.",
+      "row": "Rând",
+      "column": "Coloană",
+      "problem": "Problemă",
+      "wholeFile": "Fișier",
+      "more": "Se afișează primele {{shown}} din {{count}} probleme. Descărcați lista completă.",
+      "download": "Descărcați toate problemele (CSV)"
+    },
+    "ready": {
+      "title": "Fișierul este valid. Rânduri verificate: {{count}}.",
+      "body": "Încă nu a fost creat niciun pașaport."
+    },
+    "existing": {
+      "title": "Numere de serie care există deja în contul dvs.: {{count}}.",
+      "body": "Pașapoartele existente nu sunt niciodată modificate printr-o încărcare. Alegeți ce se întâmplă cu aceste rânduri.",
+      "stop": "Opriți întreaga încărcare și nu creați nimic",
+      "skip": "Omiteți aceste rânduri și creați-le pe celelalte",
+      "blocked": "Nu se va crea nimic cât timp aceste numere de serie se află în fișier. Eliminați-le din fișier sau alegeți să le omiteți."
+    },
+    "summary": "Pașapoarte de creat: {{count}}.",
+    "create": "Creați pașapoarte ({{count}})",
+    "startOver": "Reîncepeți",
+    "failed": {
+      "title": "Nu a fost creat nimic",
+      "body": "Încărcarea a eșuat și nu a fost salvat niciun pașaport, astfel că puteți încerca din nou. Detalii: {{message}}"
+    },
+    "done": {
+      "title": "Pașapoarte create: {{count}}.",
+      "body": "Descărcați linkurile și codurile QR de mai jos pentru imprimarea etichetelor.",
+      "skipped": "Rânduri omise deoarece numerele lor de serie existau deja: {{count}}.",
+      "linksTitle": "Fișier cu linkuri",
+      "linksBody": "Câte un rând pentru fiecare baterie cu numărul său de serie și adresa pașaportului.",
+      "linksDownload": "Descărcați linkurile (CSV)",
+      "qrTitle": "Coduri QR",
+      "qrBody": "Câte un fișier SVG per baterie, denumit după numărul de serie, în descărcări de cel mult {{size}} coduri.",
+      "qrPart": "{{name}}: {{count}} coduri ({{first}} la {{last}})",
+      "qrWorking": "Se pregătește... {{percent}}%"
+    },
+    "uploadAnother": "Încărcați un alt fișier"
   }
 }

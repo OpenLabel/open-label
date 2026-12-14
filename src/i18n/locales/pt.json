@@ -24,7 +24,7 @@
     "confirmed": "Confirmado",
     "required": "Obrigatório",
     "whereApplicable": "Se aplicável",
-    "tbdImplementingAct": "A definir — ato de execução",
+    "tbdImplementingAct": "A aguardar as regras da Comissão",
     "fileTooLarge": "O ficheiro é demasiado grande. O tamanho máximo é {{max}}.",
     "uploadLogo": "Carregar logótipo",
     "fileMaxSize": "Tamanho máximo: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Capacidade nominal (Ah)",
-        "help": "Artigo 13.º, n.º 2: o rótulo das baterias portáteis recarregáveis, LMT e SLI indica a respetiva capacidade."
+        "help": "Anexo VI Parte A ponto 6: o rótulo de cada bateria indica a sua capacidade. Utilizado quando a unidade é Ah, que é a predefinida."
       },
       "non_rechargeable_label": {
         "label": "Marcada como não recarregável",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Cobalto recuperado nos materiais ativos (%)",
-        "help": "Artigo 13.º, n.º 6, alínea c): a quantidade recuperada de resíduos e presente nos materiais ativos da bateria, calculada nos termos do artigo 8.º. Deixar em branco até o valor estar disponível."
+        "help": "Artigo 13(6)(c): a quantidade recuperada de resíduos e presente nos materiais ativos da bateria, calculada em conformidade com o Artigo 8. A Comissão ainda tem de adotar o método de cálculo por ato delegado. Deixar em branco até que o valor esteja disponível."
       },
       "sli_recovered_lead": {
         "label": "Chumbo recuperado nos materiais ativos (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Relatório sobre a política de diligência devida (aprovisionamento responsável), se aplicável",
         "help": "Relatório sobre a política de diligência devida relativa às baterias (artigo 52.º, n.º 3). As obrigações de diligência devida são aplicáveis a partir de 18 de agosto de 2027 e apenas a empresas de maior dimensão, pelo que este campo é facultativo."
+      },
+      "info_capacity_unit": {
+        "label": "Unidade de capacidade",
+        "help": "A unidade em que é indicada a capacidade nominal no rótulo da bateria. Deixar em branco para Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Capacidade nominal (Wh)",
+        "help": "Anexo VI Parte A ponto 6: o rótulo de cada bateria indica a sua capacidade. Utilizado quando escolhe Wh como unidade."
+      },
+      "info_battery_status": {
+        "label": "Estatuto da bateria",
+        "help": "Artigo 13(9): uma bateria reorientada, reutilizada ou remanufaturada ostenta novos rótulos e a respetiva alteração de estatuto está acessível através do código QR. Deixar em branco para uma bateria nova (original)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Reutilizada",
         "remanufactured": "Remanufaturada",
         "waste": "Resíduos"
+      },
+      "capacityUnit": {
+        "ah": "Ah (amperes-hora)",
+        "wh": "Wh (watts-hora)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Informações sobre a bateria"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Carregue os seus números de série",
+      "body": "Descarregue o modelo, preencha uma linha por bateria (até {{max}} linhas), guarde-o como ficheiro CSV e carregue-o aqui. Tudo é verificado antes de qualquer passaporte ser criado."
+    },
+    "template": {
+      "comma": "Descarregar modelo (vírgula)",
+      "semicolon": "Descarregar modelo (ponto e vírgula, para Excel europeu)"
+    },
+    "chooseFile": "Escolher ficheiro CSV",
+    "issue": {
+      "unknownColumn": "A coluna \"{{column}}\" não é reconhecida e não pode ser importada.",
+      "duplicateColumn": "A coluna \"{{column}}\" aparece mais do que uma vez.",
+      "missingKeyColumn": "A coluna obrigatória \"{{column}}\" está em falta.",
+      "emptyFile": "O ficheiro não tem linhas de dados.",
+      "tooManyRows": "O ficheiro tem mais linhas do que o permitido por carregamento.",
+      "missingRequired": "Falta um valor obrigatório em \"{{column}}\".",
+      "invalidOption": "O valor em \"{{column}}\" não é uma das opções permitidas.",
+      "invalidNumber": "O valor em \"{{column}}\" não é um número.",
+      "invalidCheckbox": "O valor em \"{{column}}\" tem de ser sim ou não.",
+      "duplicateKey": "Este número de série aparece mais do que uma vez no ficheiro.",
+      "implausibleKey": "Este número de série parece ser um marcador de posição ou um erro de digitação. Utilize 6 a 50 letras, dígitos ou carateres . _ / -.",
+      "unsupportedColumn": "A coluna \"{{column}}\" não pode ser preenchida a partir de um ficheiro CSV.",
+      "baseNotAllowed": "Esta categoria de bateria necessita de uma página informativa, e não de um passaporte, pelo que não pode ser criada em lote."
+    },
+    "errors": {
+      "title": "Problemas encontrados: {{count}}. Nada foi criado.",
+      "body": "Corrija os problemas no seu ficheiro e carregue-o novamente.",
+      "row": "Linha",
+      "column": "Coluna",
+      "problem": "Problema",
+      "wholeFile": "Ficheiro",
+      "more": "A mostrar os primeiros {{shown}} de {{count}} problemas. Descarregue a lista completa.",
+      "download": "Descarregar todos os problemas (CSV)"
+    },
+    "ready": {
+      "title": "O ficheiro é válido. Linhas verificadas: {{count}}.",
+      "body": "Ainda não foi criado nenhum passaporte."
+    },
+    "existing": {
+      "title": "Números de série que já existem na sua conta: {{count}}.",
+      "body": "Os passaportes existentes nunca são alterados por um carregamento. Escolha o que acontece a estas linhas.",
+      "stop": "Interromper todo o carregamento e não criar nada",
+      "skip": "Ignorar estas linhas e criar as restantes",
+      "blocked": "Nada será criado enquanto estes números de série estiverem no ficheiro. Remova-os do ficheiro ou opte por ignorá-los."
+    },
+    "summary": "Passaportes a criar: {{count}}.",
+    "create": "Criar passaportes ({{count}})",
+    "startOver": "Recomeçar",
+    "failed": {
+      "title": "Nada foi criado",
+      "body": "O carregamento falhou e nenhum passaporte foi guardado, pelo que pode tentar novamente. Detalhes: {{message}}"
+    },
+    "done": {
+      "title": "Passaportes criados: {{count}}.",
+      "body": "Descarregue os links e os códigos QR abaixo para a impressão de etiquetas.",
+      "skipped": "Linhas ignoradas porque os seus números de série já existiam: {{count}}.",
+      "linksTitle": "Ficheiro de links",
+      "linksBody": "Uma linha por bateria com o respetivo número de série e endereço do passaporte.",
+      "linksDownload": "Descarregar links (CSV)",
+      "qrTitle": "Códigos QR",
+      "qrBody": "Um ficheiro SVG por bateria, com o nome do seu número de série, em transferências de no máximo {{size}} códigos.",
+      "qrPart": "{{name}}: {{count}} códigos ({{first}} a {{last}})",
+      "qrWorking": "A preparar... {{percent}}%"
+    },
+    "uploadAnother": "Carregar outro ficheiro"
   }
 }

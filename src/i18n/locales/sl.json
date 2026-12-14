@@ -24,7 +24,7 @@
     "confirmed": "Potrjeno",
     "required": "Obvezno",
     "whereApplicable": "Kjer je to primerno",
-    "tbdImplementingAct": "Še ni določeno — izvedbeni akt",
+    "tbdImplementingAct": "Čakanje na pravila Komisije",
     "fileTooLarge": "Datoteka je prevelika. Največja velikost je {{max}}.",
     "uploadLogo": "Naložite logotip",
     "fileMaxSize": "Največja velikost: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Nazivna zmogljivost (Ah)",
-        "help": "Člen 13(2): na etiketi prenosnih baterij za ponovno polnjenje, baterij LMT in baterij SLI je navedena njihova zmogljivost."
+        "help": "Priloga VI, del A, točka 6: na označbi vsake baterije je navedena njena zmogljivost. Uporabi se, kadar je enota Ah, kar je privzeto."
       },
       "non_rechargeable_label": {
         "label": "Označeno kot baterija brez možnosti ponovnega polnjenja",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Kobalt, pridobljen iz odpadkov, v aktivnih materialih (%)",
-        "help": "Člen 13(6)(c): količina, pridobljena iz odpadkov in prisotna v aktivnih materialih baterije, izračunana v skladu s členom 8. Pustite prazno, dokler podatek ni na voljo."
+        "help": "Člen 13(6)(c): količina, pridobljena iz odpadkov in prisotna v aktivnih materialih baterije, izračunana v skladu s členom 8. Komisija mora metodo izračuna še sprejeti z delegiranim aktom. Pustite prazno, dokler podatek ni na voljo."
       },
       "sli_recovered_lead": {
         "label": "Svinec, pridobljen iz odpadkov, v aktivnih materialih (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Poročilo o politiki primerne skrbnosti (odgovorno pridobivanje virov), če je ustrezno",
         "help": "Poročilo o politiki primerne skrbnosti za baterije (člen 52(3)). Obveznosti glede primerne skrbnosti se uporabljajo od 18. avgusta 2027 in le za večja podjetja, zato je to neobvezno."
+      },
+      "info_capacity_unit": {
+        "label": "Enota zmogljivosti",
+        "help": "Enota, v kateri je navedena nazivna zmogljivost na označbi baterije. Pustite prazno za Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Nazivna zmogljivost (Wh)",
+        "help": "Priloga VI, del A, točka 6: na označbi vsake baterije je navedena njena zmogljivost. Uporabi se, kadar kot enoto izberete Wh."
+      },
+      "info_battery_status": {
+        "label": "Stanje baterije",
+        "help": "Člen 13(9): baterija s spremenjenim namenom, ponovno uporabljena ali predelana baterija ima nove označbe, sprememba njenega statusa pa je dostopna prek kode QR. Pustite prazno za novo baterijo (originalno)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Ponovno uporabljena",
         "remanufactured": "Ponovno izdelana",
         "waste": "Odpadna"
+      },
+      "capacityUnit": {
+        "ah": "Ah (amperne ure)",
+        "wh": "Wh (vatne ure)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Informacije o bateriji"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Naložite serijske številke",
+      "body": "Prenesite predlogo, izpolnite eno vrstico za vsako baterijo (do {{max}} vrstic), jo shranite kot datoteko CSV in jo naložite tukaj. Vse se preveri, preden se ustvari kateri koli potni list."
+    },
+    "template": {
+      "comma": "Prenesite predlogo (vejica)",
+      "semicolon": "Prenesite predlogo (podpičje, za evropski Excel)"
+    },
+    "chooseFile": "Izberite datoteko CSV",
+    "issue": {
+      "unknownColumn": "Stolpec \"{{column}}\" ni prepoznan in ga ni mogoče uvoziti.",
+      "duplicateColumn": "Stolpec \"{{column}}\" se pojavi več kot enkrat.",
+      "missingKeyColumn": "Zahtevani stolpec \"{{column}}\" manjka.",
+      "emptyFile": "Datoteka nima vrstic s podatki.",
+      "tooManyRows": "Datoteka ima več vrstic, kot jih dovoljuje eno nalaganje.",
+      "missingRequired": "V stolpcu \"{{column}}\" manjka obvezna vrednost.",
+      "invalidOption": "Vrednost v stolpcu \"{{column}}\" ni ena od dovoljenih možnosti.",
+      "invalidNumber": "Vrednost v stolpcu \"{{column}}\" ni število.",
+      "invalidCheckbox": "Vrednost v stolpcu \"{{column}}\" mora biti da ali ne.",
+      "duplicateKey": "Ta serijska številka se v datoteki pojavi več kot enkrat.",
+      "implausibleKey": "Ta serijska številka je videti kot nadomestno besedilo ali tipkarska napaka. Uporabite 6 to 50 črk, števk ali znakov . _ / -.",
+      "unsupportedColumn": "Stolpca \"{{column}}\" ni mogoče izpolniti iz datoteke CSV.",
+      "baseNotAllowed": "Ta kategorija baterij potrebuje informativno stran in ne potnega lista, zato je ni mogoče množično ustvariti."
+    },
+    "errors": {
+      "title": "Najdene težave: {{count}}. Nič ni bilo ustvarjeno.",
+      "body": "Odpravite težave v datoteki in jo znova naložite.",
+      "row": "Vrstica",
+      "column": "Stolpec",
+      "problem": "Težava",
+      "wholeFile": "Datoteka",
+      "more": "Prikazano je prvih {{shown}} od {{count}} težav. Prenesite celoten seznam.",
+      "download": "Prenesite vse težave (CSV)"
+    },
+    "ready": {
+      "title": "Datoteka je veljavna. Preverjene vrstice: {{count}}.",
+      "body": "Noben potni list še ni bil ustvarjen."
+    },
+    "existing": {
+      "title": "Serijske številke, ki že obstajajo v vašem računu: {{count}}.",
+      "body": "Obstoječi potni listi se z nalaganjem nikoli ne spremenijo. Izberite, kaj naj se zgodi s temi vrsticami.",
+      "stop": "Ustavite celotno nalaganje in ne ustvarite ničesar",
+      "skip": "Preskočite te vrstice in ustvarite ostale",
+      "blocked": "Dokler so te serijske številke v datoteki, ne bo ustvarjeno nič. Odstranite jih iz datoteke ali pa izberite, da jih preskočite."
+    },
+    "summary": "Potni listi za ustvarjanje: {{count}}.",
+    "create": "Ustvarite potne liste ({{count}})",
+    "startOver": "Začnite znova",
+    "failed": {
+      "title": "Nič ni bilo ustvarjeno",
+      "body": "Nalaganje ni uspelo in noben potni list ni bil shranjen, zato lahko poskusite znova. Podrobnosti: {{message}}"
+    },
+    "done": {
+      "title": "Ustvarjeni potni listi: {{count}}.",
+      "body": "Spodaj prenesite povezave in kode QR za tiskanje nalepk.",
+      "skipped": "Preskočene vrstice, ker njihove serijske številke že obstajajo: {{count}}.",
+      "linksTitle": "Datoteka s povezavami",
+      "linksBody": "Ena vrstica na baterijo z njeno serijsko številko in naslovom njenega potnega lista.",
+      "linksDownload": "Prenesite povezave (CSV)",
+      "qrTitle": "Kode QR",
+      "qrBody": "Ena datoteka SVG na baterijo, poimenovana po njeni serijski številki, v prenosih z največ {{size}} kodami.",
+      "qrPart": "{{name}}: {{count}} kod ({{first}} do {{last}})",
+      "qrWorking": "Priprava... {{percent}}%"
+    },
+    "uploadAnother": "Naložite drugo datoteko"
   }
 }

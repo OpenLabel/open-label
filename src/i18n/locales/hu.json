@@ -24,7 +24,7 @@
     "confirmed": "Megerősítve",
     "required": "Kötelező",
     "whereApplicable": "Adott esetben",
-    "tbdImplementingAct": "Később meghatározandó – végrehajtási jogi aktus",
+    "tbdImplementingAct": "Várakozás a Bizottság szabályaira",
     "fileTooLarge": "A fájl túl nagy. A maximális méret {{max}}.",
     "uploadLogo": "Logó feltöltése",
     "fileMaxSize": "Maximális méret: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Névleges kapacitás (Ah)",
-        "help": "13. cikk (2) bekezdés: az újratölthető hordozható, a(z) LMT és a(z) SLI akkumulátorok címkéjén fel kell tüntetni azok kapacitását."
+        "help": "VI. melléklet A. rész 6. pont: minden akkumulátor címkéjén szerepel a kapacitása. Akkor használandó, ha a mértékegység Ah, amely az alapértelmezett."
       },
       "non_rechargeable_label": {
         "label": "Nem újratölthetőként megjelölve",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Az aktív anyagokban található hasznosított kobalt (%)",
-        "help": "13. cikk (6) bekezdés c) pont: a hulladékból hasznosított és az akkumulátor aktív anyagaiban jelen lévő mennyiség, a 8. cikknek megfelelően kiszámítva. Hagyja üresen, amíg az adat nem áll rendelkezésre."
+        "help": "13. cikk (6) bekezdés c) pont: a hulladékból visszanyert és az akkumulátor aktív anyagaiban jelen lévő, a 8. cikkel összhangban kiszámított mennyiség. A Bizottságnak még el kell fogadnia a számítási módszert felhatalmazáson alapuló jogi aktus útján. Hagyja üresen, amíg az adat nem áll rendelkezésre."
       },
       "sli_recovered_lead": {
         "label": "Az aktív anyagokban található hasznosított ólom (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Jelentés a kellő gondosságra vonatkozó politikáról (felelős beszerzés), adott esetben",
         "help": "Jelentés az akkumulátorokra vonatkozó kellő gondossági politikáról (52. cikk (3) bekezdés). A kellő gondossági kötelezettségek 2027. augusztus 18-tól és kizárólag a nagyobb vállalatokra alkalmazandók, ezért ez opcionális."
+      },
+      "info_capacity_unit": {
+        "label": "Kapacitás mértékegysége",
+        "help": "A mértékegység, amelyben a névleges kapacitás az akkumulátor címkéjén szerepel. Hagyja üresen Ah esetén."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Névleges kapacitás (Wh)",
+        "help": "VI. melléklet A. rész 6. pont: minden akkumulátor címkéjén szerepel a kapacitása. Akkor használandó, ha mértékegységként a következőt választja: Wh."
+      },
+      "info_battery_status": {
+        "label": "Akkumulátor státusza",
+        "help": "13. cikk (9) bekezdés: a rendeltetését megváltoztatott, újrafelhasznált vagy újragyártott akkumulátort új címkékkel látják el, és státuszának megváltozása a(z) QR-kódon keresztül érhető el. Hagyja üresen új akkumulátor (eredeti) esetén."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Újrahasznált",
         "remanufactured": "Újragyártott",
         "waste": "Hulladék"
+      },
+      "capacityUnit": {
+        "ah": "Ah (amperóra)",
+        "wh": "Wh (wattóra)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Akkumulátor-információk"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Töltse fel a sorozatszámokat",
+      "body": "Töltse le a sablont, töltsön ki akkumulátoronként egy sort (legfeljebb {{max}} sor), mentse CSV fájlként, és töltse fel ide. Minden ellenőrzésre kerül, mielőtt bármelyik útlevél létrejönne."
+    },
+    "template": {
+      "comma": "Sablon letöltése (vessző)",
+      "semicolon": "Sablon letöltése (pontosvessző, európai Excel-hez)"
+    },
+    "chooseFile": "CSV fájl kiválasztása",
+    "issue": {
+      "unknownColumn": "A(z) \"{{column}}\" oszlop ismeretlen, és nem importálható.",
+      "duplicateColumn": "A(z) \"{{column}}\" oszlop többször is szerepel.",
+      "missingKeyColumn": "A kötelező \"{{column}}\" oszlop hiányzik.",
+      "emptyFile": "A fájl nem tartalmaz adatsorokat.",
+      "tooManyRows": "A fájl több sort tartalmaz, mint amennyi egy feltöltésben engedélyezett.",
+      "missingRequired": "Hiányzik egy kötelező érték a(z) \"{{column}}\" oszlopból.",
+      "invalidOption": "A(z) \"{{column}}\" oszlopban lévő érték nem a megengedett lehetőségek egyike.",
+      "invalidNumber": "A(z) \"{{column}}\" oszlopban lévő érték nem szám.",
+      "invalidCheckbox": "A(z) \"{{column}}\" oszlopban lévő értéknek igennek vagy nemnek kell lennie.",
+      "duplicateKey": "Ez a sorozatszám többször is szerepel a fájlban.",
+      "implausibleKey": "Ez a sorozatszám helyőrzőnek vagy elgépelésnek tűnik. Használjon 6 to 50 betűt, számjegyet vagy . _ / - karaktert.",
+      "unsupportedColumn": "A(z) \"{{column}}\" oszlop nem tölthető ki CSV fájlból.",
+      "baseNotAllowed": "Ehhez az akkumulátorkategóriához információs oldal szükséges, nem útlevél, ezért nem hozható létre tömegesen."
+    },
+    "errors": {
+      "title": "Talált problémák: {{count}}. Semmi sem jött létre.",
+      "body": "Javítsa ki a hibákat a fájlban, és töltse fel újra.",
+      "row": "Sor",
+      "column": "Oszlop",
+      "problem": "Probléma",
+      "wholeFile": "Fájl",
+      "more": "Az első {{shown}} probléma megjelenítve a(z) {{count}} közül. Töltse le a teljes listát.",
+      "download": "Összes probléma letöltése (CSV)"
+    },
+    "ready": {
+      "title": "A fájl érvényes. Ellenőrzött sorok: {{count}}.",
+      "body": "Még nem jött létre útlevél."
+    },
+    "existing": {
+      "title": "A fiókjában már létező sorozatszámok: {{count}}.",
+      "body": "A meglévő útleveleket a feltöltés soha nem módosítja. Válassza ki, mi történjen ezekkel a sorokkal.",
+      "stop": "A teljes feltöltés leállítása és semmi létrehozása",
+      "skip": "Ezen sorok kihagyása és a többi létrehozása",
+      "blocked": "Semmi sem jön létre, amíg ezek a sorozatszámok szerepelnek a fájlban. Távolítsa el őket a fájlból, vagy válassza a kihagyásukat."
+    },
+    "summary": "Létrehozandó útlevelek: {{count}}.",
+    "create": "Útlevelek létrehozása ({{count}})",
+    "startOver": "Újrakezdés",
+    "failed": {
+      "title": "Semmi sem jött létre",
+      "body": "A feltöltés nem sikerült, és egyetlen útlevél sem lett elmentve, így újra megpróbálhatja. Részletek: {{message}}"
+    },
+    "done": {
+      "title": "Létrehozott útlevelek: {{count}}.",
+      "body": "Töltse le az alábbi hivatkozásokat és QR kódokat a címkenyomtatáshoz.",
+      "skipped": "Már létező sorozatszám miatt kihagyott sorok: {{count}}.",
+      "linksTitle": "Hivatkozások fájlja",
+      "linksBody": "Akkumulátoronként egy sor a sorozatszámmal és az útlevél címével.",
+      "linksDownload": "Hivatkozások letöltése (CSV)",
+      "qrTitle": "QR kódok",
+      "qrBody": "Akkumulátoronként egy SVG fájl a sorozatszámáról elnevezve, legfeljebb {{size}} kódot tartalmazó letöltésekben.",
+      "qrPart": "{{name}}: {{count}} kód ({{first}} – {{last}})",
+      "qrWorking": "Előkészítés... {{percent}}%"
+    },
+    "uploadAnother": "Másik fájl feltöltése"
   }
 }

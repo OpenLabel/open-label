@@ -7,6 +7,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import en from '@/i18n/locales/en.json';
 import {
   BatteryTemplate,
   batteryTemplate,
@@ -125,12 +126,62 @@ describe('Battery information page (Article 13(6) of Regulation (EU) 2023/1542)'
     for (const category of BATTERY_INFORMATION_CATEGORIES) expect(askedFor('battery_unique_identifier', category)).toBe(false);
   });
 
-  it('requires the capacity for rechargeable portable and SLI batteries (Article 13(2))', () => {
-    expect(requiredFor('info_rated_capacity_ah', 'portable_rechargeable')).toBe(true);
-    expect(requiredFor('info_rated_capacity_ah', 'sli')).toBe(true);
-    expect(requiredFor('info_rated_capacity_ah', 'industrial_small')).toBe(false);
-    expect(askedFor('info_rated_capacity_ah', 'industrial_small')).toBe(true);
-    expect(askedFor('info_rated_capacity_ah', 'portable_non_rechargeable')).toBe(false);
+  describe('capacity on every information page (Annex VI Part A point 6)', () => {
+    const withData = (id: string, data: Record<string, unknown>) => {
+      const question = byId(id)!;
+      return {
+        asked: evaluateShowWhen(question.showWhen, data),
+        required: Boolean(question.required) || (question.requiredWhen ? evaluateShowWhen(question.requiredWhen, data) : false),
+      };
+    };
+
+    it('requires the capacity in Ah by default for all four information categories', () => {
+      for (const category of BATTERY_INFORMATION_CATEGORIES) {
+        for (const unit of [undefined, null, '', 'ah']) {
+          expect(withData('info_rated_capacity_ah', { battery_category: category, info_capacity_unit: unit }), `${category} ${String(unit)}`).toEqual({ asked: true, required: true });
+          expect(withData('info_rated_capacity_wh', { battery_category: category, info_capacity_unit: unit }), `${category} ${String(unit)}`).toEqual({ asked: false, required: false });
+        }
+      }
+    });
+
+    it('requires the capacity in Wh, and not in Ah, when the user chooses Wh', () => {
+      for (const category of BATTERY_INFORMATION_CATEGORIES) {
+        const data = { battery_category: category, info_capacity_unit: 'wh' };
+        expect(withData('info_rated_capacity_wh', data), category).toEqual({ asked: true, required: true });
+        expect(withData('info_rated_capacity_ah', data), category).toEqual({ asked: false, required: false });
+      }
+    });
+
+    it('offers the unit choice only on information pages, with Ah and Wh', () => {
+      expect(byId('info_capacity_unit')!.options!.map((o) => o.value)).toEqual(['ah', 'wh']);
+      for (const category of BATTERY_INFORMATION_CATEGORIES) expect(askedFor('info_capacity_unit', category), category).toBe(true);
+      for (const category of [...BATTERY_PASSPORT_CATEGORIES, undefined]) expect(askedFor('info_capacity_unit', category), String(category)).toBe(false);
+    });
+
+    it('does not ask the information page capacity fields on a passport, which keeps its own Ah field', () => {
+      for (const category of BATTERY_PASSPORT_CATEGORIES) {
+        for (const id of ['info_rated_capacity_ah', 'info_rated_capacity_wh']) expect(askedFor(id, category), `${id} ${category}`).toBe(false);
+      }
+      expect(byId('rated_capacity_ah')!.required).toBe(true);
+    });
+  });
+
+  it('adds an optional battery status with the passport list on every information page (Article 13(9))', () => {
+    const status = byId('info_battery_status')!;
+    expect(status.options!.map((o) => o.value)).toEqual(byId('battery_status')!.options!.map((o) => o.value));
+    expect(status.options!.map((o) => o.value)).toEqual(['original', 'repurposed', 'reused', 'remanufactured', 'waste']);
+    expect(status.internal).toBeFalsy();
+    expect(status.required).toBeFalsy();
+    for (const category of BATTERY_INFORMATION_CATEGORIES) {
+      expect(askedFor('info_battery_status', category), category).toBe(true);
+      expect(requiredFor('info_battery_status', category), category).toBe(false);
+    }
+  });
+
+  it('shows the neutral waiting label for every field that depends on a Commission act', () => {
+    const waiting = batteryTemplate.sections.flatMap((x) => x.questions).filter((x) => x.badge === 'tbd');
+    expect(waiting.length).toBe(11);
+    expect(en.common.tbdImplementingAct).toBe("Waiting for the Commission's rules");
   });
 
   it('requires the non-rechargeable mention and the minimum average duration for non-rechargeable portable batteries (Article 13(3))', () => {

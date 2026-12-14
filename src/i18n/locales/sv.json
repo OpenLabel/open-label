@@ -24,7 +24,7 @@
     "confirmed": "Bekräftad",
     "required": "Obligatorisk",
     "whereApplicable": "I tillämpliga fall",
-    "tbdImplementingAct": "Ej fastställd — genomförandeakt",
+    "tbdImplementingAct": "Avvaktar kommissionens regler",
     "fileTooLarge": "Filen är för stor. Maximal storlek är {{max}}.",
     "uploadLogo": "Ladda upp logotyp",
     "fileMaxSize": "Maximal storlek: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Nominell kapacitet (Ah)",
-        "help": "Artikel 13(2): märkningen av laddningsbara bärbara batterier, LMT- och SLI-batterier ska ange deras kapacitet."
+        "help": "Annex VI Part A point 6: märkningen på varje batteri anger dess kapacitet. Används när enheten är Ah, vilket är standard."
       },
       "non_rechargeable_label": {
         "label": "Märkt som icke-laddningsbart",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Återvunnen kobolt i de aktiva materialen (%)",
-        "help": "Artikel 13(6)(c): den mängd som återvunnits från avfall och som finns i batteriets aktiva material, beräknad i enlighet med artikel 8. Lämna tomt tills uppgiften är tillgänglig."
+        "help": "Article 13(6)(c): mängden som återvunnits från avfall och ingår i batteriets aktiva material, beräknad i enlighet med Article 8. Kommissionen ska fortfarande anta beräkningsmetoden genom en delegerad akt. Lämna tomt tills uppgiften finns tillgänglig."
       },
       "sli_recovered_lead": {
         "label": "Återvunnet bly i de aktiva materialen (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Rapport om policy för tillbörlig aktsamhet (ansvarsfull anskaffning), i tillämpliga fall",
         "help": "Rapport om policyn för tillbörlig aktsamhet för batterier (artikel 52(3)). Skyldigheterna avseende tillbörlig aktsamhet gäller från och med den 18 augusti 2027 och endast för större företag, så detta är frivilligt."
+      },
+      "info_capacity_unit": {
+        "label": "Kapacitetsenhet",
+        "help": "Den enhet i vilken den nominella kapaciteten anges på batteriets märkning. Lämna tomt för Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Nominell kapacitet (Wh)",
+        "help": "Annex VI Part A point 6: märkningen på varje batteri anger dess kapacitet. Används när du väljer Wh som enhet."
+      },
+      "info_battery_status": {
+        "label": "Batteristatus",
+        "help": "Article 13(9): ett ändamålsändrat, återanvänt eller rekonditionerat batteri har nya märkningar och dess ändrade status är tillgänglig via QR-koden. Lämna tomt för ett nytt batteri (original)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Återanvänt",
         "remanufactured": "Återtillverkat",
         "waste": "Avfall"
+      },
+      "capacityUnit": {
+        "ah": "Ah (amperetimmar)",
+        "wh": "Wh (wattimmar)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Batteriinformation"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Ladda upp dina serienummer",
+      "body": "Ladda ner mallen, fyll i en rad per batteri (upp till {{max}} rader), spara den som en CSV-fil och ladda upp den här. Allt kontrolleras innan något pass skapas."
+    },
+    "template": {
+      "comma": "Ladda ner mall (komma)",
+      "semicolon": "Ladda ner mall (semikolon, för europeiska Excel)"
+    },
+    "chooseFile": "Välj CSV-fil",
+    "issue": {
+      "unknownColumn": "Kolumnen \"{{column}}\" känns inte igen och kan inte importeras.",
+      "duplicateColumn": "Kolumnen \"{{column}}\" förekommer mer än en gång.",
+      "missingKeyColumn": "Den obligatoriska kolumnen \"{{column}}\" saknas.",
+      "emptyFile": "Filen saknar datarader.",
+      "tooManyRows": "Filen har fler rader än vad en uppladdning tillåter.",
+      "missingRequired": "Ett obligatoriskt värde saknas i \"{{column}}\".",
+      "invalidOption": "Värdet i \"{{column}}\" är inte ett av de tillåtna alternativen.",
+      "invalidNumber": "Värdet i \"{{column}}\" är inte ett tal.",
+      "invalidCheckbox": "Värdet i \"{{column}}\" måste vara ja eller nej.",
+      "duplicateKey": "Detta serienummer förekommer mer än en gång i filen.",
+      "implausibleKey": "Detta serienummer ser ut som en platshållare eller ett skrivfel. Använd 6 to 50 bokstäver, siffror eller tecknen . _ / -.",
+      "unsupportedColumn": "Kolumnen \"{{column}}\" kan inte fyllas i från en CSV-fil.",
+      "baseNotAllowed": "Den här batterikategorin kräver en informationssida, inte ett pass, och kan därför inte skapas i bulk."
+    },
+    "errors": {
+      "title": "Problem som hittades: {{count}}. Inget skapades.",
+      "body": "Åtgärda problemen i filen och ladda upp den igen.",
+      "row": "Rad",
+      "column": "Kolumn",
+      "problem": "Problem",
+      "wholeFile": "Fil",
+      "more": "Visar de första {{shown}} av {{count}} problem. Ladda ner hela listan.",
+      "download": "Ladda ner alla problem (CSV)"
+    },
+    "ready": {
+      "title": "Filen är giltig. Kontrollerade rader: {{count}}.",
+      "body": "Inget pass har skapats ännu."
+    },
+    "existing": {
+      "title": "Serienummer som redan finns på ditt konto: {{count}}.",
+      "body": "Befintliga pass ändras aldrig av en uppladdning. Välj vad som ska hända med dessa rader.",
+      "stop": "Avbryt hela uppladdningen och skapa inget",
+      "skip": "Hoppa över dessa rader och skapa övriga",
+      "blocked": "Inget kommer att skapas så länge dessa serienummer finns i filen. Ta bort dem från filen eller välj att hoppa över dem."
+    },
+    "summary": "Pass att skapa: {{count}}.",
+    "create": "Skapa pass ({{count}})",
+    "startOver": "Börja om",
+    "failed": {
+      "title": "Inget skapades",
+      "body": "Uppladdningen misslyckades och inget pass sparades, så du kan försöka igen. Detaljer: {{message}}"
+    },
+    "done": {
+      "title": "Skapade pass: {{count}}.",
+      "body": "Ladda ner länkarna och QR-koderna nedan för din etikettutskrift.",
+      "skipped": "Rader som hoppades över eftersom deras serienummer redan fanns: {{count}}.",
+      "linksTitle": "Länkfil",
+      "linksBody": "En rad per batteri med dess serienummer och passadress.",
+      "linksDownload": "Ladda ner länkar (CSV)",
+      "qrTitle": "QR-koder",
+      "qrBody": "En SVG-fil per batteri, namngiven efter dess serienummer, i nedladdningar om högst {{size}} koder.",
+      "qrPart": "{{name}}: {{count}} koder ({{first}} till {{last}})",
+      "qrWorking": "Förbereder... {{percent}}%"
+    },
+    "uploadAnother": "Ladda upp en annan fil"
   }
 }

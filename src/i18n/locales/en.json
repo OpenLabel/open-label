@@ -24,7 +24,7 @@
     "confirmed": "Confirmed",
     "required": "Required",
     "whereApplicable": "Where applicable",
-    "tbdImplementingAct": "TBD — implementing act",
+    "tbdImplementingAct": "Waiting for the Commission's rules",
     "fileTooLarge": "File is too large. Maximum size is {{max}}.",
     "uploadLogo": "Upload logo",
     "fileMaxSize": "Maximum size: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Rated capacity (Ah)",
-        "help": "Article 13(2): the label of rechargeable portable, LMT and SLI batteries shows their capacity."
+        "help": "Annex VI Part A point 6: the label of every battery shows its capacity. Used when the unit is Ah, which is the default."
       },
       "non_rechargeable_label": {
         "label": "Marked as non-rechargeable",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Recovered cobalt in the active materials (%)",
-        "help": "Article 13(6)(c): the amount recovered from waste and present in the active materials of the battery, calculated in accordance with Article 8. Leave empty until the figure is available."
+        "help": "Article 13(6)(c): the amount recovered from waste and present in the active materials of the battery, calculated in accordance with Article 8. The Commission still has to adopt the calculation method by delegated act. Leave empty until the figure is available."
       },
       "sli_recovered_lead": {
         "label": "Recovered lead in the active materials (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Due diligence policy report (responsible sourcing), if applicable",
         "help": "Report on the battery due diligence policy (Article 52(3)). The due diligence obligations apply from 18 August 2027 and only to larger companies, so this is optional."
+      },
+      "info_capacity_unit": {
+        "label": "Capacity unit",
+        "help": "The unit in which the rated capacity on the battery label is given. Leave empty for Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Rated capacity (Wh)",
+        "help": "Annex VI Part A point 6: the label of every battery shows its capacity. Used when you choose Wh as the unit."
+      },
+      "info_battery_status": {
+        "label": "Battery status",
+        "help": "Article 13(9): a repurposed, re-used or remanufactured battery carries new labels and its change of status is available through the QR code. Leave empty for a new battery (original)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Re-used",
         "remanufactured": "Remanufactured",
         "waste": "Waste"
+      },
+      "capacityUnit": {
+        "ah": "Ah (ampere hours)",
+        "wh": "Wh (watt hours)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Battery information"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Upload your serial numbers",
+      "body": "Download the template, fill in one row per battery (up to {{max}} rows), save it as a CSV file and upload it here. Everything is checked before any passport is created."
+    },
+    "template": {
+      "comma": "Download template (comma)",
+      "semicolon": "Download template (semicolon, for European Excel)"
+    },
+    "chooseFile": "Choose CSV file",
+    "issue": {
+      "unknownColumn": "The column \"{{column}}\" is not known and cannot be imported.",
+      "duplicateColumn": "The column \"{{column}}\" appears more than once.",
+      "missingKeyColumn": "The required column \"{{column}}\" is missing.",
+      "emptyFile": "The file has no data rows.",
+      "tooManyRows": "The file has more rows than one upload allows.",
+      "missingRequired": "A required value is missing in \"{{column}}\".",
+      "invalidOption": "The value in \"{{column}}\" is not one of the allowed options.",
+      "invalidNumber": "The value in \"{{column}}\" is not a number.",
+      "invalidCheckbox": "The value in \"{{column}}\" must be yes or no.",
+      "duplicateKey": "This serial number appears more than once in the file.",
+      "implausibleKey": "This serial number looks like a placeholder or a typo. Use 6 to 50 letters, digits or . _ / - characters.",
+      "unsupportedColumn": "The column \"{{column}}\" cannot be filled from a CSV file.",
+      "baseNotAllowed": "This battery category needs an information page, not a passport, so it cannot be created in bulk."
+    },
+    "errors": {
+      "title": "Problems found: {{count}}. Nothing was created.",
+      "body": "Fix the problems in your file and upload it again.",
+      "row": "Row",
+      "column": "Column",
+      "problem": "Problem",
+      "wholeFile": "File",
+      "more": "Showing the first {{shown}} of {{count}} problems. Download the full list.",
+      "download": "Download all problems (CSV)"
+    },
+    "ready": {
+      "title": "The file is valid. Rows checked: {{count}}.",
+      "body": "No passport has been created yet."
+    },
+    "existing": {
+      "title": "Serial numbers that already exist in your account: {{count}}.",
+      "body": "Existing passports are never changed by an upload. Choose what happens with these rows.",
+      "stop": "Stop the whole upload and create nothing",
+      "skip": "Skip these rows and create the others",
+      "blocked": "Nothing will be created while these serial numbers are in the file. Remove them from the file, or choose to skip them."
+    },
+    "summary": "Passports to create: {{count}}.",
+    "create": "Create passports ({{count}})",
+    "startOver": "Start over",
+    "failed": {
+      "title": "Nothing was created",
+      "body": "The upload failed and no passport was saved, so you can try again. Details: {{message}}"
+    },
+    "done": {
+      "title": "Passports created: {{count}}.",
+      "body": "Download the links and QR codes below for your label printing.",
+      "skipped": "Rows skipped because their serial numbers already existed: {{count}}.",
+      "linksTitle": "Links file",
+      "linksBody": "One row per battery with its serial number and its passport address.",
+      "linksDownload": "Download links (CSV)",
+      "qrTitle": "QR codes",
+      "qrBody": "One SVG file per battery, named after its serial number, in downloads of at most {{size}} codes.",
+      "qrPart": "{{name}}: {{count}} codes ({{first}} to {{last}})",
+      "qrWorking": "Preparing... {{percent}}%"
+    },
+    "uploadAnother": "Upload another file"
   }
 }

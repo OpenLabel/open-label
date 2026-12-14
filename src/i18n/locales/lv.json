@@ -24,7 +24,7 @@
     "confirmed": "Apstiprināts",
     "required": "Obligāti",
     "whereApplicable": "Ja piemērojams",
-    "tbdImplementingAct": "Vēl nav noteikts — īstenošanas akts",
+    "tbdImplementingAct": "Tiek gaidīti Komisijas noteikumi",
     "fileTooLarge": "Fails ir pārāk liels. Maksimālais izmērs ir {{max}}.",
     "uploadLogo": "Augšupielādēt logotipu",
     "fileMaxSize": "Maksimālais izmērs: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Nominālā ietilpība (Ah)",
-        "help": "13. panta 2. punkts: uzlādējamu pārnēsājamu bateriju, LMT un SLI bateriju marķējumā norāda to ietilpību."
+        "help": "VI pielikuma A daļas 6. punkts: katras baterijas marķējumā norāda tās ietilpību. Izmanto, ja mērvienība ir Ah, kas ir noklusējuma mērvienība."
       },
       "non_rechargeable_label": {
         "label": "Marķēta kā neuzlādējama",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Reģenerēts kobalts aktīvajos materiālos (%)",
-        "help": "13. panta 6. punkta c) apakšpunkts: no atkritumiem reģenerētais un baterijas aktīvajos materiālos esošais daudzums, kas aprēķināts saskaņā ar 8. pantu. Atstājiet tukšu, līdz rādītājs ir pieejams."
+        "help": "13. panta 6. punkta c) apakšpunkts: no atkritumiem reģenerētais un baterijas aktīvajos materiālos esošais daudzums, kas aprēķināts saskaņā ar 8. pantu. Komisijai aprēķina metode vēl jāpieņem ar deleģēto aktu. Atstājiet tukšu, līdz skaitlis ir pieejams."
       },
       "sli_recovered_lead": {
         "label": "Reģenerēts svins aktīvajos materiālos (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Pienācīgas rūpības politikas ziņojums (atbildīga ieguve), ja piemērojams",
         "help": "Ziņojums par bateriju pienācīgas rūpības politiku (52. panta 3. punkts). Pienācīgas rūpības pienākumus piemēro no 2027. gada 18. augusta un tikai lielākiem uzņēmumiem, tāpēc šis lauks nav obligāts."
+      },
+      "info_capacity_unit": {
+        "label": "Ietilpības mērvienība",
+        "help": "Mērvienība, kādā baterijas marķējumā norādīta nominālā ietilpība. Atstājiet tukšu, ja izmanto Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Nominālā ietilpība (Wh)",
+        "help": "VI pielikuma A daļas 6. punkts: katras baterijas marķējumā norāda tās ietilpību. Izmanto, ja kā mērvienību izvēlas Wh."
+      },
+      "info_battery_status": {
+        "label": "Baterijas statuss",
+        "help": "13. panta 9. punkts: citam nolūkam pielāgotai, atkārtoti izmantotai vai atjaunotai baterijai ir jauns marķējums, un informācija par tās statusa maiņu ir pieejama, izmantojot QR kodu. Atstājiet tukšu jaunai baterijai (oriģinālajai)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Atkārtoti izmantots",
         "remanufactured": "Pārražots",
         "waste": "Atkritumi"
+      },
+      "capacityUnit": {
+        "ah": "Ah (ampērstundas)",
+        "wh": "Wh (vatstundas)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Informācija par bateriju"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Augšupielādējiet sērijas numurus",
+      "body": "Lejupielādējiet veidni, aizpildiet vienu rindu katrai baterijai (līdz {{max}} rindām), saglabājiet to kā CSV failu un augšupielādējiet to šeit. Pirms pases izveides viss tiek pārbaudīts."
+    },
+    "template": {
+      "comma": "Lejupielādēt veidni (komats)",
+      "semicolon": "Lejupielādēt veidni (semikols, Eiropas Excel)"
+    },
+    "chooseFile": "Izvēlēties CSV failu",
+    "issue": {
+      "unknownColumn": "Kolonna \"{{column}}\" nav atpazīta un to nevar importēt.",
+      "duplicateColumn": "Kolonna \"{{column}}\" parādās vairāk nekā vienu reizi.",
+      "missingKeyColumn": "Trūkst obligātās kolonnas \"{{column}}\".",
+      "emptyFile": "Failā nav datu rindu.",
+      "tooManyRows": "Failā ir vairāk rindu, nekā atļauts vienā augšupielādē.",
+      "missingRequired": "Kolonnā \"{{column}}\" trūkst obligātās vērtības.",
+      "invalidOption": "Vērtība kolonnā \"{{column}}\" nav viena no atļautajām opcijām.",
+      "invalidNumber": "Vērtība kolonnā \"{{column}}\" nav skaitlis.",
+      "invalidCheckbox": "Vērtībai kolonnā \"{{column}}\" jābūt jā vai nē.",
+      "duplicateKey": "Šis sērijas numurs failā parādās vairāk nekā vienu reizi.",
+      "implausibleKey": "Šis sērijas numurs izskatās pēc viettura vai drukas kļūdas. Izmantojiet 6 līdz 50 burtus, ciparus vai . _ / - rakstzīmes.",
+      "unsupportedColumn": "Kolonnu \"{{column}}\" nevar aizpildīt no CSV faila.",
+      "baseNotAllowed": "Šai bateriju kategorijai ir nepieciešama informācijas lapa, nevis pase, tāpēc to nevar izveidot masveidā."
+    },
+    "errors": {
+      "title": "Atrastās problēmas: {{count}}. Nekas netika izveidots.",
+      "body": "Novērsiet problēmas failā un augšupielādējiet to vēlreiz.",
+      "row": "Rinda",
+      "column": "Kolonna",
+      "problem": "Problēma",
+      "wholeFile": "Fails",
+      "more": "Tiek rādītas pirmās {{shown}} no {{count}} problēmām. Lejupielādējiet pilnu sarakstu.",
+      "download": "Lejupielādēt visas problēmas (CSV)"
+    },
+    "ready": {
+      "title": "Fails ir derīgs. Pārbaudītās rindas: {{count}}.",
+      "body": "Pagaidām nav izveidota neviena pase."
+    },
+    "existing": {
+      "title": "Sērijas numuri, kas jau pastāv jūsu kontā: {{count}}.",
+      "body": "Esošās pases augšupielādes laikā nekad netiek mainītas. Izvēlieties, kā rīkoties ar šīm rindām.",
+      "stop": "Apturēt visu augšupielādi un neko neizveidot",
+      "skip": "Izlaist šīs rindas un izveidot pārējās",
+      "blocked": "Nekas netiks izveidots, kamēr šie sērijas numuri atrodas failā. Noņemiet tos no faila vai izvēlieties tos izlaist."
+    },
+    "summary": "Izveidojamās pases: {{count}}.",
+    "create": "Izveidot pases ({{count}})",
+    "startOver": "Sākt no jauna",
+    "failed": {
+      "title": "Nekas netika izveidots",
+      "body": "Augšupielāde neizdevās un neviena pase netika saglabāta, tāpēc varat mēģināt vēlreiz. Detalizēta informācija: {{message}}"
+    },
+    "done": {
+      "title": "Izveidotās pases: {{count}}.",
+      "body": "Lejupielādējiet tālāk norādītās saites un QR kodus etiķešu drukāšanai.",
+      "skipped": "Izlaistās rindas, jo to sērijas numuri jau pastāvēja: {{count}}.",
+      "linksTitle": "Saišu fails",
+      "linksBody": "Viena rinda katrai baterijai ar tās sērijas numuru un pases adresi.",
+      "linksDownload": "Lejupielādēt saites (CSV)",
+      "qrTitle": "QR kodi",
+      "qrBody": "Viens SVG fails katrai baterijai, nosaukts pēc tās sērijas numura, lejupielādēs ar ne vairāk kā {{size}} kodiem.",
+      "qrPart": "{{name}}: {{count}} kodi (no {{first}} līdz {{last}})",
+      "qrWorking": "Sagatavo... {{percent}}%"
+    },
+    "uploadAnother": "Augšupielādēt citu failu"
   }
 }

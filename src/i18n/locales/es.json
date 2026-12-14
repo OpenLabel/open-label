@@ -24,7 +24,7 @@
     "confirmed": "Confirmado",
     "required": "Obligatorio",
     "whereApplicable": "Cuando proceda",
-    "tbdImplementingAct": "PD — acto de ejecución",
+    "tbdImplementingAct": "A la espera de las normas de la Comisión",
     "fileTooLarge": "El archivo es demasiado grande. El tamaño máximo es {{max}}.",
     "uploadLogo": "Subir logo",
     "fileMaxSize": "Tamaño máximo: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Capacidad nominal (Ah)",
-        "help": "Artículo 13(2): la etiqueta de las pilas portátiles recargables, las baterías LMT y las baterías SLI indica su capacidad."
+        "help": "Anexo VI, parte A, punto 6: la etiqueta de cada batería indicará su capacidad. Se utiliza cuando la unidad es Ah, que es el valor por defecto."
       },
       "non_rechargeable_label": {
         "label": "Marcada como no recargable",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Cobalto recuperado en los materiales activos (%)",
-        "help": "Artículo 13(6)(c): la cantidad recuperada de residuos y presente en los materiales activos de la batería, calculada de conformidad con el artículo 8. Dejar en blanco hasta que se disponga de la cifra."
+        "help": "Artículo 13(6)(c): la cantidad recuperada a partir de residuos y presente en los materiales activos de la batería, calculada de conformidad con el artículo 8. La Comisión aún debe adoptar el método de cálculo mediante un acto delegado. Dejar en blanco hasta que se disponga de la cifra."
       },
       "sli_recovered_lead": {
         "label": "Plomo recuperado en los materiales activos (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Informe sobre la política de diligencia debida (abastecimiento responsable), en su caso",
         "help": "Informe sobre la política de diligencia debida para las baterías (Artículo 52(3)). Las obligaciones de diligencia debida son aplicables a partir del 18 de agosto de 2027 y solo a las empresas más grandes, por lo que esto es opcional."
+      },
+      "info_capacity_unit": {
+        "label": "Unidad de capacidad",
+        "help": "La unidad en la que se indica la capacidad nominal en la etiqueta de la batería. Dejar en blanco para Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Capacidad nominal (Wh)",
+        "help": "Anexo VI, parte A, punto 6: la etiqueta de cada batería indicará su capacidad. Se utiliza cuando se elige Wh como unidad."
+      },
+      "info_battery_status": {
+        "label": "Estado de la batería",
+        "help": "Artículo 13(9): una batería reorientada, reutilizada o remanufacturada llevará nuevas etiquetas y su cambio de estado estará disponible a través del código QR. Dejar en blanco si se trata de una batería nueva (original)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Reutilizado",
         "remanufactured": "Remanufacturado",
         "waste": "Residuo"
+      },
+      "capacityUnit": {
+        "ah": "Ah (amperios-hora)",
+        "wh": "Wh (vatios-hora)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Información de la batería"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Suba sus números de serie",
+      "body": "Descargue la plantilla, complete una fila por batería (hasta {{max}} filas), guárdela como archivo CSV y súbala aquí. Se comprueba todo antes de crear cualquier pasaporte."
+    },
+    "template": {
+      "comma": "Descargar plantilla (coma)",
+      "semicolon": "Descargar plantilla (punto y coma, para Excel europeo)"
+    },
+    "chooseFile": "Seleccionar archivo CSV",
+    "issue": {
+      "unknownColumn": "La columna \"{{column}}\" no se reconoce y no se puede importar.",
+      "duplicateColumn": "La columna \"{{column}}\" aparece más de una vez.",
+      "missingKeyColumn": "Falta la columna obligatoria \"{{column}}\".",
+      "emptyFile": "El archivo no contiene filas de datos.",
+      "tooManyRows": "El archivo contiene más filas de las permitidas en una sola carga.",
+      "missingRequired": "Falta un valor obligatorio en \"{{column}}\".",
+      "invalidOption": "El valor en \"{{column}}\" no es una de las opciones permitidas.",
+      "invalidNumber": "El valor en \"{{column}}\" no es un número.",
+      "invalidCheckbox": "El valor en \"{{column}}\" debe ser sí o no.",
+      "duplicateKey": "Este número de serie aparece más de una vez en el archivo.",
+      "implausibleKey": "Este número de serie parece un valor provisional o un error tipográfico. Use de 6 a 50 letras, dígitos o caracteres . _ / -.",
+      "unsupportedColumn": "La columna \"{{column}}\" no se puede rellenar desde un archivo CSV.",
+      "baseNotAllowed": "Esta categoría de batería requiere una página de información, no un pasaporte, por lo que no se puede crear de forma masiva."
+    },
+    "errors": {
+      "title": "Problemas detectados: {{count}}. No se ha creado nada.",
+      "body": "Corrija los problemas en su archivo y súbalo de nuevo.",
+      "row": "Fila",
+      "column": "Columna",
+      "problem": "Problema",
+      "wholeFile": "Archivo",
+      "more": "Mostrando los primeros {{shown}} de {{count}} problemas. Descargue la lista completa.",
+      "download": "Descargar todos los problemas (CSV)"
+    },
+    "ready": {
+      "title": "El archivo es válido. Filas comprobadas: {{count}}.",
+      "body": "Aún no se ha creado ningún pasaporte."
+    },
+    "existing": {
+      "title": "Números de serie que ya existen en su cuenta: {{count}}.",
+      "body": "Los pasaportes existentes nunca se modifican al subir un archivo. Elija qué hacer con estas filas.",
+      "stop": "Detener toda la carga y no crear nada",
+      "skip": "Omitir estas filas y crear las demás",
+      "blocked": "No se creará nada mientras estos números de serie estén en el archivo. Elimínelos del archivo o elija omitirlos."
+    },
+    "summary": "Pasaportes por crear: {{count}}.",
+    "create": "Crear pasaportes ({{count}})",
+    "startOver": "Volver a empezar",
+    "failed": {
+      "title": "No se ha creado nada",
+      "body": "La carga ha fallado y no se ha guardado ningún pasaporte, por lo que puede intentarlo de nuevo. Detalles: {{message}}"
+    },
+    "done": {
+      "title": "Pasaportes creados: {{count}}.",
+      "body": "Descargue a continuación los enlaces y los códigos QR para la impresión de etiquetas.",
+      "skipped": "Filas omitidas porque sus números de serie ya existían: {{count}}.",
+      "linksTitle": "Archivo de enlaces",
+      "linksBody": "Una fila por batería con su número de serie y la dirección de su pasaporte.",
+      "linksDownload": "Descargar enlaces (CSV)",
+      "qrTitle": "Códigos QR",
+      "qrBody": "Un archivo SVG por batería, con su número de serie como nombre, en descargas de como máximo {{size}} códigos.",
+      "qrPart": "{{name}}: {{count}} códigos ({{first}} a {{last}})",
+      "qrWorking": "Preparando... {{percent}}%"
+    },
+    "uploadAnother": "Subir otro archivo"
   }
 }

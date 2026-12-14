@@ -24,7 +24,7 @@
     "confirmed": "Potwierdzone",
     "required": "Wymagane",
     "whereApplicable": "W stosownych przypadkach",
-    "tbdImplementingAct": "Do ustalenia — akt wykonawczy",
+    "tbdImplementingAct": "Oczekiwanie na przepisy Komisji",
     "fileTooLarge": "Plik jest za duży. Maksymalny rozmiar to {{max}}.",
     "uploadLogo": "Prześlij logo",
     "fileMaxSize": "Maksymalny rozmiar: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Pojemność znamionowa (Ah)",
-        "help": "Art. 13 ust. 2: etykieta baterii przenośnych wielokrotnego ładowania, baterii LMT i baterii SLI wskazuje ich pojemność."
+        "help": "Załącznik VI część A pkt 6: etykieta każdej baterii zawiera informację o jej pojemności. Stosowane, gdy jednostką jest Ah, co stanowi wartość domyślną."
       },
       "non_rechargeable_label": {
         "label": "Oznaczenie „nienadająca się do ponownego naładowania”",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Kobalt odzyskany w materiałach aktywnych (%)",
-        "help": "Art. 13 ust. 6 lit. c): ilość odzyskana z odpadów i obecna w materiałach aktywnych baterii, obliczona zgodnie z art. 8. Pozostaw puste do czasu uzyskania tej wartości."
+        "help": "Artykuł 13 ust. 6 lit. c): ilość odzyskana z odpadów i obecna w materiałach aktywnych baterii, obliczona zgodnie z art. 8. Komisja musi jeszcze przyjąć metodę obliczania w drodze aktu delegowanego. Pozostaw puste do czasu udostępnienia tej wartości."
       },
       "sli_recovered_lead": {
         "label": "Ołów odzyskany w materiałach aktywnych (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Sprawozdanie z polityki należytej staranności (odpowiedzialne pozyskiwanie surowców), w stosownych przypadkach",
         "help": "Sprawozdanie z polityki należytej staranności w odniesieniu do baterii (art. 52 ust. 3). Obowiązki w zakresie należytej staranności mają zastosowanie od dnia 18 sierpnia 2027 r. i wyłącznie do większych przedsiębiorstw, dlatego pole to jest opcjonalne."
+      },
+      "info_capacity_unit": {
+        "label": "Jednostka pojemności",
+        "help": "Jednostka, w której podawana jest pojemność znamionowa na etykiecie baterii. Pozostaw puste w przypadku Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Pojemność znamionowa (Wh)",
+        "help": "Załącznik VI część A pkt 6: etykieta każdej baterii zawiera informację o jej pojemności. Stosowane, gdy jako jednostkę wybrano Wh."
+      },
+      "info_battery_status": {
+        "label": "Status baterii",
+        "help": "Artykuł 13 ust. 9: bateria o zmienionym przeznaczeniu, ponownie użyta lub odnowiona posiada nowe etykiety, a zmiana jej statusu jest dostępna za pośrednictwem kodu QR. Pozostaw puste w przypadku nowej baterii (oryginalnej)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Ponownie wykorzystana",
         "remanufactured": "Poddana regeneracji",
         "waste": "Zużyta"
+      },
+      "capacityUnit": {
+        "ah": "Ah (amperogodziny)",
+        "wh": "Wh (watogodziny)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Informacje o baterii"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Prześlij numery seryjne",
+      "body": "Pobierz szablon, wypełnij jeden wiersz na baterię (do {{max}} wierszy), zapisz go jako plik CSV i prześlij tutaj. Wszystko zostanie sprawdzone przed utworzeniem jakiegokolwiek paszportu."
+    },
+    "template": {
+      "comma": "Pobierz szablon (przecinek)",
+      "semicolon": "Pobierz szablon (średnik, dla europejskiego Excel)"
+    },
+    "chooseFile": "Wybierz plik CSV",
+    "issue": {
+      "unknownColumn": "Kolumna \"{{column}}\" jest nieznana i nie można jej zaimportować.",
+      "duplicateColumn": "Kolumna \"{{column}}\" występuje więcej niż raz.",
+      "missingKeyColumn": "Brakuje wymaganej kolumny \"{{column}}\".",
+      "emptyFile": "Plik nie zawiera wierszy z danymi.",
+      "tooManyRows": "Plik zawiera więcej wierszy, niż dopuszcza jedno przesłanie.",
+      "missingRequired": "W kolumnie \"{{column}}\" brakuje wymaganej wartości.",
+      "invalidOption": "Wartość w kolumnie \"{{column}}\" nie jest jedną z dozwolonych opcji.",
+      "invalidNumber": "Wartość w kolumnie \"{{column}}\" nie jest liczbą.",
+      "invalidCheckbox": "Wartość w kolumnie \"{{column}}\" musi wynosić tak lub nie.",
+      "duplicateKey": "Ten numer seryjny występuje w pliku więcej niż raz.",
+      "implausibleKey": "Ten numer seryjny wygląda na symbol zastępczy lub literówkę. Użyj 6 to 50 liter, cyfr lub znaków . _ / -.",
+      "unsupportedColumn": "Kolumna \"{{column}}\" nie może zostać wypełniona z pliku CSV.",
+      "baseNotAllowed": "Ta kategoria baterii wymaga strony informacyjnej, a nie paszportu, dlatego nie można jej utworzyć zbiorczo."
+    },
+    "errors": {
+      "title": "Znalezione problemy: {{count}}. Nic nie zostało utworzone.",
+      "body": "Popraw problemy w pliku i prześlij go ponownie.",
+      "row": "Wiersz",
+      "column": "Kolumna",
+      "problem": "Problem",
+      "wholeFile": "Plik",
+      "more": "Wyświetlanie pierwszych {{shown}} z {{count}} problemów. Pobierz pełną listę.",
+      "download": "Pobierz wszystkie problemy (CSV)"
+    },
+    "ready": {
+      "title": "Plik jest prawidłowy. Sprawdzone wiersze: {{count}}.",
+      "body": "Żaden paszport nie został jeszcze utworzony."
+    },
+    "existing": {
+      "title": "Numery seryjne, które już istnieją na Twoim koncie: {{count}}.",
+      "body": "Przesłanie pliku nigdy nie zmienia istniejących paszportów. Wybierz, co zrobić z tymi wierszami.",
+      "stop": "Zatrzymaj całe przesyłanie i nic nie twórz",
+      "skip": "Pomiń te wiersze i utwórz pozostałe",
+      "blocked": "Nic nie zostanie utworzone, dopóki te numery seryjne znajdują się w pliku. Usuń je z pliku lub wybierz opcję ich pominięcia."
+    },
+    "summary": "Paszporty do utworzenia: {{count}}.",
+    "create": "Utwórz paszporty ({{count}})",
+    "startOver": "Zacznij od nowa",
+    "failed": {
+      "title": "Nic nie zostało utworzone",
+      "body": "Przesyłanie nie powiodło się i żaden paszport nie został zapisany, więc możesz spróbować ponownie. Szczegóły: {{message}}"
+    },
+    "done": {
+      "title": "Utworzone paszporty: {{count}}.",
+      "body": "Pobierz poniższe linki i kody QR do drukowania etykiet.",
+      "skipped": "Wiersze pominięte, ponieważ ich numery seryjne już istniały: {{count}}.",
+      "linksTitle": "Plik z linkami",
+      "linksBody": "Jeden wiersz na baterię z jej numerem seryjnym i adresem paszportu.",
+      "linksDownload": "Pobierz linki (CSV)",
+      "qrTitle": "Kody QR",
+      "qrBody": "Jeden plik SVG na baterię, nazwany jej numerem seryjnym, w plikach do pobrania zawierających maksymalnie {{size}} kodów.",
+      "qrPart": "{{name}}: {{count}} kodów (od {{first}} do {{last}})",
+      "qrWorking": "Przygotowywanie... {{percent}}%"
+    },
+    "uploadAnother": "Prześlij kolejny plik"
   }
 }

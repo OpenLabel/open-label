@@ -24,7 +24,7 @@
     "confirmed": "Vahvistettu",
     "required": "Pakollinen",
     "whereApplicable": "Sovellettaessa",
-    "tbdImplementingAct": "TBD — täytäntöönpanosäädös",
+    "tbdImplementingAct": "Odotetaan komission sääntöjä",
     "fileTooLarge": "Tiedosto on liian suuri. Enimmäiskoko on {{max}}.",
     "uploadLogo": "Lataa logo",
     "fileMaxSize": "Enimmäiskoko: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Nimelliskapasiteetti (Ah)",
-        "help": "13 artiklan 2 kohta: ladattavien kannettavien akkujen, LMT- ja SLI-akkujen merkinnässä ilmoitetaan niiden kapasiteetti."
+        "help": "Liite VI, A osa, 6 kohta: jokaisen akun merkinnässä ilmoitetaan sen kapasiteetti. Käytetään, kun yksikkö on Ah, joka on oletusarvo."
       },
       "non_rechargeable_label": {
         "label": "Merkitty ei-ladattavaksi",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Aktiivisissa materiaaleissa oleva talteenotettu koboltti (%)",
-        "help": "13 artiklan 6 kohdan c alakohta: jätteestä talteenotettu ja akun aktiivisissa materiaaleissa oleva määrä 8 artiklan mukaisesti laskettuna. Jätä tyhjäksi, kunnes luku on saatavilla."
+        "help": "13 artiklan 6 kohdan c alakohta: jätteestä talteen otettu ja akun aktiivisiin materiaaleihin sisältyvä määrä, laskettuna 8 artiklan mukaisesti. Komission on vielä annettava laskentamenetelmä delegoidulla säädöksellä. Jätä tyhjäksi, kunnes luku on saatavilla."
       },
       "sli_recovered_lead": {
         "label": "Aktiivisissa materiaaleissa oleva talteenotettu lyijy (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Asianmukaista huolellisuutta koskevan politiikan raportti (vastuullinen hankinta), soveltuvin osin",
         "help": "Raportti akkujen asianmukaista huolellisuutta koskevasta politiikasta (52 artiklan 3 kohta). Asianmukaista huolellisuutta koskevia velvoitteita sovelletaan 18 päivästä elokuuta 2027 alkaen ja ainoastaan suurempiin yrityksiin, joten tämä on valinnainen."
+      },
+      "info_capacity_unit": {
+        "label": "Kapasiteetin yksikkö",
+        "help": "Yksikkö, jossa akun merkinnässä ilmoitettu nimelliskapasiteetti esitetään. Jätä tyhjäksi, jos yksikkö on Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Nimelliskapasiteetti (Wh)",
+        "help": "Liite VI, A osa, 6 kohta: jokaisen akun merkinnässä ilmoitetaan sen kapasiteetti. Käytetään, kun yksiköksi valitaan Wh."
+      },
+      "info_battery_status": {
+        "label": "Akun tila",
+        "help": "13 artiklan 9 kohta: toiseen käyttötarkoitukseen muunnetussa, uudelleenkäytetyssä tai uudelleenvalmistetussa akussa on uudet merkinnät ja sen tilan muutos on saatavilla QR-koodin kautta. Jätä tyhjäksi, jos kyseessä on uusi akku (alkuperäinen)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Uudelleenkäytetty",
         "remanufactured": "Uudelleenvalmistettu",
         "waste": "Jäte"
+      },
+      "capacityUnit": {
+        "ah": "Ah (ampeerituntia)",
+        "wh": "Wh (wattituntia)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Akun ja pariston tiedot"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Lataa sarjanumerot palvelimelle",
+      "body": "Lataa mallipohja, täytä yksi rivi akkua kohden (enintään {{max}} riviä), tallenna se CSV-tiedostona ja lataa se tänne. Kaikki tarkistetaan ennen kuin yhtäkään passia luodaan."
+    },
+    "template": {
+      "comma": "Lataa mallipohja (pilkku)",
+      "semicolon": "Lataa mallipohja (puolipiste, eurooppalaiselle Excel)"
+    },
+    "chooseFile": "Valitse CSV-tiedosto",
+    "issue": {
+      "unknownColumn": "Saraketta \"{{column}}\" ei tunnisteta, eikä sitä voida tuoda.",
+      "duplicateColumn": "Sarake \"{{column}}\" esiintyy useammin kuin kerran.",
+      "missingKeyColumn": "Pakollinen sarake \"{{column}}\" puuttuu.",
+      "emptyFile": "Tiedostossa ei ole tietorivejä.",
+      "tooManyRows": "Tiedostossa on enemmän rivejä kuin yhdellä latauskerralla sallitaan.",
+      "missingRequired": "Pakollinen arvo puuttuu sarakkeesta \"{{column}}\".",
+      "invalidOption": "Arvo sarakkeessa \"{{column}}\" ei ole mikään sallituista vaihtoehdoista.",
+      "invalidNumber": "Arvo sarakkeessa \"{{column}}\" ei ole numero.",
+      "invalidCheckbox": "Arvon sarakkeessa \"{{column}}\" on oltava kyllä tai ei.",
+      "duplicateKey": "Tämä sarjanumero esiintyy tiedostossa useammin kuin kerran.",
+      "implausibleKey": "Tämä sarjanumero vaikuttaa paikkamerkiltä tai kirjoitusvirheeltä. Käytä 6 to 50 kirjainta, numeroa tai merkkiä . _ / -.",
+      "unsupportedColumn": "Saraketta \"{{column}}\" ei voi täyttää CSV-tiedostosta.",
+      "baseNotAllowed": "Tämä akkuluokka tarvitsee tietosivun, ei passia, joten sitä ei voi luoda massana."
+    },
+    "errors": {
+      "title": "Havaittuja ongelmia: {{count}}. Mitään ei luotu.",
+      "body": "Korjaa tiedoston ongelmat ja lataa se uudelleen.",
+      "row": "Rivi",
+      "column": "Sarake",
+      "problem": "Ongelma",
+      "wholeFile": "Tiedosto",
+      "more": "Näytetään ensimmäiset {{shown}} kaikkiaan {{count}} ongelmasta. Lataa koko luettelo.",
+      "download": "Lataa kaikki ongelmat (CSV)"
+    },
+    "ready": {
+      "title": "Tiedosto on kelvollinen. Tarkistettuja rivejä: {{count}}.",
+      "body": "Yhtäkään passia ei ole vielä luotu."
+    },
+    "existing": {
+      "title": "Tililläsi jo olevat sarjanumerot: {{count}}.",
+      "body": "Tiedoston lataaminen ei koskaan muuta olemassa olevia passeja. Valitse, mitä näille riveille tehdään.",
+      "stop": "Keskeytä koko lataus äläkä luo mitään",
+      "skip": "Ohita nämä rivit ja luo muut",
+      "blocked": "Mitään ei luoda niin kauan kuin nämä sarjanumerot ovat tiedostossa. Poista ne tiedostosta tai valitse niiden ohittaminen."
+    },
+    "summary": "Luotavia passeja: {{count}}.",
+    "create": "Luo passit ({{count}})",
+    "startOver": "Aloita alusta",
+    "failed": {
+      "title": "Mitään ei luotu",
+      "body": "Lataus epäonnistui eikä yhtäkään passia tallennettu, joten voit yrittää uudelleen. Tiedot: {{message}}"
+    },
+    "done": {
+      "title": "Luotuja passeja: {{count}}.",
+      "body": "Lataa alla olevat linkit ja QR-koodit tarrojen tulostusta varten.",
+      "skipped": "Rivejä ohitettu, koska niiden sarjanumero oli jo olemassa: {{count}}.",
+      "linksTitle": "Linkkitiedosto",
+      "linksBody": "Yksi rivi akkua kohden sisältäen sarjanumeron ja passin osoitteen.",
+      "linksDownload": "Lataa linkit (CSV)",
+      "qrTitle": "QR-koodit",
+      "qrBody": "Yksi SVG-tiedosto akkua kohden, nimettynä sarjanumeron mukaan, enintään {{size}} koodin latauserissä.",
+      "qrPart": "{{name}}: {{count}} koodia ({{first}}–{{last}})",
+      "qrWorking": "Valmistellaan... {{percent}}%"
+    },
+    "uploadAnother": "Lataa toinen tiedosto palvelimelle"
   }
 }

@@ -93,8 +93,20 @@ const IF_PASSPORT: ShowWhenCondition = {
   equals: [...BATTERY_PASSPORT_CATEGORIES, undefined, null, ''],
 };
 const IF_INFORMATION: ShowWhenCondition = { field: 'battery_category', equals: [...BATTERY_INFORMATION_CATEGORIES] };
-const IF_CAPACITY: ShowWhenCondition = { field: 'battery_category', equals: ['portable_rechargeable', 'sli', 'industrial_small'] };
-const CAPACITY_REQUIRED: ShowWhenCondition = { field: 'battery_category', equals: ['portable_rechargeable', 'sli'] };
+// Annex VI Part A point 6 puts the capacity on the label of every battery, so every information
+// page asks for it. The user gives it in Ah (the default) or in Wh.
+const IF_CAPACITY: ShowWhenCondition = { field: 'battery_category', equals: [...BATTERY_INFORMATION_CATEGORIES] };
+const CAPACITY_REQUIRED: ShowWhenCondition = IF_CAPACITY;
+const IN_AH: ShowWhenCondition = {
+  field: 'battery_category',
+  equals: [...BATTERY_INFORMATION_CATEGORIES],
+  and: [{ field: 'info_capacity_unit', equals: [undefined, null, '', 'ah'] }],
+};
+const IN_WH: ShowWhenCondition = {
+  field: 'battery_category',
+  equals: [...BATTERY_INFORMATION_CATEGORIES],
+  and: [{ field: 'info_capacity_unit', equals: 'wh' }],
+};
 const IF_NON_RECHARGEABLE: ShowWhenCondition = { field: 'battery_category', equals: 'portable_non_rechargeable' };
 const IF_SLI: ShowWhenCondition = { field: 'battery_category', equals: 'sli' };
 
@@ -168,7 +180,10 @@ const baseSections: TemplateSection[] = [
     q("renewable_content_share", "number", { badge: "where_applicable" }),
   ]),
   section("info_page", [
-    q("info_rated_capacity_ah", "number", { badge: "where_applicable", showWhen: IF_CAPACITY, requiredWhen: CAPACITY_REQUIRED }),
+    q("info_capacity_unit", "select", { options: "capacityUnit", badge: "where_applicable", showWhen: IF_CAPACITY }),
+    q("info_rated_capacity_ah", "number", { badge: "required", showWhen: IN_AH, requiredWhen: IN_AH }),
+    q("info_rated_capacity_wh", "number", { badge: "required", showWhen: IN_WH, requiredWhen: IN_WH }),
+    q("info_battery_status", "select", { options: "status", badge: "where_applicable" }),
     q("non_rechargeable_label", "checkbox", { badge: "required", showWhen: IF_NON_RECHARGEABLE, requiredWhen: IF_NON_RECHARGEABLE }),
     q("minimum_average_duration", "text", { badge: "required", showWhen: IF_NON_RECHARGEABLE, requiredWhen: IF_NON_RECHARGEABLE }),
     q("sli_recovered_cobalt", "number", { badge: "tbd", showWhen: IF_SLI }),

@@ -100,7 +100,7 @@ const BADGE_KEY: Record<QuestionBadge, string> = {
 const BADGE_FALLBACK: Record<QuestionBadge, string> = {
   required: 'Required',
   where_applicable: 'Where applicable',
-  tbd: 'TBD — implementing act',
+  tbd: "Waiting for the Commission's rules",
 };
 
 const BADGE_VARIANTS: Record<

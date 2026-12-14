@@ -24,7 +24,7 @@
     "confirmed": "Bekræftet",
     "required": "Påkrævet",
     "whereApplicable": "Hvor det er relevant",
-    "tbdImplementingAct": "TBD — gennemførelsesretsakt",
+    "tbdImplementingAct": "Afventer Kommissionens regler",
     "fileTooLarge": "Filen er for stor. Maksimal størrelse er {{max}}.",
     "uploadLogo": "Overfør logo",
     "fileMaxSize": "Maksimal størrelse: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Nominel kapacitet (Ah)",
-        "help": "Artikel 13, stk. 2: Mærket på genopladelige bærbare batterier, LMT- og SLI-batterier angiver deres kapacitet."
+        "help": "Bilag VI, del A, punkt 6: Mærkningen på ethvert batteri skal angive dets kapacitet. Anvendes, når enheden er Ah, hvilket er standarden."
       },
       "non_rechargeable_label": {
         "label": "Mærket som ikke-genopladeligt",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Genanvendt kobolt i de aktive materialer (%)",
-        "help": "Artikel 13, stk. 6, litra c): Mængden, der er genanvendt fra affald og findes i batteriets aktive materialer, beregnet i overensstemmelse med artikel 8. Efterlad feltet tomt, indtil tallet er tilgængeligt."
+        "help": "Artikel 13, stk. 6, litra c): Mængden, der er genvundet fra affald og findes i de aktive materialer i batteriet, beregnet i overensstemmelse med artikel 8. Kommissionen mangler stadig at vedtage beregningsmetoden ved en delegeret retsakt. Lad feltet stå tomt, indtil tallet er tilgængeligt."
       },
       "sli_recovered_lead": {
         "label": "Genanvendt bly i de aktive materialer (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Rapport om due diligence-politik (ansvarlig indkøbspraksis), hvis relevant",
         "help": "Rapport om batteri-due diligence-politikken (artikel 52, stk. 3). Due diligence-forpligtelserne gælder fra den 18. august 2027 og kun for større virksomheder, så dette er valgfrit."
+      },
+      "info_capacity_unit": {
+        "label": "Kapacitetsenhed",
+        "help": "Enheden, hvori den nominelle kapacitet på batteriets mærkning er angivet. Lad feltet stå tomt for Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Nominel kapacitet (Wh)",
+        "help": "Bilag VI, del A, punkt 6: Mærkningen på ethvert batteri skal angive dets kapacitet. Anvendes, når du vælger Wh som enhed."
+      },
+      "info_battery_status": {
+        "label": "Batteristatus",
+        "help": "Artikel 13, stk. 9: Et batteri, der har fået ændret formål, er genbrugt eller genfremstillet, forsynes med ny mærkning, og dets statusændring er tilgængelig via QR-koden. Lad feltet stå tomt for et nyt batteri (originalt)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Genbrugt",
         "remanufactured": "Genfremstillet",
         "waste": "Udtjent"
+      },
+      "capacityUnit": {
+        "ah": "Ah (amperetimer)",
+        "wh": "Wh (watttimer)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Batterioplysninger"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Upload dine serienumre",
+      "body": "Download skabelonen, udfyld én række pr. batteri (op til {{max}} rækker), gem den som en CSV-fil, og upload den her. Alt kontrolleres, før der oprettes et pas."
+    },
+    "template": {
+      "comma": "Download skabelon (komma)",
+      "semicolon": "Download skabelon (semikolon, til europæisk Excel)"
+    },
+    "chooseFile": "Vælg CSV-fil",
+    "issue": {
+      "unknownColumn": "Kolonnen \"{{column}}\" er ukendt og kan ikke importeres.",
+      "duplicateColumn": "Kolonnen \"{{column}}\" optræder mere end én gang.",
+      "missingKeyColumn": "Den påkrævede kolonne \"{{column}}\" mangler.",
+      "emptyFile": "Filen indeholder ingen datarækker.",
+      "tooManyRows": "Filen har flere rækker, end ét upload tillader.",
+      "missingRequired": "Der mangler en påkrævet værdi i \"{{column}}\".",
+      "invalidOption": "Værdien i \"{{column}}\" er ikke en af de tilladte valgmuligheder.",
+      "invalidNumber": "Værdien i \"{{column}}\" er ikke et tal.",
+      "invalidCheckbox": "Værdien i \"{{column}}\" skal være ja eller nej.",
+      "duplicateKey": "Dette serienummer optræder mere end én gang i filen.",
+      "implausibleKey": "Dette serienummer ligner en pladsholder eller en tastefejl. Brug 6 til 50 bogstaver, tal eller tegnene . _ / -.",
+      "unsupportedColumn": "Kolonnen \"{{column}}\" kan ikke udfyldes fra en CSV-fil.",
+      "baseNotAllowed": "Denne batterikategori kræver en informationsside og ikke et pas, så den kan ikke oprettes samlet."
+    },
+    "errors": {
+      "title": "Fundne problemer: {{count}}. Intet blev oprettet.",
+      "body": "Ret problemerne i din fil, og upload den igen.",
+      "row": "Række",
+      "column": "Kolonne",
+      "problem": "Problem",
+      "wholeFile": "Fil",
+      "more": "Viser de første {{shown}} af {{count}} problemer. Download den fulde liste.",
+      "download": "Download alle problemer (CSV)"
+    },
+    "ready": {
+      "title": "Filen er gyldig. Kontrollerede rækker: {{count}}.",
+      "body": "Der er endnu ikke oprettet noget pas."
+    },
+    "existing": {
+      "title": "Serienumre, der allerede findes på din konto: {{count}}.",
+      "body": "Eksisterende pas ændres aldrig ved et upload. Vælg, hvad der skal ske med disse rækker.",
+      "stop": "Afbryd hele uploadet, og opret intet",
+      "skip": "Spring disse rækker over, og opret de øvrige",
+      "blocked": "Intet oprettes, så længe disse serienumre findes i filen. Fjern dem fra filen, eller vælg at springe dem over."
+    },
+    "summary": "Pas, der skal oprettes: {{count}}.",
+    "create": "Opret pas ({{count}})",
+    "startOver": "Start forfra",
+    "failed": {
+      "title": "Intet blev oprettet",
+      "body": "Uploadet mislykkedes, og der blev ikke gemt noget pas, så du kan prøve igen. Detaljer: {{message}}"
+    },
+    "done": {
+      "title": "Oprettede pas: {{count}}.",
+      "body": "Download links og QR-koder nedenfor til din etiketudskrivning.",
+      "skipped": "Rækker sprunget over, fordi deres serienumre allerede fandtes: {{count}}.",
+      "linksTitle": "Fil med links",
+      "linksBody": "Én række pr. batteri med dets serienummer og pasadresse.",
+      "linksDownload": "Download links (CSV)",
+      "qrTitle": "QR-koder",
+      "qrBody": "Én SVG-fil pr. batteri, navngivet efter dets serienummer, i downloads på højst {{size}} koder.",
+      "qrPart": "{{name}}: {{count}} koder ({{first}} til {{last}})",
+      "qrWorking": "Forbereder... {{percent}}%"
+    },
+    "uploadAnother": "Upload en anden fil"
   }
 }

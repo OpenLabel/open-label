@@ -163,7 +163,7 @@ export function GenericPublicPassport({ category, passport, isPreview, previewLa
                     </CardHeader>
                     <CardContent>
                       <dl className="grid gap-3">
-                        {section.questions.filter(isPubliclyVisible).map((question) => {
+                        {section.questions.filter((question) => isPubliclyVisible(question) && (category !== 'battery' || evaluateShowWhen(question.showWhen, categoryData))).map((question) => {
                           const value = resolveFieldValue(question, categoryData, displayLanguage);
                           const displayValue = resolveDisplayValue(question, value, tr);
 

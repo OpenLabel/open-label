@@ -24,7 +24,7 @@
     "confirmed": "Potvrđeno",
     "required": "Obavezno",
     "whereApplicable": "Gdje je primjenjivo",
-    "tbdImplementingAct": "Odredit će se — provedbeni akt",
+    "tbdImplementingAct": "Čekaju se pravila Komisije",
     "fileTooLarge": "Datoteka je prevelika. Maksimalna veličina je {{max}}.",
     "uploadLogo": "Učitaj logotip",
     "fileMaxSize": "Maksimalna veličina: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Nazivni kapacitet (Ah)",
-        "help": "Članak 13. stavak 2.: na oznaci punjivih prijenosnih, LMT i SLI baterija navodi se njihov kapacitet."
+        "help": "Prilog VI. dio A točka 6.: na oznaci svake baterije navodi se njezin kapacitet. Upotrebljava se kada je jedinica Ah, što je zadana vrijednost."
       },
       "non_rechargeable_label": {
         "label": "Označeno kao nepunjivo",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Oporabljeni kobalt u aktivnim materijalima (%)",
-        "help": "Članak 13. stavak 6. točka (c): količina oporabljena iz otpada i prisutna u aktivnim materijalima baterije, izračunata u skladu s člankom 8. Ostavite prazno dok podatak ne bude dostupan."
+        "help": "Članak 13. stavak 6. točka (c): količina oporabljena iz otpada i prisutna u aktivnim materijalima baterije, izračunana u skladu s člankom 8. Komisija još mora delegiranim aktom donijeti metodu izračuna. Ostavite prazno dok podatak ne bude dostupan."
       },
       "sli_recovered_lead": {
         "label": "Oporabljeno olovo u aktivnim materijalima (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Izvješće o politici dužne pažnje (odgovorna nabava), ako je primjenjivo",
         "help": "Izvješće o politici dužne pažnje za baterije (članak 52. stavak 3.). Obveze dužne pažnje primjenjuju se od 18. kolovoza 2027. i samo na veća poduzeća, stoga je ovo neobvezno."
+      },
+      "info_capacity_unit": {
+        "label": "Jedinica kapaciteta",
+        "help": "Jedinica u kojoj je naveden nazivni kapacitet na oznaci baterije. Ostavite prazno za Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Nazivni kapacitet (Wh)",
+        "help": "Prilog VI. dio A točka 6.: na oznaci svake baterije navodi se njezin kapacitet. Upotrebljava se kada odaberete Wh kao jedinicu."
+      },
+      "info_battery_status": {
+        "label": "Status baterije",
+        "help": "Članak 13. stavak 9.: prenamijenjena, ponovno upotrijebljena ili obnovljena baterija ima nove oznake, a promjena njezina statusa dostupna je putem koda QR. Ostavite prazno za novu bateriju (izvornu)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Ponovno upotrijebljena",
         "remanufactured": "Ponovno izrađena",
         "waste": "Otpadna"
+      },
+      "capacityUnit": {
+        "ah": "Ah (ampersati)",
+        "wh": "Wh (vatsati)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Informacije o bateriji"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Učitajte svoje serijske brojeve",
+      "body": "Preuzmite predložak, ispunite jedan redak po bateriji (do {{max}} redaka), spremite ga kao CSV datoteku i učitajte ga ovdje. Sve se provjerava prije stvaranja ijedne putovnice."
+    },
+    "template": {
+      "comma": "Preuzmite predložak (zarez)",
+      "semicolon": "Preuzmite predložak (točka-zarez, za europski Excel)"
+    },
+    "chooseFile": "Odaberite CSV datoteku",
+    "issue": {
+      "unknownColumn": "Stupac \"{{column}}\" nije prepoznat i ne može se uvesti.",
+      "duplicateColumn": "Stupac \"{{column}}\" pojavljuje se više puta.",
+      "missingKeyColumn": "Nedostaje obavezni stupac \"{{column}}\".",
+      "emptyFile": "Datoteka nema redaka s podacima.",
+      "tooManyRows": "Datoteka ima više redaka nego što je dopušteno jednim prijenosom.",
+      "missingRequired": "Nedostaje obavezna vrijednost u stupcu \"{{column}}\".",
+      "invalidOption": "Vrijednost u stupcu \"{{column}}\" nije jedna od dopuštenih opcija.",
+      "invalidNumber": "Vrijednost u stupcu \"{{column}}\" nije broj.",
+      "invalidCheckbox": "Vrijednost u stupcu \"{{column}}\" mora biti da ili ne.",
+      "duplicateKey": "Ovaj se serijski broj pojavljuje više puta u datoteci.",
+      "implausibleKey": "Ovaj serijski broj izgleda kao privremeni unos ili pogreška pri unosu. Upotrijebite 6 to 50 slova, znamenki ili znakova . _ / -.",
+      "unsupportedColumn": "Stupac \"{{column}}\" ne može se popuniti iz CSV datoteke.",
+      "baseNotAllowed": "Ova kategorija baterija zahtijeva stranicu s informacijama, a ne putovnicu, pa se ne može stvoriti skupno."
+    },
+    "errors": {
+      "title": "Pronađeni problemi: {{count}}. Ništa nije stvoreno.",
+      "body": "Ispravite probleme u datoteci i ponovno je učitajte.",
+      "row": "Redak",
+      "column": "Stupac",
+      "problem": "Problem",
+      "wholeFile": "Datoteka",
+      "more": "Prikazuje se prvih {{shown}} od {{count}} problema. Preuzmite cijeli popis.",
+      "download": "Preuzmite sve probleme (CSV)"
+    },
+    "ready": {
+      "title": "Datoteka je valjana. Provjereni redci: {{count}}.",
+      "body": "Nijedna putovnica još nije stvorena."
+    },
+    "existing": {
+      "title": "Serijski brojevi koji već postoje na vašem računu: {{count}}.",
+      "body": "Postojeće putovnice nikada se ne mijenjaju prijenosom. Odaberite što će se dogoditi s tim redcima.",
+      "stop": "Zaustavite cijeli prijenos i nemojte ništa stvoriti",
+      "skip": "Preskočite ove retke i stvorite ostale",
+      "blocked": "Ništa se neće stvoriti dok su ovi serijski brojevi u datoteci. Uklonite ih iz datoteke ili ih odaberite preskočiti."
+    },
+    "summary": "Putovnice za stvaranje: {{count}}.",
+    "create": "Stvorite putovnice ({{count}})",
+    "startOver": "Počnite ispočetka",
+    "failed": {
+      "title": "Ništa nije stvoreno",
+      "body": "Prijenos nije uspio i nijedna putovnica nije spremljena, pa možete pokušati ponovno. Pojedinosti: {{message}}"
+    },
+    "done": {
+      "title": "Stvorene putovnice: {{count}}.",
+      "body": "Preuzmite poveznice i QR kodove u nastavku za ispis naljepnica.",
+      "skipped": "Redci preskočeni jer su njihovi serijski brojevi već postojali: {{count}}.",
+      "linksTitle": "Datoteka s poveznicama",
+      "linksBody": "Jedan redak po bateriji s njezinim serijskim brojem i adresom putovnice.",
+      "linksDownload": "Preuzmite poveznice (CSV)",
+      "qrTitle": "QR kodovi",
+      "qrBody": "Jedna SVG datoteka po bateriji, nazvana prema njezinu serijskom broju, u preuzimanjima od najviše {{size}} kodova.",
+      "qrPart": "{{name}}: {{count}} kodova ({{first}} do {{last}})",
+      "qrWorking": "Priprema... {{percent}}%"
+    },
+    "uploadAnother": "Učitajte drugu datoteku"
   }
 }

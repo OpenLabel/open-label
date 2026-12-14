@@ -24,7 +24,7 @@
     "confirmed": "Bestätigt",
     "required": "Erforderlich",
     "whereApplicable": "Falls zutreffend",
-    "tbdImplementingAct": "TBD – Durchführungsrechtsakt",
+    "tbdImplementingAct": "Warten auf die Vorschriften der Kommission",
     "fileTooLarge": "Die Datei ist zu groß. Maximale Größe ist {{max}}.",
     "uploadLogo": "Logo hochladen",
     "fileMaxSize": "Maximale Größe: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Nennkapazität (Ah)",
-        "help": "Artikel 13(2): Das Etikett von wiederaufladbaren Geräte-, LMT- und SLI-Batterien gibt deren Kapazität an."
+        "help": "Anhang VI Teil A Nummer 6: Die Kennzeichnung jeder Batterie weist deren Kapazität aus. Wird verwendet, wenn die Einheit Ah ist, was dem Standard entspricht."
       },
       "non_rechargeable_label": {
         "label": "Als nicht wiederaufladbar gekennzeichnet",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Verwertetes Kobalt in den aktiven Materialien (%)",
-        "help": "Artikel 13(6)(c): Der aus Abfällen verwertete und in den aktiven Materialien der Batterie enthaltene Anteil, berechnet gemäß Artikel 8. Leer lassen, bis der Wert verfügbar ist."
+        "help": "Artikel 13 Absatz 6 Buchstabe c: Der aus Abfällen rückgewonnene und in den Aktivmaterialien der Batterie vorhandene Anteil, berechnet gemäß Artikel 8. Die Kommission muss die Berechnungsmethode noch durch delegierten Rechtsakt erlassen. Leer lassen, bis der Wert vorliegt."
       },
       "sli_recovered_lead": {
         "label": "Verwertetes Blei in den aktiven Materialien (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Bericht über die Sorgfaltspflichtenpolitik (verantwortungsvolle Beschaffung), falls zutreffend",
         "help": "Bericht über die Sorgfaltspflichtenpolitik bezüglich Batterien (Artikel 52(3)). Die Sorgfaltspflichten gelten ab dem 18. August 2027 und nur für größere Unternehmen, daher ist diese Angabe optional."
+      },
+      "info_capacity_unit": {
+        "label": "Kapazitätseinheit",
+        "help": "Die Einheit, in der die Bemessungskapazität auf der Kennzeichnung der Batterie angegeben ist. Für Ah leer lassen."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Bemessungskapazität (Wh)",
+        "help": "Anhang VI Teil A Nummer 6: Die Kennzeichnung jeder Batterie weist deren Kapazität aus. Wird verwendet, wenn Sie Wh als Einheit wählen."
+      },
+      "info_battery_status": {
+        "label": "Batteriestatus",
+        "help": "Artikel 13 Absatz 9: Eine einer anderen Bestimmung zugeführte, wiederverwendete oder wiederaufgearbeitete Batterie trägt neue Kennzeichnungen und ihre Statusänderung ist über den QR-Code zugänglich. Für eine neue Batterie (Original) leer lassen."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Wiederverwendet",
         "remanufactured": "Wiederaufgearbeitet",
         "waste": "Altbatterie"
+      },
+      "capacityUnit": {
+        "ah": "Ah (Amperestunden)",
+        "wh": "Wh (Wattstunden)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Batterieinformationen"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Seriennummern hochladen",
+      "body": "Laden Sie die Vorlage herunter, füllen Sie eine Zeile pro Batterie aus (bis zu {{max}} Zeilen), speichern Sie sie als CSV-Datei und laden Sie sie hier hoch. Alles wird überprüft, bevor ein Pass erstellt wird."
+    },
+    "template": {
+      "comma": "Vorlage herunterladen (Komma)",
+      "semicolon": "Vorlage herunterladen (Semikolon, für europäisches Excel)"
+    },
+    "chooseFile": "CSV-Datei auswählen",
+    "issue": {
+      "unknownColumn": "Die Spalte \"{{column}}\" ist nicht bekannt und kann nicht importiert werden.",
+      "duplicateColumn": "Die Spalte \"{{column}}\" kommt mehrfach vor.",
+      "missingKeyColumn": "Die erforderliche Spalte \"{{column}}\" fehlt.",
+      "emptyFile": "Die Datei enthält keine Datenzeilen.",
+      "tooManyRows": "Die Datei enthält mehr Zeilen als für einen Upload zulässig sind.",
+      "missingRequired": "In \"{{column}}\" fehlt ein erforderlicher Wert.",
+      "invalidOption": "Der Wert in \"{{column}}\" ist keine der zulässigen Optionen.",
+      "invalidNumber": "Der Wert in \"{{column}}\" ist keine Zahl.",
+      "invalidCheckbox": "Der Wert in \"{{column}}\" muss Ja oder Nein sein.",
+      "duplicateKey": "Diese Seriennummer kommt mehrfach in der Datei vor.",
+      "implausibleKey": "Diese Seriennummer sieht wie ein Platzhalter oder ein Tippfehler aus. Verwenden Sie 6 bis 50 Buchstaben, Ziffern oder die Zeichen . _ / -.",
+      "unsupportedColumn": "Die Spalte \"{{column}}\" kann nicht aus einer CSV-Datei ausgefüllt werden.",
+      "baseNotAllowed": "Diese Batteriekategorie erfordert eine Informationsseite statt eines Passes und kann daher nicht per Massenerstellung angelegt werden."
+    },
+    "errors": {
+      "title": "Gefundene Probleme: {{count}}. Es wurde nichts erstellt.",
+      "body": "Beheben Sie die Probleme in Ihrer Datei und laden Sie sie erneut hoch.",
+      "row": "Zeile",
+      "column": "Spalte",
+      "problem": "Problem",
+      "wholeFile": "Datei",
+      "more": "Es werden die ersten {{shown}} von {{count}} Problemen angezeigt. Laden Sie die vollständige Liste herunter.",
+      "download": "Alle Probleme herunterladen (CSV)"
+    },
+    "ready": {
+      "title": "Die Datei ist gültig. Geprüfte Zeilen: {{count}}.",
+      "body": "Es wurde noch kein Pass erstellt."
+    },
+    "existing": {
+      "title": "Bereits in Ihrem Konto vorhandene Seriennummern: {{count}}.",
+      "body": "Bestehende Pässe werden durch einen Upload nie geändert. Wählen Sie aus, was mit diesen Zeilen geschehen soll.",
+      "stop": "Gesamten Upload abbrechen und nichts erstellen",
+      "skip": "Diese Zeilen überspringen und die übrigen erstellen",
+      "blocked": "Es wird nichts erstellt, solange diese Seriennummern in der Datei enthalten sind. Entfernen Sie sie aus der Datei oder wählen Sie, diese zu überspringen."
+    },
+    "summary": "Zu erstellende Pässe: {{count}}.",
+    "create": "Pässe erstellen ({{count}})",
+    "startOver": "Neu starten",
+    "failed": {
+      "title": "Es wurde nichts erstellt",
+      "body": "Der Upload ist fehlgeschlagen und es wurde kein Pass gespeichert. Sie können es erneut versuchen. Details: {{message}}"
+    },
+    "done": {
+      "title": "Erstellte Pässe: {{count}}.",
+      "body": "Laden Sie unten die Links und QR-Codes für Ihren Etikettendruck herunter.",
+      "skipped": "Übersprungene Zeilen, da deren Seriennummern bereits vorhanden waren: {{count}}.",
+      "linksTitle": "Links-Datei",
+      "linksBody": "Eine Zeile pro Batterie mit ihrer Seriennummer und ihrer Passadresse.",
+      "linksDownload": "Links herunterladen (CSV)",
+      "qrTitle": "QR-Codes",
+      "qrBody": "Eine SVG-Datei pro Batterie, benannt nach deren Seriennummer, in Downloads von maximal {{size}} Codes.",
+      "qrPart": "{{name}}: {{count}} Codes ({{first}} bis {{last}})",
+      "qrWorking": "Wird vorbereitet... {{percent}}%"
+    },
+    "uploadAnother": "Weitere Datei hochladen"
   }
 }

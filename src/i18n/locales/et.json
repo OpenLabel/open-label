@@ -24,7 +24,7 @@
     "confirmed": "Kinnitatud",
     "required": "Nõutav",
     "whereApplicable": "Vajaduse korral",
-    "tbdImplementingAct": "TBD — rakendusakt",
+    "tbdImplementingAct": "Oodatakse komisjoni eeskirju",
     "fileTooLarge": "Fail on liiga suur. Maksimaalne suurus on {{max}}.",
     "uploadLogo": "Laadi logo üles",
     "fileMaxSize": "Maksimaalne suurus: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Nimimahtuvus (Ah)",
-        "help": "Artikli 13 lõige 2: laetavate kantavate akude, LMT- ja SLI-akude märgistusel näidatakse nende mahtuvus."
+        "help": "VI lisa A osa punkt 6: iga aku märgisel esitatakse selle mahutavus. Kasutatakse siis, kui ühik on Ah, mis on vaikeväärtus."
       },
       "non_rechargeable_label": {
         "label": "Märgistatud mittelaetavana",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Toimeainetes sisalduv ringlussevõetud koobalt (%)",
-        "help": "Artikli 13 lõike 6 punkt c: jäätmetest taaskasutatud ja aku toimeainetes sisalduv kogus, mis on arvutatud artikli 8 kohaselt. Jätke tühjaks, kuni see näitaja on kättesaadav."
+        "help": "Artikli 13 lõike 6 punkt c: jäätmetest ringlusse võetud ja aku toimeainetes sisalduv kogus, mis on arvutatud kooskõlas artikliga 8. Komisjon peab arvutusmeetodi veel delegeeritud õigusaktiga vastu võtma. Jätke tühjaks, kuni näitaja on kättesaadav."
       },
       "sli_recovered_lead": {
         "label": "Toimeainetes sisalduv ringlussevõetud plii (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Hoolsuskohustuse põhimõtete aruanne (vastutustundlik hankimine), kui see on kohaldatav",
         "help": "Patarei või aku hoolsuskohustuse põhimõtete aruanne (artikli 52 lõige 3). Hoolsuskohustused kehtivad alates 18. augustist 2027 ja ainult suurematele ettevõtjatele, seega on see valikuline."
+      },
+      "info_capacity_unit": {
+        "label": "Mahutavuse ühik",
+        "help": "Ühik, milles aku märgisel esitatakse nimimahutavus. Jätke tühjaks ühiku Ah puhul."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Nimimahutavus (Wh)",
+        "help": "VI lisa A osa punkt 6: iga aku märgisel esitatakse selle mahutavus. Kasutatakse siis, kui valite ühikuks Wh."
+      },
+      "info_battery_status": {
+        "label": "Aku staatus",
+        "help": "Artikli 13 lõige 9: eesmärki muudetud, korduskasutatud või renoveeritud aku kannab uusi märgiseid ning teave selle staatuse muutumise kohta on kättesaadav QR koodi kaudu. Uue aku (originaali) puhul jätke tühjaks."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Korduskasutatud",
         "remanufactured": "Taastatud",
         "waste": "Patarei- või akujäätmed"
+      },
+      "capacityUnit": {
+        "ah": "Ah (ampertunnid)",
+        "wh": "Wh (vatt-tunnid)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Akuteave"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Laadige oma seerianumbrid üles",
+      "body": "Laadige alla mall, täitke üks rida aku kohta (kuni {{max}} rida), salvestage see CSV-failina ja laadige siia üles. Enne ühegi passi loomist kontrollitakse kõike."
+    },
+    "template": {
+      "comma": "Laadi alla mall (koma)",
+      "semicolon": "Laadi alla mall (semikoolon, Euroopa Excel jaoks)"
+    },
+    "chooseFile": "Vali CSV-fail",
+    "issue": {
+      "unknownColumn": "Veerg \"{{column}}\" on tundmatu ja seda ei saa importida.",
+      "duplicateColumn": "Veerg \"{{column}}\" esineb rohkem kui üks kord.",
+      "missingKeyColumn": "Nõutav veerg \"{{column}}\" on puudu.",
+      "emptyFile": "Failis ei ole andmeridu.",
+      "tooManyRows": "Failis on rohkem ridu, kui üks üleslaadimine lubab.",
+      "missingRequired": "Veerus \"{{column}}\" puudub nõutav väärtus.",
+      "invalidOption": "Veeru \"{{column}}\" väärtus ei ole üks lubatud valikutest.",
+      "invalidNumber": "Veeru \"{{column}}\" väärtus ei ole number.",
+      "invalidCheckbox": "Veeru \"{{column}}\" väärtus peab olema jah või ei.",
+      "duplicateKey": "See seerianumber esineb failis rohkem kui üks kord.",
+      "implausibleKey": "See seerianumber näeb välja nagu kohatäide või trükiviga. Kasutage 6 to 50 tähte, numbrit või märki . _ / -.",
+      "unsupportedColumn": "Veergu \"{{column}}\" ei saa täita CSV-failist.",
+      "baseNotAllowed": "See akukategooria vajab infolehte, mitte passi, mistõttu ei saa seda hulgina luua."
+    },
+    "errors": {
+      "title": "Leitud probleemid: {{count}}. Midagi ei loodud.",
+      "body": "Parandage failis olevad probleemid ja laadige see uuesti üles.",
+      "row": "Rida",
+      "column": "Veerg",
+      "problem": "Probleem",
+      "wholeFile": "Fail",
+      "more": "Kuvatakse esimesed {{shown}} probleemi {{count}}-st. Laadige alla täielik nimekiri.",
+      "download": "Laadi alla kõik probleemid (CSV)"
+    },
+    "ready": {
+      "title": "Fail on kehtiv. Kontrollitud ridu: {{count}}.",
+      "body": "Ühtegi passi pole veel loodud."
+    },
+    "existing": {
+      "title": "Teie kontol juba olemasolevad seerianumbrid: {{count}}.",
+      "body": "Üleslaadimine ei muuda kunagi olemasolevaid passe. Valige, mis nende ridadega saab.",
+      "stop": "Peata kogu üleslaadimine ja ära loo midagi",
+      "skip": "Jäta need read vahele ja loo ülejäänud",
+      "blocked": "Midagi ei looda seni, kuni need seerianumbrid on failis. Eemaldage need failist või valige nende vahelejätmine."
+    },
+    "summary": "Loodavad passid: {{count}}.",
+    "create": "Loo passid ({{count}})",
+    "startOver": "Alusta uuesti",
+    "failed": {
+      "title": "Midagi ei loodud",
+      "body": "Üleslaadimine ebaõnnestus ja ühtegi passi ei salvestatud, seega saate uuesti proovida. Üksikasjad: {{message}}"
+    },
+    "done": {
+      "title": "Loodud passid: {{count}}.",
+      "body": "Laadige etikettide trükkimiseks alla allolevad lingid ja QR-koodid.",
+      "skipped": "Vahele jäetud read, kuna nende seerianumbrid olid juba olemas: {{count}}.",
+      "linksTitle": "Linkide fail",
+      "linksBody": "Üks rida aku kohta koos selle seerianumbri ja passi aadressiga.",
+      "linksDownload": "Laadi lingid alla (CSV)",
+      "qrTitle": "QR-koodid",
+      "qrBody": "Üks SVG-fail aku kohta, nimetatud selle seerianumbri järgi, allalaadimistes maksimaalselt {{size}} koodi kaupa.",
+      "qrPart": "{{name}}: {{count}} koodi ({{first}} kuni {{last}})",
+      "qrWorking": "Ettevalmistamine... {{percent}}%"
+    },
+    "uploadAnother": "Laadi üles teine fail"
   }
 }

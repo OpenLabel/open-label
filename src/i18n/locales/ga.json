@@ -24,7 +24,7 @@
     "confirmed": "Deimhnithe",
     "required": "Riachtanach",
     "whereApplicable": "I gcás inarb infheidhme",
-    "tbdImplementingAct": "Le cinneadh — gníomh cur chun feidhme",
+    "tbdImplementingAct": "Ag fanacht le rialacha an Choimisiúin",
     "fileTooLarge": "Tá an comhad ró-mhór. Is é {{max}} an t-uasmhéid.",
     "uploadLogo": "Uaslódáil lógó",
     "fileMaxSize": "Uasmhéid: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Acmhainn rátáilte (Ah)",
-        "help": "Airteagal 13(2): léirítear a n-acmhainn ar lipéad ceallraí iniompartha in-athluchtaithe, ceallraí LMT agus ceallraí SLI."
+        "help": "Iarscríbhinn VI Cuid A pointe 6: taispeántar acmhainneacht gach ceallra ar a lipéad. Úsáidtear é seo nuair is é Ah an t-aonad, arb é an réamhshocrú é."
       },
       "non_rechargeable_label": {
         "label": "Marcáilte mar neamh-in-athluchtaithe",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Cóbalt aisghafa sna hábhair ghníomhacha (%)",
-        "help": "Airteagal 13(6)(c): an méid a aisghabhtar ó dhramhaíl agus atá i láthair in ábhair ghníomhacha an cheallra, arna ríomh i gcomhréir le hAirteagal 8. Fág folamh é go dtí go mbeidh an figiúr ar fáil."
+        "help": "Airteagal 13(6)(c): an méid a aisghabhtar ó dhramhaíl agus atá i láthair in ábhair ghníomhacha an cheallra, arna ríomh i gcomhréir le hAirteagal 8. Ní mór don Choimisiún an modh ríofa a ghlacadh fós trí bhíthin gnímh tharmligthe. Fág folamh go dtí go mbeidh an figiúr ar fáil."
       },
       "sli_recovered_lead": {
         "label": "Luaidhe aisghafa sna hábhair ghníomhacha (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Tuarascáil ar bheartas díchill chuí (foinsiú freagrach), más infheidhme",
         "help": "Tuarascáil ar bheartas díchill chuí ceallraí (Airteagal 52(3)). Beidh feidhm ag na hoibleagáidí díchill chuí ón 18 Lúnasa 2027 agus maidir le cuideachtaí níos mó amháin, mar sin tá sé seo roghnach."
+      },
+      "info_capacity_unit": {
+        "label": "Aonad acmhainneachta",
+        "help": "An t-aonad ina dtugtar an acmhainneacht rátaithe ar lipéad an cheallra. Fág folamh le haghaidh Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Acmhainneacht rátaithe (Wh)",
+        "help": "Iarscríbhinn VI Cuid A pointe 6: taispeántar acmhainneacht gach ceallra ar a lipéad. Úsáidtear é seo nuair a roghnaíonn tú Wh mar an t-aonad."
+      },
+      "info_battery_status": {
+        "label": "Stádas ceallra",
+        "help": "Airteagal 13(9): bíonn lipéid nua ar cheallra a athchuspóiríodh, a athúsáideadh nó a athmhonaraíodh agus tá a athrú stádais ar fáil tríd an gcód QR. Fág folamh le haghaidh ceallra nua (bunaidh)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Athúsáidte",
         "remanufactured": "Athmhonaraithe",
         "waste": "Dramhaíl"
+      },
+      "capacityUnit": {
+        "ah": "Ah (aimpéar-uaireanta)",
+        "wh": "Wh (vata-uaireanta)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Faisnéis faoin gceallra"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Uaslódáil do shraithuimhreacha",
+      "body": "Íoslódáil an teimpléad, líon isteach ró amháin in aghaidh gach ceallra (suas le {{max}} ró), sábháil mar chomhad CSV é agus uaslódáil anseo é. Déantar gach rud a sheiceáil sula gcruthaítear aon phas."
+    },
+    "template": {
+      "comma": "Íoslódáil an teimpléad (camóg)",
+      "semicolon": "Íoslódáil an teimpléad (bodhreasc, do Excel Eorpach)"
+    },
+    "chooseFile": "Roghnaigh comhad CSV",
+    "issue": {
+      "unknownColumn": "Ní aithnítear an colún \"{{column}}\" agus ní féidir é a allmhairiú.",
+      "duplicateColumn": "Tá an colún \"{{column}}\" le feiceáil níos mó ná uair amháin.",
+      "missingKeyColumn": "Tá an colún riachtanach \"{{column}}\" ar iarraidh.",
+      "emptyFile": "Níl aon rónna sonraí sa chomhad.",
+      "tooManyRows": "Tá níos mó rónna sa chomhad ná mar a cheadaítear in uaslódáil amháin.",
+      "missingRequired": "Tá luach riachtanach ar iarraidh in \"{{column}}\".",
+      "invalidOption": "Ní ceann de na roghanna ceadaithe é an luach in \"{{column}}\".",
+      "invalidNumber": "Ní uimhir é an luach in \"{{column}}\".",
+      "invalidCheckbox": "Caithfidh tá nó níl a bheith mar luach in \"{{column}}\".",
+      "duplicateKey": "Tá an tsraithuimhir seo sa chomhad níos mó ná uair amháin.",
+      "implausibleKey": "Dealraíonn sé gur ionchoinneoir nó earráid chlóscríofa atá sa tsraithuimhir seo. Úsáid 6 go 50 litir, digit nó carachtar . _ / -.",
+      "unsupportedColumn": "Ní féidir an colún \"{{column}}\" a líonadh ó chomhad CSV.",
+      "baseNotAllowed": "Teastaíonn leathanach faisnéise, seachas pas, ón gcatagóir ceallraí seo, mar sin ní féidir é a chruthú go mórchóir."
+    },
+    "errors": {
+      "title": "Fadhbanna aimsithe: {{count}}. Níor cruthaíodh aon rud.",
+      "body": "Ceartaigh na fadhbanna i do chomhad agus uaslódáil arís é.",
+      "row": "Ró",
+      "column": "Colún",
+      "problem": "Fadhb",
+      "wholeFile": "Comhad",
+      "more": "Ag taispeáint an chéad {{shown}} as {{count}} fadhb. Íoslódáil an liosta iomlán.",
+      "download": "Íoslódáil gach fadhb (CSV)"
+    },
+    "ready": {
+      "title": "Tá an comhad bailí. Rónna seiceáilte: {{count}}.",
+      "body": "Níor cruthaíodh aon phas go fóill."
+    },
+    "existing": {
+      "title": "Sraithuimhreacha atá i do chuntas cheana féin: {{count}}.",
+      "body": "Ní athraíonn uaslódáil pasanna atá ann cheana riamh. Roghnaigh cad a tharlóidh leis na rónna seo.",
+      "stop": "Stop an uaslódáil iomlán agus ná cruthaigh aon rud",
+      "skip": "Léim thar na rónna seo agus cruthaigh na cinn eile",
+      "blocked": "Ní chruthófar aon rud fad is atá na sraithuimhreacha seo sa chomhad. Bain den chomhad iad, nó roghnaigh léim tharstu."
+    },
+    "summary": "Pasanna le cruthú: {{count}}.",
+    "create": "Cruthaigh pasanna ({{count}})",
+    "startOver": "Tosaigh as an nua",
+    "failed": {
+      "title": "Níor cruthaíodh aon rud",
+      "body": "Theip ar an uaslódáil agus níor sábháladh aon phas, mar sin is féidir leat triail eile a bhaint as. Sonraí: {{message}}"
+    },
+    "done": {
+      "title": "Pasanna cruthaithe: {{count}}.",
+      "body": "Íoslódáil na naisc agus na cóid QR thíos do do phriontáil lipéad.",
+      "skipped": "Rónna ar léimeadh tharstu toisc go raibh a gcuid sraithuimhreacha ann cheana: {{count}}.",
+      "linksTitle": "Comhad nasc",
+      "linksBody": "Ró amháin in aghaidh gach ceallra lena shraithuimhir agus a sheoladh pas.",
+      "linksDownload": "Íoslódáil na naisc (CSV)",
+      "qrTitle": "Cóid QR",
+      "qrBody": "Comhad SVG amháin in aghaidh gach ceallra, ainmnithe as a shraithuimhir, in íoslódálacha a bhfuil {{size}} cód ar a mhéad iontu.",
+      "qrPart": "{{name}}: {{count}} cód ({{first}} go {{last}})",
+      "qrWorking": "Á ullmhú... {{percent}}%"
+    },
+    "uploadAnother": "Uaslódáil comhad eile"
   }
 }

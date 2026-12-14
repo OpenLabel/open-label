@@ -24,7 +24,7 @@
     "confirmed": "Confirmé",
     "required": "Requis",
     "whereApplicable": "Le cas échéant",
-    "tbdImplementingAct": "À déterminer — acte d'exécution",
+    "tbdImplementingAct": "En attente des règles de la Commission",
     "fileTooLarge": "Le fichier est trop volumineux. La taille maximale est de {{max}}.",
     "uploadLogo": "Téléverser le logo",
     "fileMaxSize": "Taille maximale : {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Capacité nominale (Ah)",
-        "help": "Article 13, paragraphe 2 : l'étiquette des batteries portables rechargeables, des batteries LMT et des batteries SLI indique leur capacité."
+        "help": "Annexe VI, partie A, point 6 : l'étiquette de chaque batterie indique sa capacité. Utilisé lorsque l'unité est Ah, qui est la valeur par défaut."
       },
       "non_rechargeable_label": {
         "label": "Étiquetée comme non rechargeable",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Cobalt valorisé dans les matières actives (%)",
-        "help": "Article 13, paragraphe 6, point c) : la part valorisée à partir de déchets et présente dans les matières actives de la batterie, calculée conformément à l'article 8. Laisser vide jusqu'à ce que le chiffre soit disponible."
+        "help": "Article 13(6)(c) : la quantité récupérée à partir de déchets et présente dans les matières actives de la batterie, calculée conformément à l'article 8. La Commission doit encore adopter la méthode de calcul par acte délégué. Laisser vide tant que le chiffre n'est pas disponible."
       },
       "sli_recovered_lead": {
         "label": "Plomb valorisé dans les matières actives (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Rapport sur la politique de devoir de diligence (approvisionnement responsable), le cas échéant",
         "help": "Rapport sur la politique de devoir de diligence à l'égard des batteries (article 52, paragraphe 3). Les obligations relatives au devoir de diligence s'appliquent à compter du 18 août 2027 et uniquement aux grandes entreprises ; cette mention est donc facultative."
+      },
+      "info_capacity_unit": {
+        "label": "Unité de capacité",
+        "help": "L'unité dans laquelle la capacité nominale figurant sur l'étiquette de la batterie est indiquée. Laisser vide pour Ah."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Capacité nominale (Wh)",
+        "help": "Annexe VI, partie A, point 6 : l'étiquette de chaque batterie indique sa capacité. Utilisé lorsque vous choisissez Wh comme unité."
+      },
+      "info_battery_status": {
+        "label": "Statut de la batterie",
+        "help": "Article 13(9) : une batterie réaffectée, réemployée ou reconditionnée porte de nouvelles étiquettes et son changement de statut est accessible au moyen du code QR. Laisser vide pour une batterie neuve (d'origine)."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Réutilisée",
         "remanufactured": "Remanufacturée",
         "waste": "Déchet"
+      },
+      "capacityUnit": {
+        "ah": "Ah (ampères-heures)",
+        "wh": "Wh (wattheures)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Informations sur la batterie"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Téléversez vos numéros de série",
+      "body": "Téléchargez le modèle, remplissez une ligne par batterie (jusqu'à {{max}} lignes), enregistrez-le au format CSV et téléversez-le ici. Tout est vérifié avant la création des passeports."
+    },
+    "template": {
+      "comma": "Télécharger le modèle (virgule)",
+      "semicolon": "Télécharger le modèle (point-virgule, pour Excel européen)"
+    },
+    "chooseFile": "Choisir un fichier CSV",
+    "issue": {
+      "unknownColumn": "La colonne \"{{column}}\" est inconnue et ne peut pas être importée.",
+      "duplicateColumn": "La colonne \"{{column}}\" apparaît plus d'une fois.",
+      "missingKeyColumn": "La colonne obligatoire \"{{column}}\" est manquante.",
+      "emptyFile": "Le fichier ne contient aucune ligne de données.",
+      "tooManyRows": "Le fichier contient plus de lignes qu'un seul import n'en autorise.",
+      "missingRequired": "Une valeur obligatoire est manquante dans \"{{column}}\".",
+      "invalidOption": "La valeur dans \"{{column}}\" ne fait pas partie des options autorisées.",
+      "invalidNumber": "La valeur dans \"{{column}}\" n'est pas un nombre.",
+      "invalidCheckbox": "La valeur dans \"{{column}}\" doit être oui ou non.",
+      "duplicateKey": "Ce numéro de série apparaît plus d'une fois dans le fichier.",
+      "implausibleKey": "Ce numéro de série ressemble à une valeur temporaire ou à une faute de frappe. Utilisez de 6 à 50 lettres, chiffres ou caractères . _ / -.",
+      "unsupportedColumn": "La colonne \"{{column}}\" ne peut pas être renseignée à partir d'un fichier CSV.",
+      "baseNotAllowed": "Cette catégorie de batterie nécessite une page d'informations et non un passeport ; elle ne peut donc pas être créée en lot."
+    },
+    "errors": {
+      "title": "Problèmes détectés : {{count}}. Rien n'a été créé.",
+      "body": "Corrigez les problèmes dans votre fichier et téléversez-le à nouveau.",
+      "row": "Ligne",
+      "column": "Colonne",
+      "problem": "Problème",
+      "wholeFile": "Fichier",
+      "more": "Affichage des {{shown}} premiers problèmes sur {{count}}. Téléchargez la liste complète.",
+      "download": "Télécharger tous les problèmes (CSV)"
+    },
+    "ready": {
+      "title": "Le fichier est valide. Lignes vérifiées : {{count}}.",
+      "body": "Aucun passeport n'a encore été créé."
+    },
+    "existing": {
+      "title": "Numéros de série existant déjà dans votre compte : {{count}}.",
+      "body": "Les passeports existants ne sont jamais modifiés par un import. Choisissez ce qu'il advient de ces lignes.",
+      "stop": "Arrêter tout l'import et ne rien créer",
+      "skip": "Ignorer ces lignes et créer les autres",
+      "blocked": "Rien ne sera créé tant que ces numéros de série figurent dans le fichier. Supprimez-les du fichier ou choisissez de les ignorer."
+    },
+    "summary": "Passeports à créer : {{count}}.",
+    "create": "Créer les passeports ({{count}})",
+    "startOver": "Recommencer",
+    "failed": {
+      "title": "Rien n'a été créé",
+      "body": "L'import a échoué et aucun passeport n'a été enregistré. Vous pouvez réessayer. Détails : {{message}}"
+    },
+    "done": {
+      "title": "Passeports créés : {{count}}.",
+      "body": "Téléchargez ci-dessous les liens et les codes QR pour l'impression de vos étiquettes.",
+      "skipped": "Lignes ignorées car leurs numéros de série existaient déjà : {{count}}.",
+      "linksTitle": "Fichier de liens",
+      "linksBody": "Une ligne par batterie avec son numéro de série et l'adresse de son passeport.",
+      "linksDownload": "Télécharger les liens (CSV)",
+      "qrTitle": "Codes QR",
+      "qrBody": "Un fichier SVG par batterie, nommé d'après son numéro de série, par lots de {{size}} codes au maximum.",
+      "qrPart": "{{name}} : {{count}} codes (de {{first}} à {{last}})",
+      "qrWorking": "Préparation en cours... {{percent}} %"
+    },
+    "uploadAnother": "Téléverser un autre fichier"
   }
 }

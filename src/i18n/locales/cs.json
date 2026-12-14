@@ -24,7 +24,7 @@
     "confirmed": "Potvrzeno",
     "required": "Povinné",
     "whereApplicable": "V příslušných případech",
-    "tbdImplementingAct": "Bude stanoveno — prováděcí akt",
+    "tbdImplementingAct": "Čeká se na pravidla Komise",
     "fileTooLarge": "Soubor je příliš velký. Maximální velikost je {{max}}.",
     "uploadLogo": "Nahrát logo",
     "fileMaxSize": "Maximální velikost: {{max}}"
@@ -3260,7 +3260,7 @@
       },
       "info_rated_capacity_ah": {
         "label": "Jmenovitá kapacita (Ah)",
-        "help": "Čl. 13 odst. 2: štítek dobíjecích přenosných baterií, baterií LMT a SLI uvádí jejich kapacitu."
+        "help": "Příloha VI část A bod 6: na štítku každé baterie je uvedena její kapacita. Použije se, pokud je jednotkou Ah, což je výchozí hodnota."
       },
       "non_rechargeable_label": {
         "label": "Označeno jako nedobíjecí",
@@ -3273,7 +3273,7 @@
       },
       "sli_recovered_cobalt": {
         "label": "Získaný kobalt v aktivních materiálech (%)",
-        "help": "Čl. 13 odst. 6 písm. c): množství získané z odpadu a přítomné v aktivních materiálech baterie, vypočtené v souladu s článkem 8. Ponechte prázdné, dokud údaj nebude k dispozici."
+        "help": "Článek 13 odst. 6 písm. c): množství získané z odpadu a přítomné v aktivních materiálech baterie, vypočtené v souladu s článkem 8. Komise musí metodu výpočtu ještě přijmout prostřednictvím aktu v přenesené pravomoci. Ponechte prázdné, dokud tento údaj nebude k dispozici."
       },
       "sli_recovered_lead": {
         "label": "Získané olovo v aktivních materiálech (%)"
@@ -3287,6 +3287,18 @@
       "info_due_diligence_report": {
         "label": "Zpráva o politice náležité péče (odpovědné získávání zdrojů), je-li relevantní",
         "help": "Zpráva o politice náležité péče v oblasti baterií (čl. 52 odst. 3). Povinnosti náležité péče se použijí od 18. srpna 2027 a pouze na větší společnosti, proto je tato položka nepovinná."
+      },
+      "info_capacity_unit": {
+        "label": "Jednotka kapacity",
+        "help": "Jednotka, v níž je uvedena jmenovitá kapacita na štítku baterie. Pro Ah ponechte prázdné."
+      },
+      "info_rated_capacity_wh": {
+        "label": "Jmenovitá kapacita (Wh)",
+        "help": "Příloha VI část A bod 6: na štítku každé baterie je uvedena její kapacita. Použije se, pokud jako jednotku zvolíte Wh."
+      },
+      "info_battery_status": {
+        "label": "Stav baterie",
+        "help": "Článek 13 odst. 9: baterie, které získaly nový účel použití, opětovně použité nebo repasované baterie jsou opatřeny novými štítky a změna jejich stavu je přístupná prostřednictvím QR kódu. Pro novou baterii (původní) ponechte prázdné."
       }
     },
     "options": {
@@ -3338,6 +3350,10 @@
         "reused": "Opětovně použitá",
         "remanufactured": "Repasovaná",
         "waste": "Odpadní"
+      },
+      "capacityUnit": {
+        "ah": "Ah (ampérhodiny)",
+        "wh": "Wh (watthodiny)"
       }
     },
     "restrictedNotice": {
@@ -3348,5 +3364,72 @@
     "infoPage": {
       "badge": "Informace o baterii"
     }
+  },
+  "bulk": {
+    "step1": {
+      "title": "Nahrajte sériová čísla",
+      "body": "Stáhněte si šablonu, vyplňte jeden řádek pro každou baterii (až {{max}} řádků), uložte ji jako soubor CSV a nahrajte ji sem. Před vytvořením jakéhokoli pasu se vše nejprve zkontroluje."
+    },
+    "template": {
+      "comma": "Stáhnout šablonu (čárka)",
+      "semicolon": "Stáhnout šablonu (středník, pro evropský Excel)"
+    },
+    "chooseFile": "Vybrat soubor CSV",
+    "issue": {
+      "unknownColumn": "Sloupec \"{{column}}\" není znám a nelze jej importovat.",
+      "duplicateColumn": "Sloupec \"{{column}}\" se vyskytuje více než jednou.",
+      "missingKeyColumn": "Chybí povinný sloupec \"{{column}}\".",
+      "emptyFile": "Soubor neobsahuje žádné datové řádky.",
+      "tooManyRows": "Soubor obsahuje více řádků, než jedno nahrání povoluje.",
+      "missingRequired": "Ve sloupci \"{{column}}\" chybí povinná hodnota.",
+      "invalidOption": "Hodnota ve sloupci \"{{column}}\" nepatří mezi povolené možnosti.",
+      "invalidNumber": "Hodnota ve sloupci \"{{column}}\" není číslo.",
+      "invalidCheckbox": "Hodnota ve sloupci \"{{column}}\" musí být ano nebo ne.",
+      "duplicateKey": "Toto sériové číslo se v souboru vyskytuje více než jednou.",
+      "implausibleKey": "Toto sériové číslo vypadá jako zástupný text nebo překlep. Použijte 6 až 50 písmen, číslic nebo znaků . _ / -.",
+      "unsupportedColumn": "Sloupec \"{{column}}\" nelze vyplnit ze souboru CSV.",
+      "baseNotAllowed": "Tato kategorie baterií vyžaduje informační stránku, nikoli pas, a proto ji nelze vytvořit hromadně."
+    },
+    "errors": {
+      "title": "Nalezené problémy: {{count}}. Nic nebylo vytvořeno.",
+      "body": "Opravte problémy v souboru a nahrajte jej znovu.",
+      "row": "Řádek",
+      "column": "Sloupec",
+      "problem": "Problém",
+      "wholeFile": "Soubor",
+      "more": "Zobrazuje se prvních {{shown}} z {{count}} problémů. Stáhněte si celý seznam.",
+      "download": "Stáhnout všechny problémy (CSV)"
+    },
+    "ready": {
+      "title": "Soubor je platný. Zkontrolované řádky: {{count}}.",
+      "body": "Zatím nebyl vytvořen žádný pas."
+    },
+    "existing": {
+      "title": "Sériová čísla, která již ve vašem účtu existují: {{count}}.",
+      "body": "Existující pasy se nahráním nikdy nezmění. Zvolte, jak s těmito řádky naložit.",
+      "stop": "Zastavit celé nahrávání a nevytvářet nic",
+      "skip": "Přeskočit tyto řádky a vytvořit ostatní",
+      "blocked": "Dokud jsou tato sériová čísla v souboru, nic se nevytvoří. Odeberte je ze souboru, nebo zvolte možnost je přeskočit."
+    },
+    "summary": "Pasy k vytvoření: {{count}}.",
+    "create": "Vytvořit pasy ({{count}})",
+    "startOver": "Začít znovu",
+    "failed": {
+      "title": "Nic nebylo vytvořeno",
+      "body": "Nahrávání se nezdařilo a žádný pas nebyl uložen, můžete to zkusit znovu. Podrobnosti: {{message}}"
+    },
+    "done": {
+      "title": "Vytvořené pasy: {{count}}.",
+      "body": "Níže si stáhněte odkazy a QR kódy pro tisk štítků.",
+      "skipped": "Přeskočené řádky z důvodu již existujících sériových čísel: {{count}}.",
+      "linksTitle": "Soubor s odkazy",
+      "linksBody": "Jeden řádek pro každou baterii s jejím sériovým číslem a adresou pasu.",
+      "linksDownload": "Stáhnout odkazy (CSV)",
+      "qrTitle": "QR kódy",
+      "qrBody": "Jeden soubor SVG pro každou baterii, pojmenovaný podle jejího sériového čísla, ve stahovaných balíčcích po maximálně {{size}} kódech.",
+      "qrPart": "{{name}}: {{count}} kódů ({{first}} až {{last}})",
+      "qrWorking": "Připravuje se... {{percent}} %"
+    },
+    "uploadAnother": "Nahrát další soubor"
   }
 }
