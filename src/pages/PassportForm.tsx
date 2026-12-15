@@ -56,6 +56,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { toDppLanguage } from '@/lib/dppLanguage';
+import { pruneUnusedBatteryCapacity } from '@/lib/batteryCapacity';
 import { validateCarCleaning } from '@/lib/carCleaning';
 import { carCleaningValidationAttributes } from '@/lib/carCleaningAccessibility';
 import { CAR_CLEANING_COPY } from '@/templates/carCleaning';
@@ -247,9 +248,13 @@ export default function PassportForm() {
 
     setSaving(true);
     try {
+      // Battery: keep only the capacity (Ah or Wh) that matches the chosen unit.
+      const savedCategoryData = formData.category === 'battery'
+        ? pruneUnusedBatteryCapacity(formData.category_data)
+        : formData.category_data;
       const submitData = {
         ...formData,
-        category_data: formData.category_data as Json,
+        category_data: savedCategoryData as Json,
       };
       let savedPassport: { id: string; public_slug?: string | null } | null = null;
       if (isEditing) {
