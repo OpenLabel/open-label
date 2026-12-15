@@ -234,7 +234,7 @@
     "notFoundDesc": "Dan il-passaport diġitali tal-prodott ma jeżistix jew tneħħa.",
     "productPassport": "Passaport tal-Prodott",
     "checkAuthenticity": "Iċċekkja l-awtentiċità",
-    "poweredBy": "Powered by",
+    "poweredBy": "Mħaddem minn",
     "noAdditionalInfo": "Ma hemm bżonn ta' informazzjoni addizzjonali għal din il-kategorija.",
     "earlyAlpha": "Alfa bikrija",
     "earlyAlphaDesc": "Dan il-mudell huwa fi verżjoni alfa bikrija u jista' ma jkunx kompletament konformi mar-regolamenti. Ivverifika l-informazzjoni qabel l-użu.",
@@ -562,7 +562,7 @@
     "checkAuthenticity": "Iċċekkja l-awtentiċità",
     "productDescription": "Deskrizzjoni tal-Prodott",
     "certificationsLabels": "Ċertifikazzjonijiet u Tikketti",
-    "poweredBy": "Powered by"
+    "poweredBy": "Mħaddem minn"
   },
   "ai": {
     "analyzing": "Qed janalizza d-dokument...",

@@ -234,7 +234,7 @@
     "notFoundDesc": "Tätä digitaalista tuotepassia ei ole olemassa tai se on poistettu.",
     "productPassport": "Tuotepassi",
     "checkAuthenticity": "Tarkista aitous",
-    "poweredBy": "Powered by",
+    "poweredBy": "Palvelun tarjoaa",
     "noAdditionalInfo": "Tälle kategorialle ei tarvita lisätietoja.",
     "earlyAlpha": "Varhainen alfa",
     "earlyAlphaDesc": "Tämä malli on varhaisessa alfavaiheessa eikä välttämättä ole täysin säädösten mukainen. Tarkista tiedot ennen käyttöä.",
@@ -562,7 +562,7 @@
     "checkAuthenticity": "Tarkista aitous",
     "productDescription": "Tuotekuvaus",
     "certificationsLabels": "Sertifikaatit ja merkinnät",
-    "poweredBy": "Powered by"
+    "poweredBy": "Palvelun tarjoaa"
   },
   "ai": {
     "analyzing": "Analysoidaan asiakirjaa...",
