@@ -152,7 +152,7 @@ function FileUploadField({
   /**
    * When true, uploads go to the private bucket and a storage PATH is stored
    * (signed on demand when viewing). Currently only enabled for Apparel
-   * (textiles) internal documents; other categories keep the public bucket.
+   * (textiles) and Toys internal documents; other categories keep the public bucket.
    */
   usePrivateStorage: boolean;
 }) {
@@ -655,7 +655,7 @@ export function CategoryQuestions({
             question={question}
             value={value as string | undefined}
             onChange={(url) => handleChange(question.id, url ?? '')}
-            usePrivateStorage={isTextiles && question.internal === true}
+            usePrivateStorage={(isTextiles || isToys) && question.internal === true}
           />
         );
       default:

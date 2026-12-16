@@ -43,21 +43,20 @@ describe('INTERNAL_FIELD_IDS stays in sync with the templates', () => {
     expect(readEdgeFunctionIds()).toEqual(collectInternalIds());
   });
 
-  it('strips the Apparel internal documents and the restricted battery data from the public response', () => {
+  it('strips the Apparel and Toys internal documents and the restricted battery data from the public response', () => {
     expect(readEdgeFunctionList('INTERNAL_FIELD_IDS')).toEqual([
       'audit_certificate_file',
       ...BATTERY_RESTRICTED_FIELD_IDS,
       'claims_evidence_file',
+      'eu_doc_upload',
       'lca_report_file',
+      'technical_documentation_upload',
       'test_report_file',
     ].sort());
   });
 
-  it('records the Toys internal fields as a known, deliberate, out-of-scope gap', () => {
-    expect(readEdgeFunctionList('OUT_OF_SCOPE_INTERNAL_FIELD_IDS')).toEqual([
-      'eu_doc_upload',
-      'technical_documentation_upload',
-    ]);
+  it('leaves no internal field returned on purpose: the out-of-scope list is empty', () => {
+    expect(readEdgeFunctionList('OUT_OF_SCOPE_INTERNAL_FIELD_IDS')).toEqual([]);
   });
 
   it('does not include the intentionally public toy certificate url in either list', () => {

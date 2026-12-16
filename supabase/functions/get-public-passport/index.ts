@@ -40,13 +40,18 @@ const SlugSchema = z.object({
 const rateLimiter = createEphemeralRateLimiter();
 
 // Internal fields stripped from the public response: Apparel (textiles) internal
-// documents and the restricted battery passport data.
+// documents, Toys internal documents (declaration of conformity and technical
+// documentation) and the restricted battery passport data.
 // Kept in sync with src/templates/* by src/lib/internalFieldIds.test.ts.
 const INTERNAL_FIELD_IDS = [
   "audit_certificate_file",
   "lca_report_file",
   "test_report_file",
   "claims_evidence_file",
+  // Toys internal documents (kept for the manufacturer and market surveillance,
+  // never shown on the public passport).
+  "eu_doc_upload",
+  "technical_documentation_upload",
   // Battery passport data reserved to persons with a legitimate interest and to
   // authorities (Regulation (EU) 2023/1542, Annex XIII points 2 to 4).
   "battery_detailed_composition",
@@ -61,16 +66,11 @@ const INTERNAL_FIELD_IDS = [
   "battery_status_change_values",
 ];
 
-// Known internal fields in OTHER categories that are currently still returned in
-// the public response. These are a pre-existing issue outside the scope of the
-// Apparel work and are deliberately NOT stripped here pending a decision from the
-// project owner. Do not add fields here without that decision.
-const OUT_OF_SCOPE_INTERNAL_FIELD_IDS = [
-  "eu_doc_upload",
-  "technical_documentation_upload",
-];
-
-
+// Internal fields in OTHER categories that are still returned in the public response
+// pending a decision from the project owner. Currently none: add a field here only
+// after that decision, never silently. Kept in sync with src/templates/* by
+// src/lib/internalFieldIds.test.ts.
+const OUT_OF_SCOPE_INTERNAL_FIELD_IDS = [] as string[];
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
